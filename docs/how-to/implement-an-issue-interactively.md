@@ -41,10 +41,11 @@ the change set, the change and verification command behind every Acceptance
 Criterion, the tests to write, the documentation the change makes stale. For a
 criterion a user observes in the running program, that command is a local
 one: run the built binary, start the development server and send it a
-request, or drive a headless browser against it. The plan also lists any
-install or network access such a run needs beyond the repository's own
-tooling, so your approval covers it. Nothing is edited before you approve that
-plan.
+request, or load its page in a browser, your own Chrome when the session has
+[Claude in Chrome](#checked-in-your-own-chrome) and a headless browser
+otherwise. The plan also lists any install or network access such a run needs
+beyond the repository's own tooling, so your approval covers it. Nothing is
+edited before you approve that plan.
 
 A draft-depth issue (no Affected Areas, no Acceptance Criteria) is not silently
 treated as elaborated: the skill asks whether to proceed with the plan carrying
@@ -130,6 +131,35 @@ every process it started before it shows you the result. "Only a live system
 can verify" is reserved for a criterion that needs a remote host or a
 credential; one whose local run this machine could not provide is reported as
 "not exercised here", with the reason.
+
+## Checked in your own Chrome
+
+When a criterion shows up in a page and your session has
+[Claude in Chrome](https://code.claude.com/docs/en/chrome), the skill checks
+that page in your own Chrome rather than in a headless browser, and needs no
+browser install for it. Start the session with `claude --chrome`, or turn the
+integration on by default with `/chrome`; the skill cannot turn it on itself.
+Claude Code keeps it off when you sign in with an API key or a token from
+`claude setup-token`, and it does not run under WSL.
+
+The browser has to run on the computer the skill runs on, since the
+development server answers on that computer's `localhost`. The skill asks
+`list_connected_browsers` and takes a browser that reports `onThisComputer`.
+A browser that only reports the same operating system (`isLocal`) is not
+proof, so the skill asks you whether it runs on this computer. A browser
+connected from another computer, such as your laptop while the skill runs on
+a remote machine, is never used, and the plan names the headless browser
+instead, with the reason. When several browsers are connected, you pick one.
+
+Your Chrome is signed in to your accounts, so the check stays narrow. It
+works in a tab group of its own and never touches your other tabs. It loads
+only the address of the program it started and follows no link away from it.
+It reads the DOM, the console, and the network requests, and it closes its
+tabs before it shows you the result. A site permission the extension asks
+for, such as one for `localhost`, is yours to grant. The tools that open,
+read, and drive the skill's own tabs run without a prompt while the skill is
+active; running JavaScript in the page, uploading a file, recording, and
+switching to another browser still ask.
 
 ## How the work lands
 
