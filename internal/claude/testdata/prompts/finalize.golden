@@ -56,6 +56,7 @@ Run these steps in order. Do not skip ahead.
    - When the report's verdict is DONE_WITH_CONCERNS, state its reservations, name every Acceptance Criterion it marks "unproven" with the CI job that proves it, and carry its Next line, so the reviewer sees what the implement session could not prove here.
    - Write it as plain prose for a reviewer:
      - Use plain verbs: write "is", "has", "does" — never "serves as", "stands as", "boasts", or "features" where "is" or "has" is meant.
+     - Call a thing by one name and repeat it. Rotating synonyms for variety ("the loader … the component … the module" for one thing) makes a reader ask whether they are one thing or several.
      - State facts without inflating their significance: no "marks a pivotal moment", "reflects a broader shift", "underscores the importance of".
      - Do not tack "-ing" clauses onto sentences to manufacture depth ("…, highlighting the need for X", "…, ensuring Y"). If the clause carries a fact, make it a sentence; otherwise delete it.
      - No negative parallelisms ("not only … but", "it's not just X, it's Y") and no forced groups of three — two items may stay two.

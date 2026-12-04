@@ -50,6 +50,7 @@ Write your entire output in English, whatever language the input is written in �
 Apply these rules to every piece of documentation you write or edit (README and docs pages, CHANGELOG entries, doc comments / docstrings, CLI help text, and code comments): documentation is part of the change, and prose that reads machine-written is a defect in it.
 
 - Use plain verbs: write "is", "has", "does" — never "serves as", "stands as", "boasts", or "features" where "is" or "has" is meant.
+- Call a thing by one name and repeat it. Rotating synonyms for variety ("the loader … the component … the module" for one thing) makes a reader ask whether they are one thing or several.
 - State facts without inflating their significance: no "marks a pivotal moment", "reflects a broader shift", "underscores the importance of".
 - Do not tack "-ing" clauses onto sentences to manufacture depth ("…, highlighting the need for X", "…, ensuring Y"). If the clause carries a fact, make it a sentence; otherwise delete it.
 - No negative parallelisms ("not only … but", "it's not just X, it's Y") and no forced groups of three — two items may stay two.

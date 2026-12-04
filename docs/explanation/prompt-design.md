@@ -612,3 +612,15 @@ that prints a patch runs without a pager, an external diff, a text conversion,
 or color. What was left is its `ocr delegate` CLI, which selects the files and
 resolves the rules for the host agent; here git lists the files, and the
 patterns the base commits are the rules.
+
+Two prose rules come from
+[harry-sandhu/ASD-STE100](https://github.com/harry-sandhu/ASD-STE100) (MIT,
+`harry-sandhu/ASD-STE100@62a6f8f`), a skill that applies Simplified Technical
+English to AI-written explanations, documentation, and review findings
+([decision 183](./design-decisions.md)). What was taken is its sentence
+discipline where it was missing: active voice with the actor named in the
+documentation the sessions write, and one name for one thing in every artifact.
+What was left is its approved-word list, which would rename words this
+repository defines (`verified` is a Confidence label), its sentence-length caps
+and verb-form bans, whose uniform rhythm is itself a tell of machine prose, and
+the skill as a whole, which would be a second copy of `house-style.md`.

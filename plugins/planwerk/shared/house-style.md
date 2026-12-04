@@ -48,6 +48,9 @@ when rewriting existing documents:
 
 - Use plain verbs: write "is", "has", "does" — never "serves as", "stands as",
   "boasts", or "features" where "is" or "has" is meant.
+- Call a thing by one name and repeat it. Rotating synonyms for variety ("the
+  loader … the component … the module" for one thing) makes a reader ask
+  whether they are one thing or several.
 - State facts without inflating their significance: no "marks a pivotal
   moment", "reflects a broader shift", "underscores the importance of".
 - Do not tack "-ing" clauses onto sentences to manufacture depth ("…,

@@ -37,6 +37,7 @@ func TestSharedHumanizerDocMatchesPromptBlocks(t *testing.T) {
 		marker string
 	}{
 		{"copula avoidance is banned", `"serves as"`},
+		{"synonym cycling is banned", "by one name and repeat it"},
 		{"significance inflation is banned", "pivotal moment"},
 		{"fake-depth participle clauses are banned", `"-ing" clauses`},
 		{"negative parallelisms are banned", "not only"},
