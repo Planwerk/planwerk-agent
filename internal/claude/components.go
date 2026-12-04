@@ -262,8 +262,10 @@ Apply these rules to all prose you write (descriptions, motivations, summaries, 
 // the plugin ships at plugins/planwerk/shared/humanizer.md (adapted from
 // blader/humanizer, MIT); TestSharedHumanizerDocMatchesPromptBlocks keeps the
 // two in step. The em-dash bullet exempts a format that mandates an em dash,
-// such as reportShapeBlock's lead line (decision 80).
+// such as reportShapeBlock's lead line (decision 80). The one-name bullet
+// carries the humanizer's synonym-cycling tell (decision 183).
 const aiWritingTellsBullets = `- Use plain verbs: write "is", "has", "does" — never "serves as", "stands as", "boasts", or "features" where "is" or "has" is meant.
+- Call a thing by one name and repeat it. Rotating synonyms for variety ("the loader … the component … the module" for one thing) makes a reader ask whether they are one thing or several.
 - State facts without inflating their significance: no "marks a pivotal moment", "reflects a broader shift", "underscores the importance of".
 - Do not tack "-ing" clauses onto sentences to manufacture depth ("…, highlighting the need for X", "…, ensuring Y"). If the clause carries a fact, make it a sentence; otherwise delete it.
 - No negative parallelisms ("not only … but", "it's not just X, it's Y") and no forced groups of three — two items may stay two.
