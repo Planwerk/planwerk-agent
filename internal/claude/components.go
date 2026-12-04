@@ -282,15 +282,20 @@ func docArtifactList() string {
 // docProseBlock returns the "## Documentation Prose" section for the sessions
 // that write documentation into the target repository: implement in both
 // variants, the implementer worker subagent, fix, address, and review-apply.
-// On top of
-// aiWritingTellsBullets it adds the describe-as-is and no-decoration rules. The
-// block is static, so the worker agent prompt can carry it too (decision 80).
+// On top of aiWritingTellsBullets it adds the plain-sentence rule, the rule
+// for what a comment says, and the describe-as-is and no-decoration rules. The
+// comment rule is the one the review and audit finders hold comments to
+// ("Comment Restates Code"), so the sessions that write comments meet it
+// before a finder flags them (decision 183). The block is static, so the
+// worker agent prompt can carry it too (decision 80).
 func docProseBlock() string {
 	return `## Documentation Prose
 
 Apply these rules to every piece of documentation you write or edit (` + docArtifactList() + `): documentation is part of the change, and prose that reads machine-written is a defect in it.
 
 ` + aiWritingTellsBullets + `- ` + bannedVocabularyLine() + `
+- Active voice and short, common words ("use", not "utilize"). Name the actor: "the parser rejects an empty key", not "an empty key is rejected".
+- A comment says what the code alone does not show. A doc comment states the contract a caller relies on: what the symbol does, what it returns, and when it fails. An inline comment says why the code is as it is: an intent, an invariant, a workaround, or a constraint from outside the file. A line the code already says needs no comment; restating it adds nothing and goes stale when the code moves.
 - Describe the code as it is, not as a change: no "this function was added to replace…", no "previously/now" narration outside CHANGELOG entries and migration notes. A doc comment must read correctly to someone who never saw the diff.
 - No decoration: no emoji, no bold-fronted bullet lists ("**Performance:** improved…"). Use sentence-case headings and straight quotes.
 - When the file you are editing already follows its own convention for headings, dashes, quotes, or lists, match the file; the rules above decide only where it sets none.
