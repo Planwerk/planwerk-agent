@@ -170,7 +170,8 @@ for the elaborate skill-versus-command format.
 
 ## 7. Change-family skills and the shared docs (`skill-auditor`)
 
-Skills: `implement`, `fix`, `diagnose`, `rebase`, `humanize`, `review`.
+Skills: `implement`, `fix`, `diagnose`, `rebase`, `restructure`, `humanize`,
+`review`.
 
 Shared docs, audited line by line: `interaction.md`, `house-style.md`,
 `humanizer.md`, `memory.md`, `commits.md`, `commits-fold.md`,

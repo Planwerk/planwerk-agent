@@ -191,7 +191,7 @@ planwerk-agent/
 ├── .claude-plugin/
 │   └── marketplace.json        # Claude Code marketplace catalog (this repo)
 ├── plugins/
-│   └── planwerk/               # The plugin: the fourteen interactive skills
+│   └── planwerk/               # The plugin: the fifteen interactive skills
 │       ├── .claude-plugin/
 │       │   └── plugin.json
 │       ├── shared/             # One source for the format, style, doctrine, gh calls
@@ -204,7 +204,7 @@ planwerk-agent/
 │       │   ├── interaction.md
 │       │   ├── memory.md              # Reading the project memory through brain memory
 │       │   ├── cross-repo.md
-│       │   ├── commits.md             # Trailers and cross-repo references
+│       │   ├── commits.md             # The message, trailers, cross-repo references
 │       │   ├── commits-fold.md        # The fold, the push, the SHA repair
 │       │   ├── github.md              # The gh commands every skill needs
 │       │   ├── github-relations.md    # Neighborhood query, sub-issue wiring
@@ -222,6 +222,7 @@ planwerk-agent/
 │           ├── implement/
 │           ├── meta/
 │           ├── rebase/
+│           ├── restructure/
 │           ├── review/
 │           └── revisit/
 ├── tools/

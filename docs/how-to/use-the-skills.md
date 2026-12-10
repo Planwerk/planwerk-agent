@@ -1,11 +1,12 @@
 # Use the skills
 
-planwerk-agent ships fourteen Claude Code Skills. Seven author the issues the
+planwerk-agent ships fifteen Claude Code Skills. Seven author the issues the
 rest of the pipeline consumes, one settles the decisions a Meta Issue deferred to
 a spike, one implements a prepared issue directly in your checkout, one reviews
 a change in your checkout before its pull request exists, one diagnoses a
 reported bug from a failing reproduction to its fix, one repairs a pull request
-whose checks went red, one rebases a pull request whose base moved, and one
+whose checks went red, one rebases a pull request whose base moved, one
+restructures a branch's commits into a history a reviewer can read, and one
 rewrites prose that reads machine-written:
 
 | Skill | What it does |
@@ -23,6 +24,7 @@ rewrites prose that reads machine-written:
 | `/planwerk:diagnose` | Reproduces a reported bug with a feedback loop that goes red before any theory, and fixes the root cause behind a regression test in one pull request |
 | `/planwerk:fix` | Repairs a pull request's failing CI checks, and asks you at the forks a diagnosis cannot settle |
 | `/planwerk:rebase` | Rebases a pull request onto its base in your checkout, resolves each conflict so both sides survive, settles the review threads the base already answered, and corrects what the rewrite left stale in the PR body |
+| `/planwerk:restructure` | Rewrites a branch assembled by hand or across sessions into the history it would have had if written in one go, with fixups folded in and every message in the house style, and leaves the content, the authors, and the trailers unchanged |
 | `/planwerk:humanize` | Rewrites existing prose to remove the signs of AI writing, preserving every fact |
 
 `draft` and `meta` replace the subcommands of the same names, which were
@@ -50,6 +52,9 @@ request; the skill reviews your branch, or your uncommitted changes, before one
 exists, and accounts for every file the change touches. `diagnose` exists only
 as a skill:
 its hypothesis checkpoint and its stop when no loop can be built both need you.
+So does `restructure`: who is credited when two authors' work meets in one
+commit, and whether to rewrite a history reviewers have already read, are
+yours to decide.
 
 ## Install
 
@@ -64,8 +69,9 @@ claude plugin install planwerk@planwerk-agent
 Restart Claude Code. `/planwerk:draft`, `/planwerk:elaborate`,
 `/planwerk:cleanup`, `/planwerk:audit`, `/planwerk:meta`, `/planwerk:decide`, `/planwerk:revisit`,
 `/planwerk:clarify`, `/planwerk:implement`, `/planwerk:review`,
-`/planwerk:diagnose`, `/planwerk:fix`, `/planwerk:rebase`, and
-`/planwerk:humanize` are now available in any session.
+`/planwerk:diagnose`, `/planwerk:fix`, `/planwerk:rebase`,
+`/planwerk:restructure`, and `/planwerk:humanize` are now available in any
+session.
 
 To update after a new release:
 
@@ -93,7 +99,11 @@ writes code, so it needs a clean working tree it can branch in, on an
 up-to-date default branch. `/planwerk:diagnose` writes code too: it needs a
 clean working tree on an up-to-date default branch, and the repository's own
 build and test tooling, which its loop runs. `/planwerk:fix` and `/planwerk:rebase`
-need the PR's own head branch checked out, with a clean working tree. `/planwerk:cleanup` and
+need the PR's own head branch checked out, with a clean working tree.
+`/planwerk:restructure` needs the branch it restructures checked out, with a
+clean working tree, and the repository's build and test tooling, which it runs
+at every commit it builds; without `gh` it restructures without the pull
+request. `/planwerk:cleanup` and
 `/planwerk:audit` examine the code itself, so they always run from inside a
 checkout, on an up-to-date default branch. `/planwerk:review` reviews the
 branch you are on as it stands, so it runs from a checkout's root and needs
@@ -326,6 +336,29 @@ and repairs the PR body: the SHA references the rewrite stranded, and the
 sentences a resolution changed the truth of, nothing else. See
 [Rebase a PR interactively](/how-to/rebase-a-pr-interactively).
 
+## Restructure a branch's commits
+
+```
+/planwerk:restructure
+```
+
+Run it on a branch that was put together by hand or across several sessions
+and reads like a diary: `wip`, `fix this and that`, `address review`, a commit
+and its revert. The skill reads the branch's net diff and every commit, plans
+the history the change would have had if it had been written in one go (each
+commit one change a reviewer can judge on its own, no commit that repairs
+another, every commit building), and shows you the plan before it builds
+anything. Every message follows the shape in `commits.md`, The message, unless
+your repository documents its own. The content does not change: the new
+branch ends on the old tree, which the skill proves by its hash. Each commit
+keeps the author and date of the commits it was built from and carries their
+trailers unchanged, and the skill adds none, no `Assisted-by` and no
+`Signed-off-by`. When two authors' work would meet in one commit, you decide
+who is credited. It builds on a detached `HEAD`, moves the branch only on your
+yes, pushes a published branch with `--force-with-lease`, and repairs the SHA
+references in the pull request body. See
+[Restructure a branch's commits](/how-to/restructure-a-branch).
+
 ## Humanize prose that reads machine-written
 
 ```
@@ -344,7 +377,8 @@ GitHub; you review the result with `git diff`. See
 
 Every skill reads GitHub freely and writes only once, behind an explicit
 confirmation. If you decline, nothing is created, `/planwerk:fix` and
-`/planwerk:rebase` push nothing, and `/planwerk:implement` and
+`/planwerk:rebase` push nothing, `/planwerk:restructure` leaves your branch
+where it was, and `/planwerk:implement` and
 `/planwerk:diagnose` leave their branch local. `/planwerk:review` writes to
 GitHub only when you ask it to post its report, and then one comment behind
 your yes. `/planwerk:humanize` never writes to GitHub at all: it edits files in
