@@ -13,7 +13,7 @@ import (
 
 // pluginRoot is the Claude Code plugin this repository ships as a marketplace:
 // the interactive audit/clarify/cleanup/decide/diagnose/draft/elaborate/fix/
-// humanize/implement/meta/rebase/review/revisit skills. Three replaced the
+// humanize/implement/meta/rebase/restructure/review/revisit skills. Three replaced the
 // subcommands of the same names; audit, elaborate, fix, implement, rebase, and
 // review stand beside theirs, which still run unattended.
 const pluginRoot = "../../plugins/planwerk"
@@ -25,7 +25,7 @@ const marketplaceManifest = "../../.claude-plugin/marketplace.json"
 // wantSkills is the skill set the plugin ships, in the sorted order the
 // discovered set is compared against. Adding or removing one is a deliberate
 // act, so it is pinned here rather than discovered.
-var wantSkills = []string{"audit", "clarify", "cleanup", "decide", "diagnose", "draft", "elaborate", "fix", "humanize", "implement", "meta", "rebase", "review", "revisit"}
+var wantSkills = []string{"audit", "clarify", "cleanup", "decide", "diagnose", "draft", "elaborate", "fix", "humanize", "implement", "meta", "rebase", "restructure", "review", "revisit"}
 
 // skillDirRef matches a `${CLAUDE_SKILL_DIR}/<path>` reference in a SKILL.md
 // body. Claude Code expands the variable to the skill's own directory, so every
@@ -196,8 +196,9 @@ func TestSharedDocsAreReferenced(t *testing.T) {
 // memorySkills are the skills that read the project memory through
 // `planwerk-agent brain memory`, per shared/memory.md. The other skills never
 // need it: draft describes an idea without planning it, humanize edits form
-// only, cleanup surveys code, and rebase reconciles two changes that already
-// exist without designing a new one. audit reads it because a recorded
+// only, cleanup surveys code, rebase reconciles two changes that already
+// exist without designing a new one, and restructure retells a change that
+// already exists without altering it. audit reads it because a recorded
 // decision can refute a finding, as it does for the audit command; review reads
 // it because the review command's session does, and a recorded decision refutes
 // a finding.
@@ -211,7 +212,7 @@ const brainMemoryRule = "Bash(planwerk-agent brain memory:*)"
 
 // TestPluginSkillsReadTheProjectMemory pins which skills read the project
 // memory: the ten that plan, judge, or change code load shared/memory.md, the
-// four others do not, and each of the ten may run the command that document
+// five others do not, and each of the ten may run the command that document
 // gives it, through a bare Bash entry or through brainMemoryRule.
 func TestPluginSkillsReadTheProjectMemory(t *testing.T) {
 	isMemorySkill := map[string]bool{}
@@ -247,12 +248,13 @@ func TestPluginSkillsReadTheProjectMemory(t *testing.T) {
 
 // freshSessionSkills are the skills whose closing handoff names a /planwerk:
 // skill: another or, for review, itself again. For fix that is the stop at a
-// check the moved base turned red, which it hands to /planwerk:rebase, and for
-// elaborate the implement skill it names beside the command. The other three
-// hand off to a command or to nobody: revisit and clarify to
+// check the moved base turned red, which it hands to /planwerk:rebase, for
+// elaborate the implement skill it names beside the command, and for
+// restructure the fix, review, or rebase skill the restructured branch needs.
+// The other three hand off to a command or to nobody: revisit and clarify to
 // `planwerk-agent implement`, which starts its own sessions, and humanize ends
 // without a next skill.
-var freshSessionSkills = []string{"audit", "cleanup", "decide", "diagnose", "draft", "elaborate", "fix", "implement", "meta", "rebase", "review"}
+var freshSessionSkills = []string{"audit", "cleanup", "decide", "diagnose", "draft", "elaborate", "fix", "implement", "meta", "rebase", "restructure", "review"}
 
 // freshSessionHandoff is the phrase each of those handoffs carries. A chain of
 // skills run in one conversation reaches compaction sooner, and a compaction can
@@ -260,7 +262,7 @@ var freshSessionSkills = []string{"audit", "cleanup", "decide", "diagnose", "dra
 const freshSessionHandoff = "in a fresh session (`/clear` or a new `claude`)"
 
 // TestPluginSkillsHandOffInAFreshSession pins the phrase in every
-// skill-to-skill handoff, so the eleven copies cannot drift apart. The body is
+// skill-to-skill handoff, so the twelve copies cannot drift apart. The body is
 // matched with its whitespace collapsed, since the phrase may break across a
 // wrapped line.
 func TestPluginSkillsHandOffInAFreshSession(t *testing.T) {
@@ -303,6 +305,55 @@ func TestBodyRewritingSkillsHandOffByThePlanComment(t *testing.T) {
 		if !strings.Contains(doc, want) {
 			t.Errorf("github.md lacks %q", want)
 		}
+	}
+}
+
+// gitCommitLine matches a `git commit` invocation in a skill body, up to the
+// end of its line.
+var gitCommitLine = regexp.MustCompile("git commit[^\n]*")
+
+// TestRestructureCarriesTrailersAndAuthors pins the promise /planwerk:restructure
+// makes about attribution: a rebuilt commit keeps the author of the commits it
+// was built from and carries their trailers, and the run adds none of its own.
+// A `-s` or a `--trailer` on its commit line would sign every rebuilt commit
+// as the person who ran the skill, and commits.md's rule that every commit
+// ends in Assisted-by and Signed-off-by would do the same unless it names the
+// exception.
+func TestRestructureCarriesTrailersAndAuthors(t *testing.T) {
+	body := readSkill(t, "restructure")
+
+	commits := gitCommitLine.FindAllString(body, -1)
+	if len(commits) == 0 {
+		t.Fatal("skill \"restructure\": no git commit line found; the rebuild commits each new commit")
+	}
+	for _, line := range commits {
+		for _, flag := range []string{" -s", "--signoff", "--trailer", "--no-verify"} {
+			if strings.Contains(line, flag) {
+				t.Errorf("skill \"restructure\": %q passes %s; a rebuilt commit carries its sources' trailers and no new one", line, strings.TrimSpace(flag))
+			}
+		}
+		if !strings.Contains(line, "--author=") || !strings.Contains(line, "--date=") {
+			t.Errorf("skill \"restructure\": %q does not set --author and --date; the committer would become the author", line)
+		}
+	}
+
+	for _, want := range []string{
+		"%(trailers:only)",                  // the sources' trailers are read from git, not retyped
+		"'<before>^{tree}' 'HEAD^{tree}'",   // the content is proven unchanged
+		"refs/heads/<branch> HEAD <before>", // the branch moves only from the tip it was found at
+		"--force-with-lease=",
+	} {
+		if !strings.Contains(body, want) {
+			t.Errorf("skill \"restructure\" lacks %q", want)
+		}
+	}
+
+	raw, err := os.ReadFile(filepath.Join(pluginRoot, "shared", "commits.md"))
+	if err != nil {
+		t.Fatalf("reading commits.md: %v", err)
+	}
+	if doc := strings.Join(strings.Fields(string(raw)), " "); !strings.Contains(doc, "so is a commit `/planwerk:restructure` builds") {
+		t.Error("commits.md does not exempt the commits /planwerk:restructure builds from its trailer rule, which contradicts the skill")
 	}
 }
 

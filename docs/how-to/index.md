@@ -29,6 +29,7 @@ solves one specific problem.
 - [Fix failing checks](/how-to/fix-failing-checks)
 - [Rebase a PR](/how-to/rebase-a-pr)
 - [Rebase a PR interactively](/how-to/rebase-a-pr-interactively)
+- [Restructure a branch's commits](/how-to/restructure-a-branch)
 - [Address review comments](/how-to/address-review-comments)
 - [Use local mode](/how-to/use-local-mode)
 - [Use impeccable for UI work](/how-to/use-impeccable-for-ui-work)

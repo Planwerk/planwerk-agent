@@ -95,6 +95,10 @@ export default defineConfig({
               link: '/how-to/rebase-a-pr-interactively',
             },
             {
+              text: "Restructure a branch's commits",
+              link: '/how-to/restructure-a-branch',
+            },
+            {
               text: 'Address review comments',
               link: '/how-to/address-review-comments',
             },

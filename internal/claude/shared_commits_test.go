@@ -61,6 +61,35 @@ func TestSharedCommitsDocMatchesTrailerBlock(t *testing.T) {
 	}
 }
 
+// TestSharedCommitsDocMatchesMessageShape fails when the skills and the
+// implement sessions stop agreeing on the shape of a commit message. The
+// skills read it from commits.md, The message; the implement prompt carries it
+// in its "Commits tell the story" pattern. /planwerk:restructure rewrites a
+// branch's messages into this shape, so a drift would leave a restructured
+// branch and an implemented one telling their changes two ways.
+func TestSharedCommitsDocMatchesMessageShape(t *testing.T) {
+	doc := readSharedDoc(t, sharedCommitsDoc)
+	prompt := implementThinkingPatterns()
+
+	for _, tc := range []struct {
+		rule   string
+		marker string
+	}{
+		{"the subject is in the imperative", "imperative"},
+		{"every line stays within 72 characters", "72 characters or fewer"},
+	} {
+		if !strings.Contains(prose(doc), prose(tc.marker)) {
+			t.Errorf("%s: %s does not mention %q", tc.rule, sharedCommitsDoc, tc.marker)
+		}
+		if !strings.Contains(prose(prompt), prose(tc.marker)) {
+			t.Errorf("%s: implementThinkingPatterns() does not mention %q", tc.rule, tc.marker)
+		}
+	}
+	if !strings.Contains(doc, "## The message") {
+		t.Errorf("%s has no \"## The message\" section, which the skills cite by name", sharedCommitsDoc)
+	}
+}
+
 // TestSharedCommitsDocMatchesFoldDiscipline fails when the shared doctrine and
 // the bare fix prompt stop agreeing on how a fix is folded into the commit that
 // caused it and published. The bare prompt is the one a human pastes into a
