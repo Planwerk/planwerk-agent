@@ -59,9 +59,9 @@ checkout.
 > the domain specialists, the feature-compliance check, the simplify finder and
 > the implementation verifier) constrains its output with Claude Code's
 > `--json-schema` flag. Like every command that starts a Claude session,
-> `review`, `audit` and `implement` require Claude Code v2.1.306+, the version
-> the read-only sessions' permission mode was verified on
-> ([design decision #123](/explanation/design-decisions)). The review and the
+> `review`, `audit` and `implement` require Claude Code v2.1.354+, the first
+> version whose `opus` alias runs Claude Opus 5.6
+> ([design decision #185](/explanation/design-decisions)). The review and the
 > audit run on `--claude-model`; the other five run on the `--finder-model`
 > tier. `--finder-tools` restricts the built-in tools of all seven.
 
@@ -741,7 +741,7 @@ planwerk-agent implement --wiki --capture-wiki --yes owner/repo#123
 
 `--dry-run`, `--print-prompt`, `--print-bare-prompt`, and `--print-plan-prompt`
 are mutually exclusive. The implement session runs in Claude Code's auto mode
-and requires Claude Code v2.1.306+.
+and requires Claude Code v2.1.354+.
 
 A session that ends without its implementation report (for example, its last
 turn ended on a summary instead of the report) is first resumed in place with a
