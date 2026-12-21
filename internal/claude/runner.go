@@ -33,8 +33,9 @@ const (
 	// PLANWERK_CLAUDE_TIMEOUT) (decision 74).
 	DefaultClaudeTimeout = 60 * time.Minute
 	// DefaultClaudeModel is the compiled-in model passed via --model. The "opus"
-	// alias runs the latest Opus release without re-pinning; override it with
-	// WithModel (--claude-model / PLANWERK_CLAUDE_MODEL) (decision 101).
+	// alias runs the latest Opus release the installed Claude Code knows, Opus
+	// 5.6 or newer from v2.1.354 on (decision 185); override it with WithModel
+	// (--claude-model / PLANWERK_CLAUDE_MODEL) (decision 101).
 	DefaultClaudeModel = "opus"
 	// DefaultPlanModel is the compiled-in model for the implement command's
 	// planning session; override it with WithPlanModel (--plan-model /
@@ -114,7 +115,7 @@ const (
 	// step), so auto mode is preferred over bypassPermissions precisely
 	// because it keeps those safety checks. Read-only commands (review,
 	// audit, …) pass an empty permission mode to runClaude and run in
-	// claudeReadOnlyPermissionMode. Requires Claude Code v2.1.306+; see
+	// claudeReadOnlyPermissionMode. Requires Claude Code v2.1.354+; see
 	// https://code.claude.com/docs/en/auto-mode-config.
 	claudeAutoPermissionMode = "auto"
 	// claudeReadOnlyPermissionMode is the --permission-mode claudeArgs passes
