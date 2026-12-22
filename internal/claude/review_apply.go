@@ -115,7 +115,7 @@ func BuildReviewApplyPrompt(ctx implement.ReviewApplyContext) string {
 - If a finding is a false positive or no longer applies, SKIP it and record why — do not invent a change to satisfy it.
 - An architectural finding, or a needs-discussion finding whose fix would change a public interface or observable behavior beyond the finding's own defect, needs a human decision: list it under Skipped as "needs discussion" and change nothing for it.
 - If there is nothing to fix after review, do NOT create an empty commit; output the report with an empty Resolved list and stop.
-` + escalationOKLine("", "") + ``)
+` + escalationOKLine(applyStopQualifier, "") + ``)
 
 	return sb.String()
 }

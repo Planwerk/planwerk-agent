@@ -174,4 +174,4 @@ EVERY commit you create MUST end with exactly these two trailers, in this order 
 - If a finding is a false positive or no longer applies, SKIP it and record why — do not invent a change to satisfy it.
 - An architectural finding, or a needs-discussion finding whose fix would change a public interface or observable behavior beyond the finding's own defect, needs a human decision: list it under Skipped as "needs discussion" and change nothing for it.
 - If there is nothing to fix after review, do NOT create an empty commit; output the report with an empty Resolved list and stop.
-- It is OK to stop and report BLOCKED or NEEDS_CONTEXT. Bad work is worse than no work; escalating is not penalized.
+- It is OK to stop and report BLOCKED or NEEDS_CONTEXT for the conditions the Status section names — never for a single finding, which you skip with its reason. Bad work is worse than no work; escalating is not penalized.
