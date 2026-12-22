@@ -1101,7 +1101,7 @@ func TestRun_ResumeFeedsPriorSessionAccount(t *testing.T) {
 		ResumeState: &github.ResumeState{Branch: testResumeBranch, Commits: []github.Commit{{SHA: "abc1234", Subject: "wip"}}},
 		IssueComments: []github.IssueComment{
 			{Body: formatPlanComment("## Implementation Plan (issue #42)\n\nSTATUS: PLAN_READY", "", "")},
-			{Body: formatProgressNoteComment(account, 42, "claude-opus-5-5")},
+			{Body: formatProgressNoteComment(account, 42, "claude-opus-5-6")},
 		},
 	}
 	cl := &fakeClaude{report: validImplReport}

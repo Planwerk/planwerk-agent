@@ -20,7 +20,7 @@ import (
 
 const (
 	testRepoRef       = "acme/widgets"
-	testAnalysisModel = "claude-opus-5-5"
+	testAnalysisModel = "claude-opus-5-6"
 	testReviewModel   = "claude-fable-5-1"
 )
 

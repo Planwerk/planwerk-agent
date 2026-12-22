@@ -333,7 +333,7 @@ func TestMergePartitions_StrongestVerdictAndJoinedSummaries(t *testing.T) {
 		{
 			Summary:        "Second partition leaks a handle.",
 			Recommendation: "do not merge because Leaked handle in b.go closes nothing",
-			Model:          "claude-opus-5-5",
+			Model:          "claude-opus-5-6",
 			Findings: []report.Finding{
 				{ID: "C-001", Severity: report.SeverityCritical, Title: "Leaked handle", File: "b.go", Line: 4},
 				{ID: "I-001", Severity: report.SeverityInfo, Title: "Naming", File: "b.go", Line: 9},
@@ -349,7 +349,7 @@ func TestMergePartitions_StrongestVerdictAndJoinedSummaries(t *testing.T) {
 	if got.Recommendation != results[1].Recommendation {
 		t.Errorf("Recommendation = %q, want the strongest verdict %q", got.Recommendation, results[1].Recommendation)
 	}
-	if got.Model != "claude-opus-5-5" {
+	if got.Model != "claude-opus-5-6" {
 		t.Errorf("Model = %q, want the first non-empty one", got.Model)
 	}
 	if len(got.Findings) != 3 {

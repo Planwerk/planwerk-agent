@@ -249,7 +249,7 @@ func redirectCacheRoot(t *testing.T, root string) string {
 
 // okTurn is the script line of a successful turn: an init event naming the
 // resolved model, then a result event.
-const okTurn = `printf '%s\n' '{"type":"system","subtype":"init","model":"claude-opus-5-5"}' '{"type":"result","result":"ok"}'`
+const okTurn = `printf '%s\n' '{"type":"system","subtype":"init","model":"claude-opus-5-6"}' '{"type":"result","result":"ok"}'`
 
 // structureTurn is okTurn for a structuring session, whose result is JSON.
 const structureTurn = `printf '%s\n' '{"type":"system","subtype":"init","model":"claude-sonnet-5"}' '{"type":"result","result":"{}"}'`
@@ -469,7 +469,7 @@ var v4UUID = regexp.MustCompile(`^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-
 func TestRunSession_RecordsHowTheSessionRan(t *testing.T) {
 	argvFile := filepath.Join(t.TempDir(), "argv")
 	fakeClaude(t, "cat >/dev/null\nprintf '%s\\n' \"$@\" > '"+argvFile+"'\nprintf '%s\\n' "+
-		`'{"type":"system","subtype":"init","model":"claude-opus-5-5","tools":["Read","Grep"]}' `+
+		`'{"type":"system","subtype":"init","model":"claude-opus-5-6","tools":["Read","Grep"]}' `+
 		`'{"type":"assistant","message":{"content":[{"type":"tool_use","name":"Read"},{"type":"tool_use","name":"Grep"}]}}' `+
 		`'{"type":"system","subtype":"compact_boundary","compact_metadata":{"trigger":"auto","pre_tokens":1}}' `+
 		`'{"type":"assistant","message":{"content":[{"type":"tool_use","name":"Agent"}]}}' `+
@@ -571,12 +571,12 @@ func TestRunSession_FailedTurnKeepsItsCompactions(t *testing.T) {
 // emptyResultTurn is the script line of a turn that ended cleanly with an
 // empty result and no assistant text before it: an init event naming the
 // resolved model, then a successful result event without text.
-const emptyResultTurn = `printf '%s\n' '{"type":"system","subtype":"init","model":"claude-opus-5-5"}' ` +
+const emptyResultTurn = `printf '%s\n' '{"type":"system","subtype":"init","model":"claude-opus-5-6"}' ` +
 	`'{"type":"result","subtype":"success","is_error":false,"result":""}'`
 
 // narratedEmptyResultTurn is emptyResultTurn with an assistant text before
 // the result event.
-const narratedEmptyResultTurn = `printf '%s\n' '{"type":"system","subtype":"init","model":"claude-opus-5-5"}' ` +
+const narratedEmptyResultTurn = `printf '%s\n' '{"type":"system","subtype":"init","model":"claude-opus-5-6"}' ` +
 	`'{"type":"assistant","message":{"content":[{"type":"text","text":"Waiting for the tests."}]}}' ` +
 	`'{"type":"result","subtype":"success","is_error":false,"result":""}'`
 

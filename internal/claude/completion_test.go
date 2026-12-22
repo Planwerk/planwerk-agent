@@ -33,7 +33,7 @@ func scriptedClient(t *testing.T, script func(call int, spec runSpec, prompt str
 const (
 	completeImplementReport = "## Implementation Report (issue #42)\n\nSTATUS: DONE"
 	// testResolvedModel stands in for the exact model id the envelope reports.
-	testResolvedModel = "claude-opus-5-5"
+	testResolvedModel = "claude-opus-5-6"
 )
 
 // TestRunWithCompletionNudge_CompleteFirstTry locks the happy path: a session

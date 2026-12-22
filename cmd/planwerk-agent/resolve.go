@@ -162,7 +162,7 @@ const envImplementModel = "PLANWERK_IMPLEMENT_MODEL"
 
 // envImplementWorkerModel overrides the model the implementer subagents run on
 // in the implement/ship commands' orchestrated mode (e.g. "opus",
-// "claude-opus-5-5"). Empty or unset keeps orchestrator mode OFF and the
+// "claude-opus-5-6"). Empty or unset keeps orchestrator mode OFF and the
 // implement session writes the code itself, as before the worker tier existed.
 // The --implement-worker-model CLI flag takes precedence when explicitly set.
 const envImplementWorkerModel = "PLANWERK_IMPLEMENT_WORKER_MODEL"

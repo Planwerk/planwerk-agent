@@ -90,7 +90,7 @@ func TestReadStream_PrefersStructuredOutputOnResultEvent(t *testing.T) {
 }
 
 func TestReadStream_CapturesResolvedModelFromInitEvent(t *testing.T) {
-	const stream = `{"type":"system","subtype":"init","model":"claude-opus-5-5"}
+	const stream = `{"type":"system","subtype":"init","model":"claude-opus-5-6"}
 {"type":"assistant","message":{"content":[{"type":"text","text":"hi"}]}}
 {"type":"result","result":"ok"}
 `
@@ -98,8 +98,8 @@ func TestReadStream_CapturesResolvedModelFromInitEvent(t *testing.T) {
 	if err != nil {
 		t.Fatalf("readStream: %v", err)
 	}
-	if out.model != "claude-opus-5-5" {
-		t.Errorf("resolved model = %q, want %q", out.model, "claude-opus-5-5")
+	if out.model != "claude-opus-5-6" {
+		t.Errorf("resolved model = %q, want %q", out.model, "claude-opus-5-6")
 	}
 }
 
@@ -610,13 +610,13 @@ func TestReadStream_SkipsALineOverTheLimit(t *testing.T) {
 // last line without its newline: both are read whole.
 func TestReadStream_AssemblesALineLongerThanTheBuffer(t *testing.T) {
 	text := strings.Repeat("y", 3*streamReadBufferBytes)
-	stream := `{"type":"system","subtype":"init","model":"claude-opus-5-5"}` + "\r\n" +
+	stream := `{"type":"system","subtype":"init","model":"claude-opus-5-6"}` + "\r\n" +
 		`{"type":"result","result":"` + text + `"}`
 	out, err := readStream(strings.NewReader(stream), "review", &recordingSink{})
 	if err != nil {
 		t.Fatalf("readStream: %v", err)
 	}
-	if out.model != "claude-opus-5-5" {
+	if out.model != "claude-opus-5-6" {
 		t.Errorf("model = %q, want the id of the CRLF-terminated init line", out.model)
 	}
 	if final := out.final.String(); final != text {
