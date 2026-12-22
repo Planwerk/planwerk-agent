@@ -49,6 +49,26 @@ Before rewriting, the skill looks for a committed `STYLE_GUIDE.md` (repo root,
 contradicts the catalog — it mandates em dashes, title-cased headings, emoji —
 the guide wins, and the skill says which rules it suspended.
 
+## Your uncommitted edits
+
+The rewrite goes into the files as they stand on disk. If a file already has
+uncommitted edits, the diff afterwards holds your edits and the rewrite, and
+going back to the last commit loses both. Once the file list is settled, the
+skill names every file in it with uncommitted changes, untracked files included,
+and recommends that you commit them first. It never commits for you.
+
+If you go ahead without a commit, Claude Code's
+[rewind](https://code.claude.com/docs/en/checkpointing) undoes only the rewrite:
+
+1. Run `/rewind` in the session that ran the skill.
+2. Pick the last message you sent before the rewrite: `/planwerk:humanize`,
+   unless you replied since.
+3. Choose **Restore code**.
+
+Your uncommitted edits come back as they were before the rewrite. Rewind before
+you edit further: it undoes the rewrite in every file of the run, and it
+discards any edit made to those files after the rewrite.
+
 ## The same rules bind generation
 
 The catalog is not only a repair tool. Its compact form is in force wherever

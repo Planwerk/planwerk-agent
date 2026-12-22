@@ -370,8 +370,9 @@ patterns that mark text as AI-generated — inflated significance, the AI
 vocabulary, forced triads, em dashes, filler — while preserving every fact,
 the document's language, and its register. A committed `STYLE_GUIDE.md`
 outranks the catalog. It edits your working tree only and never touches
-GitHub; you review the result with `git diff`. See
-[Humanize documentation](/how-to/humanize-documentation).
+GitHub; you review the result with `git diff`. When a file has uncommitted
+changes, the skill says so before it rewrites and recommends committing them
+first. See [Humanize documentation](/how-to/humanize-documentation).
 
 ## Nothing reaches GitHub without a yes
 
