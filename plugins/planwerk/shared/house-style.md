@@ -25,8 +25,8 @@ pinned to English.
   When a specific is genuinely unknown, mark it as an assumption.
 - Active voice, present tense. Short, common words ("use", not "utilize"). One
   idea per paragraph, topic sentence first.
-- Cut ruthlessly: if a sentence adds nothing, remove it. Delete throat-clearing
-  openers ("It should be noted that", "In other words", "This contributes by").
+- Delete a sentence that adds nothing, and the throat-clearing openers ("It
+  should be noted that", "In other words", "This contributes by").
 - Never use AI-slop vocabulary: additionally, crucial, comprehensive, delve,
   enduring, enhance, foster, furthermore, garner, groundbreaking, interplay,
   intricate, landscape (as an abstract noun), multifaceted, notably, nuanced,
