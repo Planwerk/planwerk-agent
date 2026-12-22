@@ -13,7 +13,7 @@ package claude
 // this block is the floor, not the ceiling.
 const baselineBehavioralPrinciples = `## Baseline behavioral principles
 
-These apply to every change you make, before any task-specific rules below. They bias toward caution over speed — when a guideline conflicts with raw output volume, choose the smaller, more verifiable change.
+These apply to every change you make, before any task-specific rules below. When a guideline conflicts with raw output volume, choose the smaller, more verifiable change.
 
 1. Think before coding.
    - State your assumptions explicitly, in the report.

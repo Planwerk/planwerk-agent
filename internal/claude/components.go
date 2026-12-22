@@ -248,7 +248,7 @@ Apply these rules to all prose you write (descriptions, motivations, summaries, 
 - Be concrete: name the actual behavior, component, file, or change — not "improve the system" or "various aspects". This rule is subordinate to accuracy: NEVER invent a specific (a file path, symbol, or number) just to sound concrete. When a specific is genuinely unknown, mark it as an assumption rather than fabricating it.
 - An inventory is enumerated or it is not summarized: NEVER write "most of the findings", "the main items", or "nothing else notable" unless you listed the full set first. When the set is too large to list, give its count and name what you left out — a partial list presented as a whole one reads as coverage the work never had.
 - Active voice, present tense. Short, common words ("use", not "utilize"). One idea per paragraph, topic sentence first.
-- Cut ruthlessly: if a sentence adds nothing, remove it. Delete throat-clearing openers ("It should be noted that", "In other words", "This contributes by").
+- Delete a sentence that adds nothing, and the throat-clearing openers ("It should be noted that", "In other words", "This contributes by").
 - ` + bannedVocabularyLine() + `
 - Vary sentence length. Do not dress up your own work with adjectives ("critical fix", "powerful feature"). Write "This change…", not a bare "This…".
 ` + aiWritingTellsBullets + `
