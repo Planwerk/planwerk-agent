@@ -357,6 +357,42 @@ func TestRestructureCarriesTrailersAndAuthors(t *testing.T) {
 	}
 }
 
+// TestHumanizeKeepsTheRewriteApart pins how /planwerk:humanize protects edits
+// the author has not committed. The check runs before the rewrite, because
+// afterwards git cannot tell the two apart. The rewrite goes through the file
+// tools, because Claude Code's rewind does not track a file only Bash changed.
+// The report names rewind together with what it discards.
+func TestHumanizeKeepsTheRewriteApart(t *testing.T) {
+	phases := map[string]string{}
+	for _, part := range strings.Split(readSkill(t, "humanize"), "\n## ")[1:] {
+		title, text, _ := strings.Cut(part, "\n")
+		name, _, _ := strings.Cut(title, " — ")
+		phases[name] = strings.Join(strings.Fields(text), " ")
+	}
+
+	for phase, wants := range map[string][]string{
+		"Phase 1": {
+			"git status --short -- <files>",
+			"untracked (`??`)",
+			"**Commit first** (recommended)",
+			"**Rewrite anyway**",
+			"Never commit, stash, or discard",
+		},
+		"Phase 3": {"with Edit or Write, never through Bash"},
+		"Phase 4": {
+			"`/rewind`",
+			"**Restore code**",
+			"discards any edit made to those files after the rewrite",
+		},
+	} {
+		for _, want := range wants {
+			if !strings.Contains(phases[phase], want) {
+				t.Errorf("skill \"humanize\": %s lacks %q", phase, want)
+			}
+		}
+	}
+}
+
 // readSkill returns the SKILL.md of the named plugin skill.
 func readSkill(t *testing.T, name string) string {
 	t.Helper()
