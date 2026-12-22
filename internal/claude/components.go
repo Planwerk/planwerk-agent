@@ -714,13 +714,21 @@ func unattendedSessionLine(escalation, final string) string {
 // escalationOKLine returns the "## Hard rules" bullet that permits a session
 // to end on an escalation verdict instead of forcing a result, shared by the
 // implement, fix, simplify-apply, and review-apply prompts and their bare
-// variants. qualifier follows the two verdicts (implement bounds them to its
-// stop conditions), tail follows the shared sentence; both are "" when the
-// caller adds nothing. The plan prompt keeps its own form ("A wrong plan is
-// worse than no plan"). The bullet carries its own trailing newline.
+// variants. qualifier follows the two verdicts and bounds them to the stop
+// conditions the caller's prompt names; every caller passes one, because an
+// unbounded permission to stop invites a stop the task does not need. tail
+// follows the shared sentence and is "" when the caller adds nothing. The plan
+// prompt keeps its own form ("A wrong plan is worse than no plan"). The bullet
+// carries its own trailing newline.
 func escalationOKLine(qualifier, tail string) string {
 	return "- It is OK to stop and report BLOCKED or NEEDS_CONTEXT" + qualifier + ". Bad work is worse than no work; escalating is not penalized." + tail + "\n"
 }
+
+// applyStopQualifier bounds escalationOKLine in the simplify-apply and
+// review-apply prompts. Both skip a finding they cannot act on, and an
+// escalation ends the whole pass with the remaining findings unapplied, so one
+// finding is never a reason to stop.
+const applyStopQualifier = " for the conditions the Status section names — never for a single finding, which you skip with its reason"
 
 // noSkipHooksLine returns the single "## Hard rules" bullet that forbids
 // bypassing pre-commit / CI hooks, shared by every builder whose session

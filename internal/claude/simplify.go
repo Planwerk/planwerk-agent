@@ -171,7 +171,7 @@ func BuildSimplifyApplyPrompt(ctx implement.SimplifyApplyContext) string {
 	sb.WriteString(`- NEVER fabricate file paths, line numbers, or symbols — open the file before claiming.
 - If a finding no longer applies, would change behavior, or touches a guardrail area, SKIP it and record why — do not force it.
 - If there is nothing to simplify after review, do NOT create an empty commit; output the report with an empty Applied list and stop.
-` + escalationOKLine("", "") + ``)
+` + escalationOKLine(applyStopQualifier, "") + ``)
 
 	return sb.String()
 }

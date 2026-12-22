@@ -258,4 +258,4 @@ EVERY commit you create MUST end with exactly these two trailers, in this order 
 - NEVER claim "fixed" without either the local verification the Diagnosis Workflow ends on or an explicit "not reproducible locally" note in the report.
 - If you cannot diagnose a failure from the logs (truncation, infra flake, expired secret, third-party check without logs), STOP and explain — do not invent a fix.
 - If there is nothing to commit after the fix attempt, do NOT create an empty commit; output the report and stop.
-- It is OK to stop and report BLOCKED or NEEDS_CONTEXT. Bad work is worse than no work; escalating is not penalized. Emit the matching STATUS and do not push a placebo fix.
+- It is OK to stop and report BLOCKED or NEEDS_CONTEXT for the conditions above. Bad work is worse than no work; escalating is not penalized. Emit the matching STATUS and do not push a placebo fix.

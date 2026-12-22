@@ -241,7 +241,7 @@ func BuildFixPrompt(ctx fix.Context) string {
 - NEVER claim "fixed" without either the local verification the Diagnosis Workflow ends on or an explicit "not reproducible locally" note in the report.
 - If you cannot diagnose a failure from the logs (truncation, infra flake, expired secret, third-party check without logs), STOP and explain — do not invent a fix.
 - If there is nothing to commit after the fix attempt, do NOT create an empty commit; output the report and stop.
-` + escalationOKLine("", " Emit the matching STATUS and do not push a placebo fix.") + ``)
+` + escalationOKLine(" for the conditions above", " Emit the matching STATUS and do not push a placebo fix.") + ``)
 
 	return sb.String()
 }
@@ -421,7 +421,7 @@ gh run view <run-id> --repo %s --log-failed
 - NEVER claim "fixed" without either the local verification the Diagnosis Workflow ends on or an explicit "not reproducible locally" note in the report.
 - If you cannot diagnose a failure from the logs (truncation, infra flake, expired secret, third-party check without logs), STOP and explain — do not invent a fix.
 - If there is nothing to commit after the fix attempt, do NOT create an empty commit; output the report and stop.
-` + escalationOKLine("", " Emit the matching STATUS and do not push a placebo fix.") + ``)
+` + escalationOKLine(" for the conditions above", " Emit the matching STATUS and do not push a placebo fix.") + ``)
 
 	return sb.String()
 }
