@@ -306,12 +306,12 @@ source commits, and from nothing else:
   they first appear:
 
   ```
-  source 1:  Assisted-by: Claude:claude-opus-5-5
+  source 1:  Assisted-by: Claude:claude-opus-5-6
              Signed-off-by: Alice Doe <alice@example.org>
-  source 2:  Assisted-by: Claude:claude-sonnet-5-5
+  source 2:  Assisted-by: Claude:claude-sonnet-5-6
              Signed-off-by: Alice Doe <alice@example.org>
-  new:       Assisted-by: Claude:claude-opus-5-5
-             Assisted-by: Claude:claude-sonnet-5-5
+  new:       Assisted-by: Claude:claude-opus-5-6
+             Assisted-by: Claude:claude-sonnet-5-6
              Signed-off-by: Alice Doe <alice@example.org>
   ```
 

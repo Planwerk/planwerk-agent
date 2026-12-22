@@ -92,7 +92,7 @@ func TestForbids(t *testing.T) {
 		{"Never use Co-authored-by, always use Assisted-by.", false},
 		{"You must add an Assisted-by trailer, never a Co-authored-by one.", false},
 		{"Commits carry `Assisted-by` above `Signed-off-by`, and never `Co-authored-by`.", false},
-		{"Name yourself in an `Assisted-by` trailer. Append your exact model id when your runtime provides it (`Assisted-by: Claude:claude-opus-5-5`); otherwise emit `Assisted-by: Claude` alone — never guess the id. Drop any bracketed suffix such as `[1m]`: it names a context window, not the model. Pass the trailer as the final `-m` paragraph, not via `--trailer`: git places `--trailer` values *after* the sign-off, which breaks the order.", false},
+		{"Name yourself in an `Assisted-by` trailer. Append your exact model id when your runtime provides it (`Assisted-by: Claude:claude-opus-5-6`); otherwise emit `Assisted-by: Claude` alone — never guess the id. Drop any bracketed suffix such as `[1m]`: it names a context window, not the model. Pass the trailer as the final `-m` paragraph, not via `--trailer`: git places `--trailer` values *after* the sign-off, which breaks the order.", false},
 		{"Never push to main, and add Assisted-by to every commit.", false},
 		{"1. **You must disclose in your initial issue or pull request that you used AI/LLM, as well as the tools/models you used.**", false},
 		{"Do not add comments that restate what the code already says, narrate the change itself (that belongs in the commit message or PR description).", false},

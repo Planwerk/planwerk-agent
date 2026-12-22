@@ -88,8 +88,8 @@ unchanged. One built from several carries every line of their blocks, a
 duplicate kept once, grouped by key in the order the keys first appear:
 
 ```
-Assisted-by: Claude:claude-opus-5-5
-Assisted-by: Claude:claude-sonnet-5-5
+Assisted-by: Claude:claude-opus-5-6
+Assisted-by: Claude:claude-sonnet-5-6
 Signed-off-by: Alice Doe <alice@example.org>
 ```
 

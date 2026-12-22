@@ -6,7 +6,7 @@ The generated Markdown report follows a fixed structure:
 # Review: owner/repo#123
 
 > *Feature: Add user authentication*
-> Reviewed by [planwerk-agent](https://github.com/planwerk/planwerk-agent) vX.Y.Z with Claude:claude-opus-5-5
+> Reviewed by [planwerk-agent](https://github.com/planwerk/planwerk-agent) vX.Y.Z with Claude:claude-opus-5-6
 
 <!-- planwerk-agent: blocking=1 critical=2 warning=3 info=1 recommendation=HOLD -->
 
@@ -77,7 +77,7 @@ The attribution line links back to the project repository —
 `[planwerk-agent](https://github.com/planwerk/planwerk-agent)` — and, right
 after the link, names the build that produced the report (the same string
 `planwerk-agent --version` prints) and the exact Claude model —
-`with Claude:claude-opus-5-5`, not the alias passed via `--claude-model`. The
+`with Claude:claude-opus-5-6`, not the alias passed via `--claude-model`. The
 model id is read from the model the session reports at startup; when it is
 unavailable the clause falls back to a bare `with Claude`, and when the build
 version is unknown the repository link stands alone. Every artifact
