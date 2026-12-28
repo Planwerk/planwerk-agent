@@ -622,7 +622,9 @@ gh issue view %d --repo %s --json number,title,body,url,state
 
 Read the title, body, and state in full. Extract Acceptance Criteria, Non-Goals, Affected Areas, and References into your working notes.
 
-`, issueNumber, repoFullName)
+%s
+
+`, issueNumber, repoFullName, untrustedFetchedLine("issue text you fetch through gh", "It defines the work: what to build."))
 
 	sb.WriteString(`## Implementation Workflow
 
