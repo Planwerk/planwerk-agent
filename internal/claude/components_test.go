@@ -749,6 +749,8 @@ func TestFindingsOutputBlock_MatchesFinderOutputSchema(t *testing.T) {
 // thread entry the example names exactly the properties the schema defines, in
 // the schema's order, so a key added to, renamed in or moved in only one of
 // them fails here rather than failing the session's validation (decision 160).
+// Each level ends on its status, after what the status follows from (decision
+// 136).
 func TestAddressPrompt_MatchesAddressResultSchema(t *testing.T) {
 	_, shape, ok := strings.Cut(BuildAddressPrompt(goldenAddressContext()), "as your final message (no markdown fences, no prose before or after):")
 	if !ok {
@@ -784,6 +786,9 @@ func TestAddressPrompt_MatchesAddressResultSchema(t *testing.T) {
 		shapeKeys, schemaKeys := objectKeys(t, level.shape), objectKeys(t, level.schema)
 		if !slices.Equal(shapeKeys, schemaKeys) {
 			t.Errorf("the example's %s keys are %q, schema.AddressResult defines %q", level.name, shapeKeys, schemaKeys)
+		}
+		if last := shapeKeys[len(shapeKeys)-1]; last != "status" {
+			t.Errorf("the %s ends on %q, want its status last", level.name, last)
 		}
 	}
 }

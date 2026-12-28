@@ -21,18 +21,18 @@
     "addressedThread": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["thread_id", "status", "summary"],
+      "required": ["thread_id", "summary", "status"],
       "properties": {
         "thread_id": { "type": "string" },
-        "status": {
-          "type": "string",
-          "enum": ["DONE", "DONE_WITH_CONCERNS", "BLOCKED", "NEEDS_CONTEXT"]
-        },
-        "summary": { "type": "string" },
         "files": {
           "description": "Repo-relative paths the follow-up change touched. Omitted or null when nothing changed.",
           "type": ["array", "null"],
           "items": { "type": "string" }
+        },
+        "summary": { "type": "string" },
+        "status": {
+          "type": "string",
+          "enum": ["DONE", "DONE_WITH_CONCERNS", "BLOCKED", "NEEDS_CONTEXT"]
         }
       }
     }

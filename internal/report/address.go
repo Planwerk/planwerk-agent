@@ -21,15 +21,16 @@ type AddressResult struct {
 }
 
 // AddressedThread is the per-thread verdict: the GraphQL thread ID the session
-// acted on, its terminal status, a one-line summary of the change, and the
-// files it touched. Files is omitted when the session changed nothing (e.g. a
-// thread it could not address).
+// acted on, the files it touched, a one-line summary of the change, and the
+// thread's terminal status, in the order the session writes them (decision
+// 136). Files is omitted when the session changed nothing (e.g. a thread it
+// could not address).
 type AddressedThread struct {
-	ThreadID string `json:"thread_id"`
+	ThreadID string   `json:"thread_id"`
+	Files    []string `json:"files,omitempty"`
+	Summary  string   `json:"summary"`
 	// Status mirrors the top-level enum: DONE, DONE_WITH_CONCERNS, BLOCKED,
 	// NEEDS_CONTEXT. The orchestrator only resolves threads marked DONE or
 	// DONE_WITH_CONCERNS, and only under --resolve.
-	Status  string   `json:"status"`
-	Summary string   `json:"summary"`
-	Files   []string `json:"files,omitempty"`
+	Status string `json:"status"`
 }
