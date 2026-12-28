@@ -318,6 +318,6 @@ wrong and repeating it will not help. Hand that back to the author, or to
   SHA Phase 1 verified.
 - After a fold, no SHA left in the PR body points at a commit the fold replaced,
   and nothing else in that body was edited.
-- Every commit ends with the trailers `commits.md` asks for, and carries no
-  `Co-authored-by`.
+- Every commit you created ends with the trailers `commits.md` asks for, and you
+  added no `Co-authored-by`.
 - The report is English, whatever language the conversation used.

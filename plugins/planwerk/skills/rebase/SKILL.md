@@ -455,6 +455,6 @@ back red for a reason the rebase did not introduce.
   traces to a change the rebase made, and nothing else in the body moved.
 - Every thread you resolved carries a reply naming a commit or pull request in
   the upstream range, and no thread was resolved on a path match alone.
-- Every commit still carries its trailers in the order `commits.md` gives them,
-  and no `Co-authored-by`.
+- Every replayed commit carries exactly the trailers it had at `<before>`; none
+  was added, edited, or dropped.
 - The report is English, whatever language the conversation used.
