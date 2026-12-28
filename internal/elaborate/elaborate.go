@@ -254,9 +254,7 @@ func (r *Runner) Run(w io.Writer, opts Options) error {
 	if err != nil {
 		return fmt.Errorf("claude elaborate: %w", err)
 	}
-	// A session that ended on a question or a closing remark structures into
-	// an empty shell; written back, it would replace the issue's own text.
-	if strings.TrimSpace(result.Description) == "" || len(result.AcceptanceCriteria) == 0 {
+	if emptyShell(result) {
 		return fmt.Errorf("the elaboration came back without a Description or without Acceptance Criteria; nothing was written to issue #%d (rerun, or use --no-cache if a cached result is involved)", number)
 	}
 	if result.Title == "" {
@@ -279,6 +277,13 @@ func (r *Runner) Run(w io.Writer, opts Options) error {
 
 	slog.Info("elaboration complete")
 	return r.finish(w, result, owner, name, number, opts, sourceContinued)
+}
+
+// emptyShell reports whether an elaboration lacks a Description or Acceptance
+// Criteria. A session that ended on a question or a closing remark structures
+// into such a result; written back, it would replace the issue's own text.
+func emptyShell(r *Result) bool {
+	return strings.TrimSpace(r.Description) == "" || len(r.AcceptanceCriteria) == 0
 }
 
 // finish renders the elaborated result and applies the configured update
@@ -371,8 +376,9 @@ func elaborateCacheKey(owner, name string, number int, issue *github.Issue, rela
 // passingReviewScore, refines the draft to close the reported gaps — bounded by
 // opts.MaxReviewIterations. The final score is attached to the result so
 // near-misses are surfaced; gaps and the "what a 10 looks like" target that
-// survive the budget are surfaced too rather than silently published. Any
-// reviewer or refinement error keeps the best draft so far.
+// survive the loop are surfaced too rather than silently published. A reviewer
+// error, a refinement error, and a refinement that comes back empty all keep
+// the draft at hand.
 //
 // The reviewer is a fresh call per round that sees the issue and the draft but
 // never the previous score, so it cannot be talked upward by a number it
@@ -410,10 +416,7 @@ func (r *Runner) runReviewLoop(dir string, baseCtx Context, result *Result, opts
 		if i == maxIter {
 			// Out of budget — surface the score, surviving gaps, and target.
 			slog.Warn("elaboration still has gaps after max iterations", "score", review.Score, "gaps", len(gaps))
-			result.UnresolvedGaps = gaps
-			result.ReviewTarget = review.ToReachTen
-			result.Body = BuildIssueBody(result)
-			return result
+			return stopWithGaps(result, gaps, review.ToReachTen)
 		}
 
 		priorBody := result.Body
@@ -424,8 +427,11 @@ func (r *Runner) runReviewLoop(dir string, baseCtx Context, result *Result, opts
 		refined, err := r.Claude.Elaborate(dir, refineCtx)
 		if err != nil {
 			slog.Warn("elaboration refinement failed; keeping current draft", "iteration", i, "err", err)
-			result.Body = BuildIssueBody(result)
-			return result
+			return stopWithGaps(result, gaps, review.ToReachTen)
+		}
+		if emptyShell(refined) {
+			slog.Warn("refinement came back without a Description or without Acceptance Criteria; keeping current draft", "iteration", i)
+			return stopWithGaps(result, gaps, review.ToReachTen)
 		}
 		if refined.Title == "" {
 			refined.Title = result.Title
@@ -442,13 +448,19 @@ func (r *Runner) runReviewLoop(dir string, baseCtx Context, result *Result, opts
 		if refined.Body == priorBody {
 			slog.Warn("refinement returned an unchanged draft; stopping the loop",
 				"iteration", i, "score", review.Score, "gaps", len(gaps))
-			result.UnresolvedGaps = gaps
-			result.ReviewTarget = review.ToReachTen
-			result.Body = BuildIssueBody(result)
-			return result
+			return stopWithGaps(result, gaps, review.ToReachTen)
 		}
 		result = refined
 	}
+	return result
+}
+
+// stopWithGaps ends the review loop on the draft at hand and records the gaps
+// its last review found, with the reviewer's target, in the published body.
+func stopWithGaps(result *Result, gaps []string, target string) *Result {
+	result.UnresolvedGaps = gaps
+	result.ReviewTarget = target
+	result.Body = BuildIssueBody(result)
 	return result
 }
 
