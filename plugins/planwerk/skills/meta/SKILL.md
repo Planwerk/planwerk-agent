@@ -104,7 +104,7 @@ A Sub Issue whose Description rests on a recommendation from the decisions
 block says so. It states the recommendation as assumed, not as settled, and
 cites the item's code ("assuming D3"). `/planwerk:decide` finds the Sub Issues
 it must correct by that code; one that restates a recommendation as fact is one
-it cannot find.
+it can miss.
 
 Carve each Sub Issue as a **vertical slice**: it cuts end-to-end through every
 layer it touches and is demoable on its own, rather than a horizontal layer (all
