@@ -33,7 +33,10 @@ Resolve the target files from the arguments:
   prose files in it (`.md`, `.mdx`, `.txt`, `.rst`) with Glob and show what you
   found.
 - No arguments, inside a git checkout: offer the prose files the current branch
-  touches (`git status --short`, `git diff --name-only`) as the default scope.
+  touches as the default scope, the committed ones
+  (`git diff --name-only origin/HEAD...HEAD`) and the uncommitted ones
+  (`git status --short`, `git diff --name-only`). Where `origin/HEAD` is not
+  set, use the last two alone.
 - No arguments, nothing changed: ask what to humanize and wait.
 
 When the file list was inferred rather than given, show it and confirm before
