@@ -182,8 +182,9 @@ Check, in order:
    upstream-error entries, each naming the concrete error.
 6. **Single delivery** — no note splitting the work across PRs or deferring part
    of it to a follow-up issue, and no Non-Goal that defers work the Description
-   requires. A Non-Goal pointing at a counterpart in another repository is not a
-   violation: that work could never have shipped in this pull request.
+   requires. A Non-Goal pointing at a sibling Sub Issue, or at a counterpart in
+   another repository, is not a violation: that work was never part of this
+   delivery.
 7. **Domain coverage** — for each domain of the sweep, decide from the
    repository whether this change touches it. A touched domain whose
    consequence no Acceptance Criterion or Affected Areas entry carries is a

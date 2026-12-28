@@ -162,5 +162,7 @@ The rule holds **per repository**. A pull request cannot span repositories, so
 work that belongs to a different repository was never part of this delivery to
 begin with. A Non-Goal that hands it to a counterpart issue there — "the client
 side is tracked in `owner/repo#N`" — is scoping, not delivery-splitting, and is
-the correct way to record it. See `cross-repo.md`. What stays banned is deferring
-work in **this** repository to a later issue or a second pull request.
+the correct way to record it. See `cross-repo.md`. A Non-Goal that hands part of
+a shared task to a sibling Sub Issue of the same Meta Issue is scoping too. What
+stays banned is deferring work in **this** repository to a later issue or a
+second pull request.
