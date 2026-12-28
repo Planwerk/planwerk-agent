@@ -1173,6 +1173,66 @@ func TestRun_ReviewLoop_SizeGapRefinesAcceptedDraft(t *testing.T) {
 	}
 }
 
+// TestRun_ReviewLoop_SizeGapStaysOutOfTheNotes: a body that never comes under
+// the budget runs the loop out. The published notes say the plan scored below
+// the bar, so a plan that passed carries none, and one that did not lists the
+// reviewer's gaps alone: the size gap names a section only the prompt has.
+func TestRun_ReviewLoop_SizeGapStaysOutOfTheNotes(t *testing.T) {
+	tests := []struct {
+		name      string
+		review    ReviewResult
+		wantScore string
+		wantNotes bool
+	}{
+		{"passing score", ReviewResult{Score: 9}, "**Executability score:** 9/10", false},
+		{"below the bar", ReviewResult{Score: 5, Gaps: []string{"close gap X"}}, "**Executability score:** 5/10", true},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			restore := cache.SetDir(t.TempDir())
+			t.Cleanup(restore)
+			patternDir := seedPatternDir(t)
+			gh := reviewLoopGitHub(t, fakeRepo(t, "acme", "widgets"))
+
+			long := strings.Repeat("word ", BodyBudget/5+500)
+			var elabCalls int32
+			cl := &fakeClaude{fn: func(dir string, ctx Context) (*Result, error) {
+				n := atomic.AddInt32(&elabCalls, 1)
+				return &Result{Title: "Title", Description: fmt.Sprintf("draft revision %d %s", n, long), AcceptanceCriteria: []string{"ac"}}, nil
+			}}
+			rv := &fakeReviewer{fn: func(dir string, ctx Context, draft string) (*ReviewResult, error) {
+				review := tt.review
+				return &review, nil
+			}}
+			r := &Runner{Claude: cl, GitHub: gh, Reviewer: rv}
+
+			opts := baseOpts(patternDir)
+			opts.Review = true
+			opts.MaxReviewIterations = 2
+			var out bytes.Buffer
+			if err := r.Run(&out, opts); err != nil {
+				t.Fatalf("Run error: %v", err)
+			}
+			if got := atomic.LoadInt32(&elabCalls); got != 2 {
+				t.Errorf("elaborate calls = %d, want 2 (the size gap alone earns a refinement)", got)
+			}
+			s := out.String()
+			if !strings.Contains(s, tt.wantScore) {
+				t.Errorf("the published plan must carry %q", tt.wantScore)
+			}
+			if got := strings.Contains(s, "Reviewer Notes"); got != tt.wantNotes {
+				t.Errorf("Reviewer Notes present = %v, want %v", got, tt.wantNotes)
+			}
+			if tt.wantNotes && !strings.Contains(s, "- close gap X\n") {
+				t.Error("the notes must list the reviewer's own gap")
+			}
+			if strings.Contains(s, "Size section") {
+				t.Error("the size gap must not reach the published plan")
+			}
+		})
+	}
+}
+
 func TestRun_UpdateComment_RefusesOversizedRunOnContinuedBody(t *testing.T) {
 	restore := cache.SetDir(t.TempDir())
 	t.Cleanup(restore)

@@ -148,7 +148,8 @@ moves that bring a draft under it without dropping a decision, a criterion, or
 a citation — state each fact once in the section that owns it, cite
 `path:line` instead of quoting code, one sentence per rejected alternative —
 and with `--review` the refine loop treats an over-budget body as a gap to
-close; without it, the command logs a warning and writes the body as it is.
+close. A body still over the budget at the end is written as it is, and the
+command logs a warning.
 The skill treats the number as the body's limit instead, and never shortens a
 finished draft to reach it: it counts the draft once, at write-back, and a plan
 past 40,000 characters is written whole as the body plus continuation comments
