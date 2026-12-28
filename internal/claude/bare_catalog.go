@@ -34,7 +34,7 @@ Your work MUST stay consistent with whichever patterns you find. Do not introduc
 
 	var sb strings.Builder
 	sb.WriteString("## Project Review Patterns to Honor\n\n")
-	sb.WriteString("planwerk-agent identified the patterns below as relevant to the technologies in the target repo (the catalog has already been filtered by the detected technology tags above). Treat them as binding context: your work MUST stay consistent with them, and when the change touches an area covered by a pattern, prefer the resolution the pattern endorses.\n\n")
+	sb.WriteString("planwerk-agent identified the patterns below as relevant to the technologies in the target repo. Treat them as binding context: your work MUST stay consistent with them, and when the change touches an area covered by a pattern, prefer the resolution the pattern endorses.\n\n")
 	sb.WriteString("To load each pattern, fetch its URL — use the WebFetch tool when available, or ")
 	sb.WriteString("`curl -fsSL <URL>`")
 	sb.WriteString(" otherwise. Read the markdown body in full; each file follows the planwerk-agent pattern schema (`# Review Pattern: …` header, `**Review-Area**`, `**Detection-Hint**`, `**Severity**`, `**Category**`, `**Applies-When**`, optional `**Sources**`, then the rule body). Patterns marked with a checkout path live inside the working tree you are already in and need no fetch — open them directly.\n\n")
