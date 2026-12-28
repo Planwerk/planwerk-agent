@@ -13,9 +13,10 @@ import (
 
 // pluginRoot is the Claude Code plugin this repository ships as a marketplace:
 // the interactive audit/clarify/cleanup/decide/diagnose/draft/elaborate/fix/
-// humanize/implement/meta/rebase/restructure/review/revisit skills. Three replaced the
-// subcommands of the same names; audit, elaborate, fix, implement, rebase, and
-// review stand beside theirs, which still run unattended.
+// humanize/implement/meta/rebase/restructure/review/revisit skills. draft and
+// meta replaced the subcommands of the same names (removed_cmd.go); audit,
+// elaborate, fix, implement, rebase, and review stand beside theirs, which
+// still run unattended.
 const pluginRoot = "../../plugins/planwerk"
 
 // marketplaceManifest is the repo-root marketplace catalog Claude Code reads
