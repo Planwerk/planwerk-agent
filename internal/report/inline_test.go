@@ -119,6 +119,27 @@ func TestFormatInlineComment_FixOptions(t *testing.T) {
 	}
 }
 
+// TestFormatInlineComment_RedactedFixIsNoSuggestion: GitHub commits a suggestion
+// block as it stands, so a fix with a redaction marker in it is shown as plain
+// code.
+func TestFormatInlineComment_RedactedFixIsNoSuggestion(t *testing.T) {
+	got := FormatInlineComment(Finding{
+		ID:            "B-001",
+		Severity:      SeverityBlocking,
+		Title:         "Hardcoded token",
+		Actionability: ActionabilityAutoFix,
+		FixClass:      FixClassAutoFix,
+		Problem:       "The token is committed.",
+		SuggestedFix:  `token := os.Getenv("TOKEN") // was [REDACTED:github-token]`,
+	})
+	if strings.Contains(got, "```suggestion") {
+		t.Errorf("a redacted fix must not be a suggestion block:\n%s", got)
+	}
+	if want := "```\n" + `token := os.Getenv("TOKEN") // was [REDACTED:github-token]` + "\n```"; !strings.Contains(got, want) {
+		t.Errorf("the comment lacks the fix as plain code:\n%s", got)
+	}
+}
+
 func TestFormatInlineComment_AutoFixNoSuggestedFix(t *testing.T) {
 	f := Finding{
 		ID:            "W-002",

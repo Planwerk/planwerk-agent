@@ -1158,6 +1158,52 @@ func TestAuditRun_GatesRunBeforeCache(t *testing.T) {
 	}
 }
 
+// TestAuditRun_RedactsSecretsAfterTheGates: the gates see the quote as the
+// audit session wrote it, and neither the report nor the cache entry holds the
+// secret.
+func TestAuditRun_RedactsSecretsAfterTheGates(t *testing.T) {
+	// Not t.Parallel(): cache.SetDir mutates a package-level variable.
+	restore := cache.SetDir(t.TempDir())
+	t.Cleanup(restore)
+
+	const sha = "sha-audit-redact"
+	secret := "ghp_" + strings.Repeat("aB3dE", 8)
+	line := `const token = "` + secret + `"`
+	repo := fakeRepo(t, "acme", "widgets")
+	writeRepoFile(t, repo.Dir, "svc/config.go", "package svc\n\n"+line+"\n")
+	gh := &githubtest.Fake{
+		CloneRepoFn:         func(ref string) (*github.Repo, error) { return repo, nil },
+		DefaultBranchHEADFn: func(owner, name string) (string, error) { return sha, nil },
+	}
+	claudeMock := &fakeClaude{fn: func(dir string, ctx AuditContext) (*report.ReviewResult, error) {
+		return &report.ReviewResult{Summary: "s", Findings: []report.Finding{
+			{ID: "B-001", Severity: report.SeverityBlocking, Confidence: report.ConfidenceVerified, Title: "committed token", File: "svc/config.go", Line: 3, CodeSnippet: line, Problem: "p", Action: "a"},
+		}}, nil
+	}}
+	var verified string
+	verify := func(dir string, findings []report.Finding) ([]hygiene.ClaimVerdict, error) {
+		verified = findings[0].CodeSnippet
+		return []hygiene.ClaimVerdict{{Index: 0, Verdict: "confirmed"}}, nil
+	}
+	opts := baseAuditOpts(seedPatternDir(t))
+
+	var out bytes.Buffer
+	if err := (&Runner{Claude: claudeMock, GitHub: gh, VerifyClaims: verify}).Run(&out, opts); err != nil {
+		t.Fatalf("Run returned error: %v", err)
+	}
+	if verified != line {
+		t.Errorf("the claim gate saw %q, want the original quote", verified)
+	}
+	const redacted = `const token = "[REDACTED:github-token]"`
+	if !strings.Contains(out.String(), redacted) || strings.Contains(out.String(), secret) {
+		t.Errorf("want the report with a redacted quote, got:\n%s", out.String())
+	}
+	f := cachedAudit(t, sha, opts).Findings[0]
+	if f.CodeSnippet != redacted || f.SnippetCheck != report.SnippetCheckPassed || f.LineCheck != report.LineCheckAnchored {
+		t.Errorf("cached finding: quote %q, snippet check %q, line check %q; want it redacted, passed, and anchored", f.CodeSnippet, f.SnippetCheck, f.LineCheck)
+	}
+}
+
 // TestAuditRun_AnchorsQuotedLine: a finding whose quote sits on another line of
 // the file it cites is moved to that line before the claim verifier sees it,
 // as the review orders its gates, and the result is cached with that line.

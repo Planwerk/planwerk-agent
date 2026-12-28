@@ -613,6 +613,82 @@ func TestRun_CacheMiss_CallsClaudeAndCaches(t *testing.T) {
 	}
 }
 
+// TestRun_RedactsSecretsAfterTheGates: the snippet and claim gates see the
+// quote as the finder wrote it, and neither the report, the posted comment, nor
+// the cache entry holds the secret. An entry an earlier version cached with the
+// secret in it is redacted when it is served.
+func TestRun_RedactsSecretsAfterTheGates(t *testing.T) {
+	// Not t.Parallel(): cache.SetDir mutates a package-level variable.
+	cacheDir := t.TempDir()
+	restore := cache.SetDir(cacheDir)
+	t.Cleanup(restore)
+
+	secret := "ghp_" + strings.Repeat("aB3dE", 8)
+	line := `const token = "` + secret + `"`
+	finding := report.Finding{ID: "B-001", Severity: report.SeverityBlocking, Confidence: report.ConfidenceVerified, Title: "Hardcoded token", File: "config.go", Line: 3, CodeSnippet: line, Problem: "The token " + secret + " is committed.", Action: "Remove it."}
+	pr := fakePR(t, "acme", "widgets", 77, "sha-redact")
+	pr.ChangedFiles = []string{"config.go"}
+	if err := os.WriteFile(filepath.Join(pr.Dir, "config.go"), []byte("package config\n\n"+line+"\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	var verified string
+	claudeMock := &configurableClaude{
+		review: func(dir string, ctx claude.ReviewContext) (*report.ReviewResult, error) {
+			return &report.ReviewResult{Summary: "s", Findings: []report.Finding{finding}}, nil
+		},
+		verifyClaims: func(dir string, findings []report.Finding) ([]hygiene.ClaimVerdict, error) {
+			verified = findings[0].CodeSnippet
+			return []hygiene.ClaimVerdict{{Index: 0, Verdict: "confirmed"}}, nil
+		},
+	}
+	var posted string
+	gh := &githubtest.Fake{
+		FetchAndCheckoutFn: func(ref string) (*github.PR, error) { return pr, nil },
+		PostPRCommentFn: func(owner, repo string, number int, body string) (string, error) {
+			posted = body
+			return "url", nil
+		},
+	}
+	opts := baseOpts()
+	opts.PostReview = true
+
+	var out bytes.Buffer
+	if err := (&Runner{Claude: claudeMock, GitHub: gh}).Run(&out, opts); err != nil {
+		t.Fatalf("Run returned error: %v", err)
+	}
+	if verified != line {
+		t.Errorf("the claim gate saw %q, want the original quote", verified)
+	}
+	if !strings.Contains(out.String(), `const token = "[REDACTED:github-token]"`) || strings.Contains(out.String(), "## Unverified") {
+		t.Errorf("want the confirmed finding with a redacted quote, got:\n%s", out.String())
+	}
+	entries, err := filepath.Glob(filepath.Join(cacheDir, "*"))
+	if err != nil || len(entries) != 1 {
+		t.Fatalf("cache entries = %v (%v), want one", entries, err)
+	}
+	cached, err := os.ReadFile(entries[0])
+	if err != nil {
+		t.Fatal(err)
+	}
+	for name, text := range map[string]string{"report": out.String(), "comment": posted, "cache entry": string(cached)} {
+		if text == "" || strings.Contains(text, secret) {
+			t.Errorf("the %s is empty or holds the secret:\n%s", name, text)
+		}
+	}
+
+	old := bytes.ReplaceAll(cached, []byte("[REDACTED:github-token]"), []byte(secret))
+	if err := os.WriteFile(entries[0], old, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	var hit bytes.Buffer
+	if err := (&Runner{Claude: &configurableClaude{}, GitHub: gh}).Run(&hit, baseOpts()); err != nil {
+		t.Fatalf("Run on a cache hit returned error: %v", err)
+	}
+	if !strings.Contains(hit.String(), "Hardcoded token") || strings.Contains(hit.String(), secret) {
+		t.Errorf("an entry cached before the redaction must be served redacted, got:\n%s", hit.String())
+	}
+}
+
 func TestRun_NoCache_SkipsCachedResult(t *testing.T) {
 	// Not t.Parallel(): cache.SetDir mutates a package-level variable and
 	// would race with concurrent Run tests.

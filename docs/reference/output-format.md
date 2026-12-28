@@ -828,7 +828,10 @@ these hold:
   quote taken from the diff. This holds even when the push changed the file
   elsewhere. An edit to the quoted lines reports the finding again, unless the
   same code, whitespace and `//` markers aside, still appears elsewhere in the
-  file.
+  file. A quote with a
+  [redacted secret](/explanation/review-methodology#redacted-secrets) never
+  counts as still there, because its marker does not say whether the secret is
+  the same one.
 
 A review posts a finding again when its file changed while its thread was
 still open, so several resolved threads can carry one finding's marker. They

@@ -172,8 +172,9 @@ func verifySnippetsIn(result *report.ReviewResult, haystack string, fallback fun
 // the quoted code is unchanged, not whether it is real. It finds the block
 // anywhere in the file, not only where the finding pointed. An empty dir or
 // snippet, a file path that leaves dir, and an unreadable file all return
-// false. A re-review asks it before a resolved thread may dismiss a finding
-// (decision 132).
+// false, and so does a snippet RedactSecrets changed: its marker does not say
+// whether the file still holds the same secret. A re-review asks it before a
+// resolved thread may dismiss a finding (decision 132).
 func SnippetInFile(dir, file, snippet string) bool {
 	if dir == "" {
 		return false
