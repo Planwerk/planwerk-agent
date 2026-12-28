@@ -253,8 +253,8 @@ draft.
 - **Change only lines an answer forces.** Diff your body against the original
   line by line, and for each changed line name the question that forced it. A
   changed line with no answered question behind it gets reverted.
-- **`clarify` is the one skill allowed to grow an issue** — but only by what the
-  chosen option requires, and only for a question the author actually answered.
+- **`clarify` may grow an issue** — but only by what the chosen option requires,
+  and only for a question the author actually answered.
   "While I was in here I noticed…" is a new issue, not an edit to this one.
 - **Correct the `Scope`** in the header line when the chosen option changed the
   size of the work. It often does. That is what made it a decision.
