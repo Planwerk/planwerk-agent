@@ -94,6 +94,9 @@ type FeatureReview struct {
 	Title       string    `json:"title"`
 	Findings    []Finding `json:"findings"`
 	Summary     string    `json:"summary"`
+	// NotReviewed marks a feature the review returned no section for. A
+	// reviewed feature always has one, so its empty Findings says nothing here.
+	NotReviewed bool `json:"not_reviewed,omitempty"`
 	// ImprovedJSON is the full rewritten content of the feature file, if
 	// Claude produced one. Empty when the spec is already in good shape OR
 	// when the analyze-only flow runs (no PR side-effect requested).

@@ -80,6 +80,42 @@ func TestRenderMarkdown_NoGaps(t *testing.T) {
 	}
 }
 
+// A feature the analysis returned no section for must not read as implemented,
+// neither in the closing line of a report without gaps nor by its absence from
+// one with gaps.
+func TestRenderMarkdown_NotCheckedFeature(t *testing.T) {
+	unchecked := FeatureGaps{FeatureID: "CC-0007", Title: "Skipped", Summary: "it was not checked", NotChecked: true}
+	tests := []struct {
+		name     string
+		features []FeatureGaps
+		want     string
+		wantRow  bool
+	}{
+		{"no gaps", []FeatureGaps{{FeatureID: "CC-0001", Title: "Done"}, unchecked}, "Analyzed **1** completed feature(s) — found **0** gap(s).", false},
+		{"with gaps", []FeatureGaps{sampleResult().Features[0], unchecked}, "Analyzed **1** completed feature(s) — found **1** gap(s).", true},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			var buf bytes.Buffer
+			RenderMarkdown(&buf, &Result{RepoFullName: "acme/widgets", Features: tt.features}, "")
+			out := buf.String()
+			for _, w := range []string{tt.want, "## CC-0007 — Skipped\n\nit was not checked\n"} {
+				if !strings.Contains(out, w) {
+					t.Errorf("output missing %q\n----\n%s", w, out)
+				}
+			}
+			for _, bad := range []string{"appear fully implemented", "CC-0001"} {
+				if strings.Contains(out, bad) {
+					t.Errorf("output must not carry %q\n----\n%s", bad, out)
+				}
+			}
+			if got := strings.Contains(out, "Gaps Overview"); got != tt.wantRow {
+				t.Errorf("gap table present = %v, want %v", got, tt.wantRow)
+			}
+		})
+	}
+}
+
 func TestRenderJSON_RoundTrip(t *testing.T) {
 	in := sampleResult()
 	var buf bytes.Buffer
