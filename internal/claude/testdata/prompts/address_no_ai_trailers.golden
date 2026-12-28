@@ -161,9 +161,9 @@ EVERY commit you create MUST end with exactly this one trailer (a `git commit --
   "threads": [
     {
       "thread_id": "the GraphQL thread id from the thread header above",
-      "status": "DONE|DONE_WITH_CONCERNS|BLOCKED|NEEDS_CONTEXT",
+      "files": ["path/to/file.go"],
       "summary": "one sentence on what you changed for this thread (or why you could not)",
-      "files": ["path/to/file.go"]
+      "status": "DONE|DONE_WITH_CONCERNS|BLOCKED|NEEDS_CONTEXT"
     }
   ],
   "summary": "Overall: how the selected threads were addressed (2-4 sentences)",
@@ -172,6 +172,7 @@ EVERY commit you create MUST end with exactly this one trailer (a `git commit --
 
 Field rules:
 - Include one "threads" entry for EVERY thread above, in order, even when you could not address it.
+- Write a thread's fields in the order shown, "status" last: a status written first cannot be revised by the summary that follows it.
 - "status" per thread: DONE when addressed and verified; DONE_WITH_CONCERNS when changed but with a reservation; BLOCKED when you could not make progress; NEEDS_CONTEXT when only a human can supply what is missing — including a reasoned disagreement: leave the code untouched and put the disagreement and its evidence in the summary.
 - "files" lists the repo-relative paths you touched for that thread; omit it when you changed nothing.
 - The top-level "status" is the most severe of the thread statuses: BLOCKED, then NEEDS_CONTEXT, then DONE_WITH_CONCERNS, then DONE. planwerk-agent stops and escalates on BLOCKED or NEEDS_CONTEXT, reading the thread statuses too.
