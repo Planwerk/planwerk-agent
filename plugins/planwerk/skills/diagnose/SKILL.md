@@ -409,7 +409,18 @@ cause (the confirmed hypothesis), each refuted hypothesis on one line, and the
 loop command. The trailers follow `commits.md`. When there is nothing to
 commit, create no empty commit.
 
-Then ask where it lands, with one `AskUserQuestion`, and recommend the first:
+Show the PR title and body with the diff, so the yes covers the text that
+reaches GitHub.
+
+When the symptom or the confirmed cause is a security vulnerability (an
+authorization bypass, an injection, a secret exposure, memory corruption),
+recommend leaving the branch local, and point at the repository's `SECURITY.md`
+or a GitHub security advisory with its temporary private fork. A pull request on
+a public repository, draft or not, publishes the repro and the root cause before
+a release exists.
+
+Then ask where it lands, with one `AskUserQuestion`, and in every other case
+recommend the first:
 
 - **Draft pull request**: push the `diagnose/…` branch and open a draft pull
   request.
@@ -417,20 +428,12 @@ Then ask where it lands, with one `AskUserQuestion`, and recommend the first:
 - **Leave the branch local**: nothing is pushed. The verdict is at most
   `DONE_WITH_CONCERNS`, because no check ran against it.
 
-When the symptom or the confirmed cause is a security vulnerability (an
-authorization bypass, an injection, a secret exposure, memory corruption),
-recommend leaving the branch local instead, and point at the repository's
-`SECURITY.md` or a GitHub security advisory with its temporary private fork. A
-pull request on a public repository, draft or not, publishes the repro and the
-root cause before a release exists.
-
-Show the PR title and body with the diff, so the yes covers the text that
-reaches GitHub. On a yes to a pull request, push only the diagnosis branch,
-never the default branch, with the push and `gh pr create` commands under
-`github.md`, Writing: the base is the default branch, the title is the commit
-subject, and the body goes through a private file made with `mktemp`. Started
-from a described symptom, run `gh auth status` before the push; a failure is
-handled like a rejected push below.
+On a yes to a pull request, push only the diagnosis branch, never the default
+branch, with the push and `gh pr create` commands under `github.md`, Writing:
+the base is the default branch, the title is the commit subject, and the body
+goes through a private file made with `mktemp`. Started from a described
+symptom, run `gh auth status` before the push; a failure is handled like a
+rejected push below.
 
 The body has five `##` sections, in this order: `Symptom`, `Reproduction` (the
 loop command, redacted), `Root cause`, `Fix` (the files, and the regression test
