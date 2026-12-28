@@ -416,7 +416,7 @@ func (r *Runner) runReviewLoop(dir string, baseCtx Context, result *Result, opts
 		if i == maxIter {
 			// Out of budget — surface the score, surviving gaps, and target.
 			slog.Warn("elaboration still has gaps after max iterations", "score", review.Score, "gaps", len(gaps))
-			return stopWithGaps(result, gaps, review.ToReachTen)
+			return stopLoop(result, review)
 		}
 
 		priorBody := result.Body
@@ -427,11 +427,11 @@ func (r *Runner) runReviewLoop(dir string, baseCtx Context, result *Result, opts
 		refined, err := r.Claude.Elaborate(dir, refineCtx)
 		if err != nil {
 			slog.Warn("elaboration refinement failed; keeping current draft", "iteration", i, "err", err)
-			return stopWithGaps(result, gaps, review.ToReachTen)
+			return stopLoop(result, review)
 		}
 		if emptyShell(refined) {
 			slog.Warn("refinement came back without a Description or without Acceptance Criteria; keeping current draft", "iteration", i)
-			return stopWithGaps(result, gaps, review.ToReachTen)
+			return stopLoop(result, review)
 		}
 		if refined.Title == "" {
 			refined.Title = result.Title
@@ -448,18 +448,22 @@ func (r *Runner) runReviewLoop(dir string, baseCtx Context, result *Result, opts
 		if refined.Body == priorBody {
 			slog.Warn("refinement returned an unchanged draft; stopping the loop",
 				"iteration", i, "score", review.Score, "gaps", len(gaps))
-			return stopWithGaps(result, gaps, review.ToReachTen)
+			return stopLoop(result, review)
 		}
 		result = refined
 	}
 	return result
 }
 
-// stopWithGaps ends the review loop on the draft at hand and records the gaps
-// its last review found, with the reviewer's target, in the published body.
-func stopWithGaps(result *Result, gaps []string, target string) *Result {
-	result.UnresolvedGaps = gaps
-	result.ReviewTarget = target
+// stopLoop ends the review loop on the draft at hand. A draft whose last review
+// scored it below the bar is published with that review's gaps and target. The
+// size gap is not among them: it is written for the refinement, which has the
+// Size section it names, and finish warns about the size.
+func stopLoop(result *Result, review *ReviewResult) *Result {
+	if review.Score < passingReviewScore {
+		result.UnresolvedGaps = review.Gaps
+		result.ReviewTarget = review.ToReachTen
+	}
 	result.Body = BuildIssueBody(result)
 	return result
 }

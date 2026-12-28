@@ -38,10 +38,10 @@ type Result struct {
 	NonGoals           []string `json:"non_goals"`
 	References         []string `json:"references"`
 	Body               string   `json:"body"`
-	// UnresolvedGaps holds reviewer gaps that the refine loop could not close
-	// within the iteration budget. Empty when the elaboration cleared the score
-	// bar or the optional reviewer pass was not run. Surfaced in the issue body
-	// so the gaps are never silently published.
+	// UnresolvedGaps holds reviewer gaps that the refine loop could not close.
+	// Empty when the elaboration cleared the score bar or the optional reviewer
+	// pass was not run. Surfaced in the issue body so the gaps are never
+	// silently published.
 	UnresolvedGaps []string `json:"unresolved_gaps,omitempty"`
 	// ReviewScore is the final executability score (0-10) from the optional
 	// reviewer pass. A pointer so a legitimate 0 is surfaced and a run without
