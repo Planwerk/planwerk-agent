@@ -213,6 +213,8 @@ func (r *Runner) Run(w io.Writer, opts Options) error {
 			var result report.ReviewResult
 			if err := json.Unmarshal(data, &result); err == nil {
 				slog.Info("using cached audit result — skipping clone", "repo", opts.RepoRef)
+				// An entry written before Run redacted its findings still holds the secrets.
+				hygiene.RedactSecrets(&result)
 				result.WikiRepo = wiki.Repo
 				result.WikiCommit = wiki.CommitSHA
 				r.applyIssueDedupe(&result, owner, name, opts)
@@ -280,6 +282,11 @@ func (r *Runner) Run(w io.Writer, opts Options) error {
 		slog.Info("demoted audit findings failing snippet verification", "count", n)
 	}
 	hygiene.VerifyClaims(result, repo.Dir, r.VerifyClaims)
+	// Last, because the gates compare each quote with the checkout: a finding
+	// about a committed secret quotes it.
+	if n := hygiene.RedactSecrets(result); n > 0 {
+		slog.Warn("redacted secrets from the audit's findings", "count", n)
+	}
 
 	if !opts.NoCache && headSHA != "" {
 		if data, err := json.Marshal(result); err == nil {

@@ -335,6 +335,22 @@ refute rate on comments experts rejected with the rate on comments they
 confirmed. See
 [Measure the claim verifier](/how-to/run-the-quality-eval#measure-the-claim-verifier).
 
+## Redacted Secrets
+
+A finding quotes the code it is about word for word, so a finding about a
+committed secret would repeat the secret in the report, in the comment
+`--post-review` posts, and in the cache. After the checks above, which need the
+original quote, the pipeline replaces each secret it recognizes in the findings
+and the summary with a marker such as `[REDACTED:github-token]`, and logs how
+many it replaced. The patterns are the ones it applies to the pull request's
+title, body, and commit log before a session reads them. They cover common
+token formats and assignments to names like `password` or `api_key`; a secret
+in another form still gets through, and a long function name assigned to such a
+variable can be replaced by mistake.
+
+An auto-fix finding whose suggested fix holds a marker is posted as a plain code
+block rather than as a GitHub suggestion, since GitHub would commit the marker.
+
 ## Changed-File Coverage
 
 The review prompt lists the files the pull request changes, right under its
@@ -424,6 +440,8 @@ stage works from the checkout as it stands:
   demoted, as in a review.
 - Claim verification is unchanged: every BLOCKING and CRITICAL finding goes
   to the verifier in one read-only session.
+- Secrets are redacted last, as in a review
+  ([Redacted Secrets](#redacted-secrets)).
 
 The `/planwerk:audit` skill verifies its own findings instead
 ([design decision 121](/explanation/design-decisions)), and

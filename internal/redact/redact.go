@@ -86,8 +86,17 @@ type pattern struct {
 	filter func(value string) bool
 }
 
+// markerPrefix opens the marker that stands for a secret, "[REDACTED:<name>]".
+const markerPrefix = "[REDACTED:"
+
+// HasMarker reports whether text holds a redaction marker, so a caller can keep
+// redacted text from being used as the original.
+func HasMarker(text string) bool {
+	return strings.Contains(text, markerPrefix)
+}
+
 func (p pattern) apply(text string, counts map[string]int) string {
-	marker := "[REDACTED:" + p.name + "]"
+	marker := markerPrefix + p.name + "]"
 	if p.valueGroup == 0 {
 		return p.re.ReplaceAllStringFunc(text, func(m string) string {
 			if p.filter != nil && p.filter(m) {

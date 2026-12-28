@@ -9,8 +9,11 @@
 // CheckFileLedger, a record of which changed files the review read rather than
 // a gate, which implement does not run. The audit command runs the line
 // anchor, the snippet gate (VerifySnippetsInCheckout, over the whole checkout)
-// and claim verification on its findings too (decision 140). Keeping these in
-// one leaf package — importing only internal/report and the standard library —
+// and claim verification on its findings too (decision 140). Review and audit
+// end with RedactSecrets, which keeps a quoted secret out of the report and the
+// cache; implement hands its findings to a session that edits the quoted code,
+// and does not run it. Keeping these in one leaf package — importing only internal/report,
+// internal/redact, and the standard library —
 // lets both commands share one implementation instead of the reporting path
 // owning gates the acting path cannot reach. The import direction claude ->
 // implement means implement can import neither review nor claude, so the

@@ -5,10 +5,13 @@ import (
 	"strings"
 
 	"github.com/planwerk/planwerk-agent/internal/mdfence"
+	"github.com/planwerk/planwerk-agent/internal/redact"
 )
 
 // FormatInlineComment formats a Finding as a GitHub inline review comment body.
-// For auto-fix findings with a SuggestedFix, it includes a GitHub suggestion block.
+// For auto-fix findings with a SuggestedFix, it includes a GitHub suggestion block,
+// or a plain code block when a secret in the fix was redacted: GitHub commits a
+// suggestion as it stands, marker included.
 // The body ends with the hidden finding marker a re-review reads back with
 // ParseFindingMarker to trace a resolved thread to its finding (decision 132).
 func FormatInlineComment(f Finding) string {
@@ -28,7 +31,12 @@ func FormatInlineComment(f Finding) string {
 
 	// For auto-fix findings with a suggested fix, use GitHub's suggestion syntax
 	if f.Actionability == ActionabilityAutoFix && f.SuggestedFix != "" {
-		sb.WriteString("\n" + mdfence.Wrap(f.SuggestedFix, "suggestion") + "\n")
+		info := "suggestion"
+		if redact.HasMarker(f.SuggestedFix) {
+			info = ""
+			sb.WriteString("\n**Suggested fix** (redacted, so not to be committed as it stands):\n")
+		}
+		sb.WriteString("\n" + mdfence.Wrap(f.SuggestedFix, info) + "\n")
 	} else if f.Action != "" {
 		sb.WriteString("\n**Action**: ")
 		sb.WriteString(f.Action)

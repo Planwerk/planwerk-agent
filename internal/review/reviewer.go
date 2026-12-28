@@ -404,6 +404,13 @@ func (r *Runner) Run(w io.Writer, opts Options) error {
 		slog.Info("the review did not account for every changed file", "missing", n, "changed", len(in.ledger))
 	}
 
+	// 11e. Redaction: a finding quotes its line word for word, a committed
+	// secret included. It runs after the gates, which compare the quote with
+	// the checkout, and before the cache write and the report.
+	if n := hygiene.RedactSecrets(result); n > 0 {
+		slog.Warn("redacted secrets from the review's findings", "count", n)
+	}
+
 	// 12. Cache the result together with the coverage map, so a later hit
 	// renders the report this run rendered rather than a subset of it. A run in
 	// which a requested pass failed is not cached: the key names the passes the
@@ -753,6 +760,8 @@ func readCachedReview(key string, maxAge time.Duration) (cachedReview, bool) {
 		slog.Info("cached review predates the stored coverage map; running a fresh review")
 		return cachedReview{}, false
 	}
+	// An entry written before Run redacted its findings still holds the secrets.
+	hygiene.RedactSecrets(entry.Result)
 	return entry, true
 }
 
