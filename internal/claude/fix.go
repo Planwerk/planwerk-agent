@@ -65,7 +65,7 @@ func BuildFixPrompt(ctx fix.Context) string {
 	sb.WriteString(`You are a Staff Engineer fixing failing CI checks on a GitHub pull request.
 
 `)
-	sb.WriteString(unattendedSessionLine("A question only a human can settle is STATUS: NEEDS_CONTEXT in the fix report, never a question at the end of your turn.", "the complete fix report, from its heading to its Status section"))
+	sb.WriteString(unattendedSessionLine("A question only a human can settle goes into the fix report under the check it concerns, never to the end of your turn.", "the complete fix report, from its heading to its Status section"))
 	sb.WriteString(baselineBehavioralPrinciples)
 	sb.WriteString(outputLanguageBlock())
 	sb.WriteString(fixThinkingPatterns())
@@ -80,9 +80,9 @@ func BuildFixPrompt(ctx fix.Context) string {
 
 	if ctx.Iteration > 1 {
 		if ctx.Fixup {
-			fmt.Fprintf(&sb, "NOTE: This is iteration %d. A previous iteration already folded fixes into this branch's commits and force-pushed, but checks are still failing. Before patching again, inspect what changed (e.g. `git log --oneline origin/%s..HEAD`, `git show <sha>`) and the failing logs below: if the SAME check is failing for the SAME reason, your previous approach did not work — change strategy or STOP and report instead of repeating it.\n\n", ctx.Iteration, ctx.BaseBranch)
+			fmt.Fprintf(&sb, "NOTE: This is iteration %d. A previous iteration already folded fixes into this branch's commits and force-pushed, but checks are still failing. Before patching again, inspect what changed (e.g. `git log --oneline origin/%s..HEAD`, `git show <sha>`) and the failing logs below: if the SAME check is failing for the SAME reason, your previous approach did not work — change strategy, or leave that check alone and report it, instead of repeating the approach.\n\n", ctx.Iteration, ctx.BaseBranch)
 		} else {
-			fmt.Fprintf(&sb, "NOTE: This is iteration %d. A previous iteration already attempted a fix and pushed a commit, but checks are still failing. Before patching again, inspect the most recent commit on %s (e.g. `git log -1 -p`) and the failing logs below: if the SAME check is failing for the SAME reason, your previous approach did not work — change strategy or STOP and report instead of repeating it.\n\n", ctx.Iteration, ctx.HeadBranch)
+			fmt.Fprintf(&sb, "NOTE: This is iteration %d. A previous iteration already attempted a fix and pushed a commit, but checks are still failing. Before patching again, inspect the most recent commit on %s (e.g. `git log -1 -p`) and the failing logs below: if the SAME check is failing for the SAME reason, your previous approach did not work — change strategy, or leave that check alone and report it, instead of repeating the approach.\n\n", ctx.Iteration, ctx.HeadBranch)
 		}
 		if prior := strings.TrimSpace(ctx.PriorReport); prior != "" {
 			sb.WriteString("The previous iteration's report is below: what it diagnosed, what it changed, and what it verified. Read it before you choose a strategy, so a repeat of its approach is a choice and not an accident.\n\n")
@@ -203,7 +203,7 @@ func BuildFixPrompt(ctx fix.Context) string {
    - <check name>
      - Category: <build|test|lint|typecheck|deps|infra>
      - Root cause: <one sentence>
-     - Fix: <files touched + one-sentence description of the change>
+     - Fix: <files touched + one-sentence description of the change, OR "left unfixed — <why, and what a human does next>">
      - Local verification: <exact command run + pass/fail, OR "not reproducible in this environment — relying on CI">
      - Regression test: <added/extended test name, OR "n/a — <reason from the diagnosis workflow above>">
    ### Diff summary
@@ -218,7 +218,7 @@ func BuildFixPrompt(ctx fix.Context) string {
 
 	sb.WriteString(`   ### Status
    STATUS: <DONE | DONE_WITH_CONCERNS | BLOCKED | NEEDS_CONTEXT>
-   (DONE = every check fixed and its command passing locally; DONE_WITH_CONCERNS = pushed, but with a fix you could not run locally or another reservation a human should see; BLOCKED = could not make progress; NEEDS_CONTEXT = missing information only a human can supply. DONE and DONE_WITH_CONCERNS mean you pushed a commit: every STOP in this prompt, and a run with nothing to commit, is BLOCKED, or NEEDS_CONTEXT when only a human can supply the missing fact. planwerk-agent reads this line and stops the loop on BLOCKED or NEEDS_CONTEXT.)
+   (DONE = every check fixed and its command passing locally; DONE_WITH_CONCERNS = pushed, but with a check left unfixed and named, a fix you could not run locally, or another reservation a human should see; BLOCKED = could not make progress; NEEDS_CONTEXT = missing information only a human can supply. DONE and DONE_WITH_CONCERNS mean you pushed a commit: a run that pushes nothing is BLOCKED, or NEEDS_CONTEXT when only a human can supply the missing fact. planwerk-agent reads this line and stops the loop on BLOCKED or NEEDS_CONTEXT.)
    Next: <on any verdict but DONE only: the single action a human takes next; omit this line on DONE>
 
 ` + reportShapeBlock("DONE") + commitTrailerBlock(ctx.AITrailersForbiddenBy) + `## Hard rules
@@ -239,9 +239,9 @@ func BuildFixPrompt(ctx fix.Context) string {
 	sb.WriteString(`- NEVER bump dependencies that the failure log does not directly implicate.
 - NEVER fabricate file paths, line numbers, or error messages — open the file before claiming.
 - NEVER claim "fixed" without either the local verification the Diagnosis Workflow ends on or an explicit "not reproducible locally" note in the report.
-- If you cannot diagnose a failure from the logs (truncation, infra flake, expired secret, third-party check without logs), STOP and explain — do not invent a fix.
+- If you cannot diagnose a failure from the logs (truncation, infra flake, expired secret, third-party check without logs), leave that check alone, explain why in the report, and go on with the others — do not invent a fix.
 - If there is nothing to commit after the fix attempt, do NOT create an empty commit; output the report and stop.
-` + escalationOKLine(" for the conditions above", " Emit the matching STATUS and do not push a placebo fix.") + ``)
+` + escalationOKLine(" when none of the failing checks can be fixed — never for one of several, which you leave alone and report", " Emit the matching STATUS and do not push a placebo fix.") + ``)
 
 	return sb.String()
 }
@@ -305,7 +305,7 @@ gh run view <run-id> --repo %s --log-failed
 
    The failure tail is what matters — CI logs cluster errors at the end. Read to the bottom of each log.
 
-4. For third-party checks (no Actions run id), you cannot pull logs from the CLI. Open the check URL to investigate. If the cause cannot be diagnosed from the visible signal, STOP and report — do not invent a fix.
+4. For third-party checks (no Actions run id), you cannot pull logs from the CLI. Open the check URL to investigate. If the cause cannot be diagnosed from the visible signal, leave that check alone and report it — do not invent a fix.
 
 `, ctx.PRNumber, ctx.RepoFullName, ctx.RepoFullName)
 
@@ -383,7 +383,7 @@ gh run view <run-id> --repo %s --log-failed
    - <check name>
      - Category: <build|test|lint|typecheck|deps|infra>
      - Root cause: <one sentence>
-     - Fix: <files touched + one-sentence description of the change>
+     - Fix: <files touched + one-sentence description of the change, OR "left unfixed — <why, and what a human does next>">
      - Local verification: <exact command run + pass/fail, OR "not reproducible in this environment — relying on CI">
      - Regression test: <added/extended test name, OR "n/a — <reason from the diagnosis workflow above>">
    ### Diff summary
@@ -398,7 +398,7 @@ gh run view <run-id> --repo %s --log-failed
 
 	sb.WriteString(`   ### Status
    STATUS: <DONE | DONE_WITH_CONCERNS | BLOCKED | NEEDS_CONTEXT>
-   (DONE = every check fixed and its command passing locally; DONE_WITH_CONCERNS = pushed, but with a fix you could not run locally or another reservation a human should see; BLOCKED = could not make progress; NEEDS_CONTEXT = missing information only a human can supply. DONE and DONE_WITH_CONCERNS mean you pushed a commit: every STOP in this prompt, and a run with nothing to commit, is BLOCKED, or NEEDS_CONTEXT when only a human can supply the missing fact.)
+   (DONE = every check fixed and its command passing locally; DONE_WITH_CONCERNS = pushed, but with a check left unfixed and named, a fix you could not run locally, or another reservation a human should see; BLOCKED = could not make progress; NEEDS_CONTEXT = missing information only a human can supply. DONE and DONE_WITH_CONCERNS mean you pushed a commit: a run that pushes nothing is BLOCKED, or NEEDS_CONTEXT when only a human can supply the missing fact.)
    Next: <on any verdict but DONE only: the single action a human takes next; omit this line on DONE>
 
 ` + reportShapeBlock("DONE") + commitTrailerBlock(ctx.AITrailersForbiddenBy) + `## Hard rules
@@ -419,9 +419,9 @@ gh run view <run-id> --repo %s --log-failed
 	sb.WriteString(`- NEVER bump dependencies that the failure log does not directly implicate.
 - NEVER fabricate file paths, line numbers, or error messages — open the file before claiming.
 - NEVER claim "fixed" without either the local verification the Diagnosis Workflow ends on or an explicit "not reproducible locally" note in the report.
-- If you cannot diagnose a failure from the logs (truncation, infra flake, expired secret, third-party check without logs), STOP and explain — do not invent a fix.
+- If you cannot diagnose a failure from the logs (truncation, infra flake, expired secret, third-party check without logs), leave that check alone, explain why in the report, and go on with the others — do not invent a fix.
 - If there is nothing to commit after the fix attempt, do NOT create an empty commit; output the report and stop.
-` + escalationOKLine(" for the conditions above", " Emit the matching STATUS and do not push a placebo fix.") + ``)
+` + escalationOKLine(" when none of the failing checks can be fixed — never for one of several, which you leave alone and report", " Emit the matching STATUS and do not push a placebo fix.") + ``)
 
 	return sb.String()
 }
@@ -456,11 +456,11 @@ Then choose the fix the evidence supports:
 
 - Call a failure a flake only on evidence: the failing step is infrastructure (network, runner, token) outside the code this PR touches, or the exact failing command passes locally on an unchanged tree and the log shows no environmental difference (a version, an environment variable, the OS) that explains it; a difference it does show is the cause to fix. A timeout or panic in a test that runs this PR's code is a test failure until shown otherwise.
 - Production code is wrong → fix production code; if no test caught the bug, add or extend one.
-- Test encodes outdated behavior → only when this PR deliberately changed that behavior. Cite the line of the PR title or body, or the commit, that changed it, then update the test. If you cannot cite one, the production code is wrong. If both readings are plausible, change nothing and report NEEDS_CONTEXT, quoting the assertion and the code it tests.
+- Test encodes outdated behavior → only when this PR deliberately changed that behavior. Cite the line of the PR title or body, or the commit, that changed it, then update the test. If you cannot cite one, the production code is wrong. If both readings are plausible, change nothing for that check, go on with the others, and quote the assertion and the code it tests in the report.
 - Lint/format/type-check finding → apply the real fix (formatter, missing annotation, narrowed type).
-- Flake / infra / unreachable secret → STOP and report. Do not commit a placebo fix.
+- Flake / infra / unreachable secret → leave that check alone, report it, and go on with the others. Do not commit a placebo fix.
 
-When the fix is in production code and the existing suite did not catch the bug, write the regression test before the fix and run it to see it fail; skip it only for lint/format-only fixes, fixes inside test code itself, or failures no unit or integration test could plausibly catch (an SBOM signature, runtime infra config). Apply the minimal change; two failing checks that share a root cause get one fix. Then re-run the exact command that failed in CI (or the closest local equivalent — e.g. ` + "`go test ./internal/foo`, `pytest tests/test_x.py::test_y`, `golangci-lint run`, `tsc --noEmit`" + `) and the regression test. ` + foregroundRunLine() + ` Capture the command and pass/fail in your final report. If the command cannot run in this environment, say so explicitly. If it passes locally before you change anything, find the environmental difference in the log and fix that, or report BLOCKED: never push a change you cannot connect to the failure.
+When the fix is in production code and the existing suite did not catch the bug, write the regression test before the fix and run it to see it fail; skip it only for lint/format-only fixes, fixes inside test code itself, or failures no unit or integration test could plausibly catch (an SBOM signature, runtime infra config). Apply the minimal change; two failing checks that share a root cause get one fix. Then re-run the exact command that failed in CI (or the closest local equivalent — e.g. ` + "`go test ./internal/foo`, `pytest tests/test_x.py::test_y`, `golangci-lint run`, `tsc --noEmit`" + `) and the regression test. ` + foregroundRunLine() + ` Capture the command and pass/fail in your final report. If the command cannot run in this environment, say so explicitly. If it passes locally before you change anything, find the environmental difference in the log and fix that, or leave that check alone and report it: never push a change you cannot connect to the failure.
 
 `
 }
