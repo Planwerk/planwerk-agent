@@ -6,6 +6,7 @@ import (
 	"strings"
 
 	"github.com/planwerk/planwerk-agent/internal/attribution"
+	"github.com/planwerk/planwerk-agent/internal/claude"
 	"github.com/planwerk/planwerk-agent/internal/github"
 )
 
@@ -96,21 +97,21 @@ func Build(issue *github.Issue, mode Mode, version string) string {
 
 	fmt.Fprintf(&sb, "## Source Issue\n\n")
 	fmt.Fprintf(&sb, "**Repository**: %s/%s\n", issue.Owner, issue.Name)
-	fmt.Fprintf(&sb, "**Issue**: #%d — %s\n", issue.Number, issue.Title)
+	fmt.Fprintf(&sb, "**Issue**: #%d\n", issue.Number)
 	if issue.URL != "" {
 		fmt.Fprintf(&sb, "**URL**: %s\n", issue.URL)
 	}
 	if issue.State != "" {
 		fmt.Fprintf(&sb, "**State**: %s\n", issue.State)
 	}
-	sb.WriteString("\n### Issue Body\n\n")
-	sb.WriteString(strings.TrimSpace(issue.Body))
-	sb.WriteString("\n\n")
+	sb.WriteString("\n")
 
 	switch mode {
 	case ModeFix:
+		sb.WriteString(claude.IssueFences(issue.Title, issue.Body, "They describe the finding to fix."))
 		writeFixFooter(&sb, issue)
 	case ModeImplement:
+		sb.WriteString(claude.IssueFences(issue.Title, issue.Body, "They define the work: what to build."))
 		writeImplementFooter(&sb, issue)
 	}
 

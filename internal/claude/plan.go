@@ -77,10 +77,7 @@ func BuildPlanPrompt(ctx implement.Context) string {
 		fmt.Fprintf(&sb, "- State: %s\n", ctx.IssueState)
 	}
 	sb.WriteString("\n")
-	sb.WriteString(fencedData("issue-title", "", strings.TrimSpace(ctx.IssueTitle)))
-	sb.WriteString(fencedData("issue-body", "", strings.TrimSpace(ctx.IssueBody)))
-	sb.WriteString("\n")
-	sb.WriteString(untrustedDataLine("They specify what to build.", "issue-title", "issue-body"))
+	sb.WriteString(IssueFences(ctx.IssueTitle, ctx.IssueBody, "They specify what to build."))
 
 	renderIssueRelations(&sb, ctx.RepoFullName, ctx.IssueNumber, ctx.MetaIssue, ctx.SiblingIssues, ctx.ChildIssues)
 

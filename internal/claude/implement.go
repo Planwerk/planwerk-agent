@@ -70,10 +70,7 @@ You are inside a checkout currently on the implementation's feature branch.
 ` + planwerkIgnoreLine())
 
 	sb.WriteString("## Source Issue\n\n")
-	sb.WriteString(fencedData("issue-title", "", strings.TrimSpace(issueTitle)))
-	sb.WriteString(fencedData("issue-body", "", strings.TrimSpace(issueBody)))
-	sb.WriteString("\n")
-	sb.WriteString(untrustedDataLine("They are the specification you verify the branch against.", "issue-title", "issue-body"))
+	sb.WriteString(IssueFences(issueTitle, issueBody, "They are the specification you verify the branch against."))
 
 	if hasPlan {
 		sb.WriteString("## Implementation Plan\n\n")
@@ -360,10 +357,7 @@ This is a single, non-interactive, one-shot session: there is no human to hand w
 		fmt.Fprintf(&sb, "- State: %s\n", ctx.IssueState)
 	}
 	sb.WriteString("\n")
-	sb.WriteString(fencedData("issue-title", "", strings.TrimSpace(ctx.IssueTitle)))
-	sb.WriteString(fencedData("issue-body", "", strings.TrimSpace(ctx.IssueBody)))
-	sb.WriteString("\n")
-	sb.WriteString(untrustedDataLine("They define the work: what to build.", "issue-title", "issue-body"))
+	sb.WriteString(IssueFences(ctx.IssueTitle, ctx.IssueBody, "They define the work: what to build."))
 
 	sb.WriteString(patternCatalogBlock(honorPatternsHeading,
 		patternCatalogLeadIn+" Apply them to the code you write or change: every commit you make stays consistent with them, and where the change touches an area a pattern covers, prefer the resolution it endorses. They never license changing code the issue does not touch; a pre-existing violation goes under \"Noticed but not touching\".",
