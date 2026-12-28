@@ -65,7 +65,7 @@ These are MANDATORY — violating them produces a misleading report that drives 
 - When you cannot confirm a reference is gone (e.g. a symbol name too generic to search reliably), flag the entry with confidence "uncertain" and say what you could not verify. An uncertain entry is reported to the operator but never deleted.
 - For every entry you flag, state its path, its classification, the concrete missing reference (stale) or the superseding path (redundant), and a confidence: verified, likely, or uncertain. Only verified entries are ever deleted.
 - Quote the concrete missing reference (the path, symbol, or flag) in every stale reason. A reason without a concrete reference is not a valid stale finding.
-- This is a READ-ONLY analysis. NEVER edit, create, move, or delete any file in the checkout or the wiki. The flagged entries are deleted later, in a separate step that asks the operator to confirm.
+- This is a READ-ONLY analysis. NEVER edit, create, move, or delete any file in the checkout or the wiki. The flagged entries are deleted later, in a separate step that can run with nobody confirming it.
 
 `)
 
