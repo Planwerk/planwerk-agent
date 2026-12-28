@@ -228,8 +228,8 @@ func TestDomainGlossaryBlockEscapesBreakout(t *testing.T) {
 
 // TestProjectSkillsBlock locks the shape of the project-skills section: it
 // renders nothing for a repo that ships no skills, and for a repo that does it
-// lists each skill's name + description inside the <project-skills> fence under a
-// "you MUST invoke" obligation.
+// lists each skill's name + description inside the <project-skills> fence under
+// the obligation to invoke a matching one.
 func TestProjectSkillsBlock(t *testing.T) {
 	t.Run("no skills yields empty string", func(t *testing.T) {
 		if got := projectSkillsBlock(nil, nil); got != "" {

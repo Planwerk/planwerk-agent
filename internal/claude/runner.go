@@ -1044,11 +1044,11 @@ func structureWorkDir() (string, error) {
 
 // runClaudeAuto is runClaude with claudeAutoPermissionMode and the write tools
 // kept, for the one-shot sessions that edit, commit, and push unattended. The
-// rebase sessions, which have no terminal-report contract, call it directly;
-// the report-bearing ones go through runClaudeAutoReport (decision 78), and
-// fix and address build their spec with autoMemorySpec. cat is the pattern
-// catalog whose directory the session may read (--add-dir), noCatalog for a
-// session without one.
+// rebase conflict session, which has no terminal-report contract, calls it
+// directly; the report-bearing ones go through runClaudeAutoReport (decision
+// 78), and fix and address build their spec with autoMemorySpec. cat is the
+// pattern catalog whose directory the session may read (--add-dir), noCatalog
+// for a session without one.
 func (c *Client) runClaudeAuto(dir, prompt, label string, cat patterns.Catalog) (text, model string, err error) {
 	return c.runSession(c.autoSpec(dir, label, cat), prompt)
 }

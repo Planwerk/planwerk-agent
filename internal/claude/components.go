@@ -1000,8 +1000,8 @@ EVERY commit you create MUST end with exactly these two trailers, in this order 
 // stays, since with no Assisted-by trailer on the commits it is where the
 // assistance is disclosed, and the block says so instead of calling the
 // footer a mirror of that trailer (decision 150). Empty renders the block as
-// before. Finalize writes no commits and passes "", so its prompt keeps the
-// comparison.
+// before. Finalize writes no commits but passes the same value, so its footer
+// gives the right reason too.
 func attributionFooterBlock(verb, forbiddenBy string) string {
 	reason := "This mirrors the Assisted-by commit trailer."
 	if forbiddenBy != "" {
@@ -1213,14 +1213,15 @@ func selfReviewPatternLine() string {
 }
 
 // foregroundRunLine is the rule for running tests and builds in a one-shot
-// session, shared by every session that verifies its own edits before it
-// reports. Since Claude Code 2.1.292 a command still running in the background
-// when the turn ends keeps the session open until it exits and then wakes it
-// for another turn, whose output replaces the report the session already wrote
-// (completion.go nudges it back); one that never exits holds the session until
-// Claude Code's background time limit stops it, 30 minutes by default in
-// claude -p (decision 163). It carries no list prefix, no trailing newline,
-// and no %.
+// session, shared by the unattended sessions that verify their own edits before
+// they report, and by the bare implement and bare fix prompts; the bare address
+// prompt does not carry it. Since Claude Code 2.1.292 a command still running
+// in the background when the turn ends keeps the session open until it exits
+// and then wakes it for another turn, whose output replaces the report the
+// session already wrote (completion.go nudges it back); one that never exits
+// holds the session until Claude Code's background time limit stops it, 30
+// minutes by default in claude -p (decision 163). It carries no list prefix,
+// no trailing newline, and no %.
 func foregroundRunLine() string {
 	return "Run every command in the FOREGROUND and wait for it to finish before the next step — never background a test or build run and move on. You need its real exit status in hand before you act on it. If a command outlives the Bash tool's foreground time limit, background it and poll its output within this same turn until it exits. A command still running in the background when you end the turn keeps this session open until it exits and then starts another turn, and only the last turn's output counts as this session's result: before you end the turn, wait for every command you backgrounded, and stop any that never exits on its own (a server, a watcher)."
 }
