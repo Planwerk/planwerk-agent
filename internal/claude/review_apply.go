@@ -101,8 +101,7 @@ func BuildReviewApplyPrompt(ctx implement.ReviewApplyContext) string {
    - Approx lines added/removed: <+N/-M>
    ### Status
    STATUS: <DONE | DONE_WITH_CONCERNS | BLOCKED | NEEDS_CONTEXT>
-   (DONE = findings resolved and verified; DONE_WITH_CONCERNS = folded but with reservations a human should see; BLOCKED = could not make progress; NEEDS_CONTEXT = missing information only a human can supply. planwerk-agent reads this line and stops the pass on BLOCKED or NEEDS_CONTEXT.)
-
+` + applyStatusDefinitions("resolved") + `
 ` + commitTrailerBlock(ctx.AITrailersForbiddenBy) + `## Hard rules
 
 `)

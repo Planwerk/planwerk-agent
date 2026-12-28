@@ -159,8 +159,7 @@ func BuildSimplifyApplyPrompt(ctx implement.SimplifyApplyContext) string {
    - Approx lines added/removed: <+N/-M>
    ### Status
    STATUS: <DONE | DONE_WITH_CONCERNS | BLOCKED | NEEDS_CONTEXT>
-   (DONE = simplifications applied and verified; DONE_WITH_CONCERNS = folded but with reservations a human should see; BLOCKED = could not make progress; NEEDS_CONTEXT = missing information only a human can supply. planwerk-agent reads this line and stops the pass on BLOCKED or NEEDS_CONTEXT.)
-
+` + applyStatusDefinitions("applied") + `
 ` + commitTrailerBlock(ctx.AITrailersForbiddenBy) + `## Hard rules
 
 `)
