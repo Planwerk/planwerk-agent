@@ -48,12 +48,11 @@ verify list compare the tree against.
 
 - It never edits, reformats, or fixes code. The only change to the working
   tree is the fast-forward the checkout step offers, on the author's yes,
-  before the survey starts; the issues are the only artifact.
+  before the audit starts; the issues are the only artifact.
 - It never installs a tool and never adds configuration. Detectors already on
   `PATH` may run in their report-only form; a missing one is a coverage note
   in the report, not a stop.
 - It never files a lead it could not quote (Phase 3).
-- A finding that fits no rung of the ladder in Phase 3 is INFO.
 - It never files INFO findings as issues. They are suggestions; they go in the
   report, and the author may promote one by asking.
 - It never re-files what the tracker already holds. A package whose fix an
@@ -246,7 +245,8 @@ Then label what survives:
     validation at a boundary), code quality that should be fixed, a missing
     test or document the project's own conventions call for, a version far
     behind.
-  - INFO: style and minor improvements — optional.
+  - INFO: style and minor improvements — optional. A finding that fits no rung
+    above is INFO.
 - **Confidence**: verified (visible in the code with certainty), likely
   (strong evidence that depends on wider context), or uncertain (needs
   investigation). Uncertain is unverified: report only. The command lets an
