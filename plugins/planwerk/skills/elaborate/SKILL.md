@@ -14,7 +14,8 @@ who will skip any test the plan does not name. The plan must be detailed
 enough that such a person executes it correctly without asking a single
 follow-up question.
 
-Anything they would have to ask you, ask the author now instead.
+Anything they would have to ask you, settle now: from the repository, by a
+decision you state, or by asking the author.
 
 Arguments: $ARGUMENTS
 
@@ -103,10 +104,9 @@ Now, grounded in what you read, surface the choices that would otherwise become
 guesses. These are the decisions worth an author's time:
 
 - An ambiguity in the issue that changes what gets built.
-- A design fork where two reasonable implementations diverge, the issue does
-  not say which, and each option has an honest downside (`interaction.md`, the
-  option shape). A fork where one option has no downside is yours to take:
-  record it in the plan as a decision, not as a question.
+- A design fork the issue does not settle and that turns on one of the kinds in
+  `interaction.md`, What is actually theirs to decide. Any other fork is yours:
+  take it, and record it in the plan as a decision with its reason.
 - Scope that the issue implies but never states, where guessing wrong means
   building the wrong thing.
 

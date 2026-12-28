@@ -21,9 +21,11 @@ you about them instead of guessing.
 
 Run it from inside a checkout of the issue's repository. The skill reads the
 issue and its Meta/Sub-Issue neighborhood, **walks the repository before it asks
-you anything**, and then surfaces only the decisions that would otherwise become
-guesses — each grounded in the concrete `path:line` that raised it. A question it
-can answer by reading the code, it does not ask.
+you anything**, and then brings you only the decisions that are yours to make:
+priority and cost, a vendor or dependency, whom the work is for, legal risk, or
+something that cannot be undone. Each is grounded in the concrete `path:line`
+that raised it. A question it can answer by reading the code, it does not ask,
+and any other fork it decides itself and records in the plan with its reason.
 
 It then writes the plan, scores its own draft for executability, refines until
 the score clears 8, and asks whether to replace the issue body or post a comment.
