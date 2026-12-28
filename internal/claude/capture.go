@@ -218,7 +218,7 @@ func buildCaptureStructurePrompt(rawAnalysis string) string {
       "path": "memory/example-slug.md",
       "kind": "memory",
       "title": "Short human-readable title",
-      "body": "Free-form Markdown stating one durable decision.",
+      "body": "<the page body exactly as the analysis wrote it, heading and Summary line included>",
       "rationale": "Why this decision is worth recording.",
       "confidence": "verified|likely|uncertain"
     }
