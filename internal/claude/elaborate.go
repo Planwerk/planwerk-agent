@@ -206,6 +206,7 @@ func buildElaborateStructurePrompt(rawElaboration string, ctx elaborate.Context)
 
 Field rules:
 - "title": If the elaboration does not change the title, copy this exact source title: ` + jsonString(title) + `.
+- Copy what the elaboration states. Where it states nothing for a field, use an empty string or an empty array; never write a description, a criterion, or a path it does not contain.
 - "description" and "motivation": Preserve the Markdown structure (bold subheadings, bullet lists, numbered items, inline code) so the issue body renders the way the elaboration wrote it.
 - "user_stories": Populate ONLY if the elaboration emitted a User Stories section; each entry needs role/want/so_that and at least one criterion. Emit [] when the elaboration has none (purely mechanical or infrastructure work) — never synthesize a story the elaboration did not write.
 - "affected_areas", "acceptance_criteria", "non_goals", "references": Plain strings, one per array entry, with no leading bullet or checkbox marker ("- ", "- [ ] ") — the renderer adds them.
