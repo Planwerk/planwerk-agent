@@ -24,7 +24,7 @@ Read these before you start, in full:
 
 - `${CLAUDE_SKILL_DIR}/../../shared/interaction.md` — how to ask, and when to stop
 - `${CLAUDE_SKILL_DIR}/../../shared/commits.md` — trailers, and the shape of a commit
-- `${CLAUDE_SKILL_DIR}/../../shared/commits-fold.md` — how the simplify pass folds a change into the commit that introduced it
+- `${CLAUDE_SKILL_DIR}/../../shared/commits-fold.md` — how the simplify pass and the criteria walk fold a change into the commit that introduced it
 - `${CLAUDE_SKILL_DIR}/../../shared/github.md` — the `gh` commands
 - `${CLAUDE_SKILL_DIR}/../../shared/github-relations.md` — the neighborhood query
 - `${CLAUDE_SKILL_DIR}/../../shared/house-style.md` — prose, citations, anti-hallucination
@@ -479,12 +479,13 @@ and stop a long-running program's group as below and start it again in the same
 rebuild does not change a process already running. An edit made during the walk
 sends you back over every criterion already marked met, local or tested, and
 over the plan's verification commands, since the edit may have changed what they
-showed. A criterion that names its own start configuration gets the same stop
-and start with that configuration, and the next criterion gets the plan's own
-start again. Quote the command and only the lines that show the result, never
-the whole server log, with each secret value replaced by `<REDACTED>`. Leave the
-issue's checkboxes alone — the report carries the verification, and the pull
-request carries the closure.
+showed. Commit it before the walk resumes, folded per `commits-fold.md`. A
+criterion that names its own start configuration gets the same stop and start
+with that configuration, and the next criterion gets the plan's own start again.
+Quote the command and only the lines that show the result, never the whole
+server log, with each secret value replaced by `<REDACTED>`. Leave the issue's
+checkboxes alone — the report carries the verification, and the pull request
+carries the closure.
 
 ### Stop what you started
 
@@ -598,6 +599,8 @@ single thing that unblocks the work.
 - The simplify pass read the committed diff before the criteria walk, the
   plan's verification commands passed after its last change, and no `fixup!`
   commit is left on the branch, unless the report names it as a concern.
+- `git status` shows nothing uncommitted, so what the walk exercised is what the
+  branch holds.
 - No test was skipped, weakened, or deleted to get green. Re-read the diff
   against the list in `commits.md`, hunk by hunk.
 - The work is complete: no follow-up issue invented, no second pull request, no
