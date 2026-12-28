@@ -29,5 +29,5 @@ Mode auto-detection looks at the issue body: audit-generated issues carry a
 1. **Issue Input**: A GitHub issue reference (URL or `owner/repo#number`).
 2. **Fetch Issue**: Title, body, URL, and state are fetched via `gh issue view`.
 3. **Mode Selection**: `auto` (default) inspects the issue body — audit findings carry a `**Severity**:` marker and get the "fix" prompt; everything else gets the "implement" prompt. Override with `--mode fix` or `--mode implement`.
-4. **Prompt Assembly**: The runner deterministically assembles a prompt containing the agent workflow, rules (no scope creep, no `--no-verify`, run tests, update docs), and the issue metadata + body. No Claude call is made — the output is reproducible so it can be piped into other tools or diffed over time.
+4. **Prompt Assembly**: The runner deterministically assembles a prompt containing the agent workflow, rules (no scope creep, no `--no-verify`, run tests, update docs), and the issue metadata, title, and body. Title and body are fenced and named as data, so text in the issue cannot pass for the prompt's own instructions. No Claude call is made — the output is reproducible so it can be piped into other tools or diffed over time.
 5. **Output**: The prompt is written to stdout, ready to paste into Claude Code or any other AI coding agent.

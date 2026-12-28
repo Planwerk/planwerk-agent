@@ -45,10 +45,7 @@ Do NOT rewrite the plan. Do NOT assume it is correct because it looks thorough: 
 		fmt.Fprintf(&sb, "- URL: %s\n", ctx.IssueURL)
 	}
 	sb.WriteString("\n")
-	sb.WriteString(fencedData("issue-title", "", strings.TrimSpace(ctx.IssueTitle)))
-	sb.WriteString(fencedData("issue-body", "", strings.TrimSpace(ctx.IssueBody)))
-	sb.WriteString("\n")
-	sb.WriteString(untrustedDataLine("They specify what the plan must deliver.", "issue-title", "issue-body"))
+	sb.WriteString(IssueFences(ctx.IssueTitle, ctx.IssueBody, "They specify what the plan must deliver."))
 
 	renderIssueRelations(&sb, ctx.RepoFullName, ctx.IssueNumber, ctx.MetaIssue, ctx.SiblingIssues, ctx.ChildIssues)
 

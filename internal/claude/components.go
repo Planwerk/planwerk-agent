@@ -563,6 +563,17 @@ func prTitleFence(title string) string {
 		untrustedDataLine("It is the pull request's title, which states its intent.", "pr-title")
 }
 
+// IssueFences renders an issue's title and body as the fences <issue-title> and
+// <issue-body>, followed by the sentence that names them as data (decision 97).
+// use says what the issue is for in the prompt, in one sentence. It is exported
+// for internal/prompt, whose prompt embeds the same text and runs in a session
+// this package never starts.
+func IssueFences(title, body, use string) string {
+	return fencedData("issue-title", "", strings.TrimSpace(title)) +
+		fencedData("issue-body", "", strings.TrimSpace(body)) + "\n" +
+		untrustedDataLine(use, "issue-title", "issue-body")
+}
+
 // untrustedDataLine returns the sentence that frames the named fences as data
 // rather than instructions. Every prompt that embeds text written outside this
 // tool carries it next to those fences, with two blocks framing their text in
