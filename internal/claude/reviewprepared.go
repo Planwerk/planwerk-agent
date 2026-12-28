@@ -122,7 +122,7 @@ Rules for the rewrite:
 - Do not change feature_id, slug, status, status_history, execution_history: they are lifecycle metadata.
 - Preserve every story/requirement/task/test_specification that is fundamentally sound; rewrite only the parts that produced findings. Keep IDs stable so existing references survive.
 - When you add a new acceptance criterion, scenario, task, or TestSpecification, give it the same shape as the existing entries.
-- Do not introduce a file path, function name, or feature ID unless the spec already contains it or you confirmed it exists in this checkout.
+- Do not cite a file path, function name, or feature ID as existing unless the spec already contains it or you confirmed it in this checkout. The test_file and test_function of a TestSpecification you add are names you choose, following the checkout's test layout.
 - Do not add new tasks or TestSpecifications that imply implementation work outside what the spec already declares — your job is to clarify and complete the spec, not to expand its scope.
 - Every field keeps the JSON type it has in the raw JSON.
 
