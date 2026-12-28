@@ -197,12 +197,12 @@ func TestAPIStructurer_SendsNoEffortAModelDoesNotAccept(t *testing.T) {
 	}
 }
 
-// TestAPIStructurer_ErrorsWhenTheResponseIsIncomplete covers the two stop
-// reasons whose text is not a whole transcription: the caller must get an
-// error and run the prompt through Claude Code.
+// TestAPIStructurer_ErrorsWhenTheResponseIsIncomplete covers the stop reasons
+// whose text is not a whole transcription, and one this client does not know:
+// the caller must get an error and run the prompt through Claude Code.
 func TestAPIStructurer_ErrorsWhenTheResponseIsIncomplete(t *testing.T) {
 	t.Parallel()
-	for _, reason := range []string{"refusal", "max_tokens"} {
+	for _, reason := range []string{"refusal", "max_tokens", "model_context_window_exceeded", "a_later_reason"} {
 		f := &fakeAPI{models: testModels, messages: streamText(apiSonnetID, `{"cut`, reason)}
 		a := newFakeStructurer(t, f)
 		_, _, usage, err := a.run(context.Background(), "sonnet", "high", "p")
