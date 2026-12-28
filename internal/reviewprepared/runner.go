@@ -369,7 +369,8 @@ func buildPRBody(result *Result) string {
 			sb.WriteString("\n\n")
 		}
 		if len(fr.Findings) > 0 {
-			sb.WriteString("Findings addressed by this rewrite:\n\n")
+			// Not "addressed": the rewrite may leave an INFO finding out.
+			sb.WriteString("Findings on this spec:\n\n")
 			for _, f := range fr.Findings {
 				fmt.Fprintf(&sb, "- **%s** [%s/%s] %s\n",
 					strings.ToUpper(string(f.Severity)), f.ID, f.Category, f.Title)

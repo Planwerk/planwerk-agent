@@ -189,6 +189,32 @@ func TestOpenPR_PassesFormattedFiles(t *testing.T) {
 	}
 }
 
+// The rewrite may leave an INFO finding out, so the pull request lists the
+// findings without claiming that each one was addressed.
+func TestBuildPRBody_DoesNotClaimEveryFindingIsAddressed(t *testing.T) {
+	body := buildPRBody(&Result{Features: []FeatureReview{{
+		FeatureID:    "PX-0001",
+		Title:        "Foo",
+		ImprovedJSON: json.RawMessage(`{"feature_id":"PX-0001"}`),
+		Findings: []Finding{
+			{ID: "W-001", Severity: report.SeverityWarning, Category: "stories", Title: "Vague criterion"},
+			{ID: "I-001", Severity: report.SeverityInfo, Category: "other", Title: "Missing summary"},
+		},
+	}}})
+	for _, want := range []string{
+		"Findings on this spec:\n\n",
+		"- **WARNING** [W-001/stories] Vague criterion\n",
+		"- **INFO** [I-001/other] Missing summary\n",
+	} {
+		if !strings.Contains(body, want) {
+			t.Errorf("body missing %q, got:\n%s", want, body)
+		}
+	}
+	if strings.Contains(strings.ToLower(body), "addressed") {
+		t.Errorf("body must not claim that the findings were addressed, got:\n%s", body)
+	}
+}
+
 func TestRun_LocalWithCreatePR(t *testing.T) {
 	dir := t.TempDir()
 	writeFeature(t, dir, "PX-0001-prepared.json", planwerk.Feature{FeatureID: "PX-0001", Status: "prepared", Title: "Foo"})
