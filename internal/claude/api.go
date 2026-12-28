@@ -136,9 +136,10 @@ func newAPIStructurer(apiKey string, opts ...option.RequestOption) *apiStructure
 }
 
 // run streams prompt to the resolved model and returns the text of the final
-// message. A refusal or a response cut at max_tokens is an error: neither
-// holds the complete transcription, and the caller runs the prompt through
-// `claude -p` instead.
+// message. Any stop reason but end_turn is an error: a refusal, or a response
+// cut at max_tokens or at the end of the context window, does not hold the
+// complete transcription, and the caller runs the prompt through `claude -p`
+// instead.
 func (a *apiStructurer) run(ctx context.Context, model, effort, prompt string) (string, string, tokenUsage, error) {
 	info, err := a.resolve(ctx, model)
 	if err != nil {
@@ -162,7 +163,7 @@ func (a *apiStructurer) run(ctx context.Context, model, effort, prompt string) (
 	if err := stream.Err(); err != nil {
 		return "", "", messageUsage(msg), fmt.Errorf("model %s: %w", info.ID, err)
 	}
-	if msg.StopReason == anthropic.StopReasonRefusal || msg.StopReason == anthropic.StopReasonMaxTokens {
+	if msg.StopReason != anthropic.StopReasonEndTurn {
 		return "", "", messageUsage(msg), fmt.Errorf("model %s: response ended with stop reason %q", info.ID, msg.StopReason)
 	}
 	var b strings.Builder
