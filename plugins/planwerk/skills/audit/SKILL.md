@@ -285,7 +285,9 @@ evidence, secret redacted, for the author to file by hand.
 
 What the author settles otherwise moves to Finding or Clean accordingly. What they
 decline or leave open is named in the report as an unresolved decision, with
-the lead's evidence, and is never filed as if it were settled.
+the lead's evidence, and is never filed as if it were settled. An issue holds
+one package, so a declined call has no issue to go into: the report is its
+record, an exception to `interaction.md`, Record what was never decided.
 
 ## Phase 5 — Carve the work packages
 
