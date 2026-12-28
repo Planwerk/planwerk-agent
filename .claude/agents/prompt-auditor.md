@@ -3,8 +3,8 @@ name: prompt-auditor
 description: >-
   Audit a planwerk-agent prompt builder against the project's prompt-design
   doctrine. Use when asked to review, audit, tighten, or "find the no-ops/
-  sediment/sprawl" in one of the ~39 prompt builders in internal/claude/*.go (or
-  a shared block in components.go). Returns a structured, read-only audit report;
+  sediment/sprawl" in one of the prompt builders in internal/claude/*.go (or a
+  shared block in components.go). Returns a structured, read-only audit report;
   it never edits the prompts itself.
 tools: Read, Grep, Glob
 model: opus
@@ -28,9 +28,9 @@ substitute. Then read the target builder and any shared blocks it calls.
 
 ## Where the prompts live
 
-- The ~39 builders are `build*Prompt` / `Build*Prompt` functions in
+- The builders are `build*Prompt` / `Build*Prompt` functions in
   `internal/claude/*.go` (e.g. `buildReviewPrompt`, `buildAdversarialPrompt`,
-  `BuildImplementPrompt`).
+  `BuildImplementPrompt`), and `Build` in `internal/prompt/prompt.go`.
 - Shared blocks live in `internal/claude/components.go`: `suppressionsBlock`,
   `proseStyleBlock`, `outputLanguageBlock`, `domainGlossaryBlock`,
   `codebaseDesignBlock`, `communicationStyleBlock`, `planwerkIgnoreLine`,
