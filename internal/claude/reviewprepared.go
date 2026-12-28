@@ -243,12 +243,14 @@ func buildReviewPreparedStructurePrompt(rawAnalysis string, includeImproved bool
 Field rules:
 - "repo": leave as empty string — it is filled in automatically.
 - ` + emptyIDLine() + `
+- Copy what the report states. Where it states nothing for a field, use an empty string or an empty array; never write a description, a suggestion, or a pointer it does not contain.
 - "category": exactly one of the values above.
 - "severity": uppercase, never BLOCKING.
 - "feature_id": copy from the heading of the report's section for that feature.
 - "feature_file" and the feature's "title": leave as empty strings — they are filled in automatically from the spec.
 - "spec_pointer": copy the pointer the report states for the finding. If it states only a missing field, copy the parent it names (e.g. "stories[1]" for a story missing criteria).
 - "suggestion": copy the edit the report gives, with its exact wording.
+- "confidence": copy the stated value; "uncertain" when the report states none.
 - If a feature has no findings, include it with an empty findings array and the verdict the report gives.` +
 		func() string {
 			if includeImproved {

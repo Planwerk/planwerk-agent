@@ -219,12 +219,14 @@ func buildGapStructurePrompt(rawAnalysis string) string {
 Field rules:
 - "repo": leave as empty string — it is filled in automatically.
 - ` + emptyIDLine() + `
+- Copy what the report states. Where it states nothing for a field, use an empty string or an empty array; never write a description, evidence, or a path it does not contain.
 - "type": one of the four values above, copied from the gap type the analysis states.
 - "severity": uppercase, never BLOCKING (gap analysis runs on already-merged work).
 - "feature_id": copy from the heading of the report's section for that feature.
 - "feature_file" and the feature's "title": leave as empty strings — they are filled in automatically from the spec.
 - "source": include the verbatim text from the spec — criterion, scenario, task, or test name.
 - "evidence": copy the evidence the report gives.
+- "confidence": copy the stated value; "uncertain" when the report states none.
 - "suggested_issue.title": never start with "[CRITICAL]", "Severity:", or any other level marker.
 - If a feature has no gaps, still include it with an empty "gaps" array and the verdict the report gives.
 
