@@ -899,6 +899,65 @@ func TestRun_ReviewLoop_StopsOnUnchangedDraft(t *testing.T) {
 	}
 }
 
+// TestRun_ReviewLoop_KeepsTheDraftWhenARefinementFails: a refinement that ends
+// on a question structures into a shell without Acceptance Criteria, and one
+// that errors returns nothing. The loop must publish the draft the reviewer
+// scored, with the gaps it still has, and never the shell.
+func TestRun_ReviewLoop_KeepsTheDraftWhenARefinementFails(t *testing.T) {
+	tests := []struct {
+		name   string
+		refine func() (*Result, error)
+	}{
+		{"no acceptance criteria", func() (*Result, error) {
+			return &Result{Title: "Title", Description: "Should the cache be per-user?"}, nil
+		}},
+		{"blank description", func() (*Result, error) {
+			return &Result{Title: "Title", Description: " \n", AcceptanceCriteria: []string{"ac"}}, nil
+		}},
+		{"error", func() (*Result, error) {
+			return nil, errors.New("session died")
+		}},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			restore := cache.SetDir(t.TempDir())
+			t.Cleanup(restore)
+			patternDir := seedPatternDir(t)
+			gh := reviewLoopGitHub(t, fakeRepo(t, "acme", "widgets"))
+
+			cl := &fakeClaude{fn: func(dir string, ctx Context) (*Result, error) {
+				if ctx.PriorDraft == "" {
+					return &Result{Title: "Title", Description: "the scored draft", AcceptanceCriteria: []string{"ac"}}, nil
+				}
+				return tt.refine()
+			}}
+			rv := &fakeReviewer{fn: func(dir string, ctx Context, draft string) (*ReviewResult, error) {
+				return &ReviewResult{Score: 4, Gaps: []string{"close gap X"}, ToReachTen: "name the io.EOF path"}, nil
+			}}
+			r := &Runner{Claude: cl, GitHub: gh, Reviewer: rv}
+
+			opts := baseOpts(patternDir)
+			opts.Review = true
+			var out bytes.Buffer
+			if err := r.Run(&out, opts); err != nil {
+				t.Fatalf("Run error: %v", err)
+			}
+			if got := atomic.LoadInt32(&rv.calls); got != 1 {
+				t.Errorf("reviewer calls = %d, want 1 (a failed refinement is not reviewed)", got)
+			}
+			s := out.String()
+			if !strings.Contains(s, "the scored draft") || strings.Contains(s, "per-user") {
+				t.Errorf("expected the scored draft and not the failed refinement, got:\n%s", s)
+			}
+			for _, want := range []string{"**Executability score:** 4/10", "close gap X", "name the io.EOF path"} {
+				if !strings.Contains(s, want) {
+					t.Errorf("the published draft must carry %q from its last review, got:\n%s", want, s)
+				}
+			}
+		})
+	}
+}
+
 // continuedBody and continuationComment are a house-format issue whose body
 // reached GitHub's cap and continues in one comment (see github.SplitIssueBody).
 const (

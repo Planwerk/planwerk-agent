@@ -192,6 +192,7 @@ The skill always runs this pass; on the command it is opt-in.
 
 The final score is surfaced in the output as `Executability score: N/10`, so a
 near-miss is visible rather than hidden behind a binary pass/fail. When the loop
-runs out of iterations below the bar, the surviving gaps and a "what a 10/10
-plan would look like" target are rendered alongside the score under **Reviewer
-Notes (unresolved)** — address them before implementing.
+ends below the bar, because it ran out of iterations or because a refinement
+failed or came back empty, the surviving gaps and a "what a 10/10 plan would
+look like" target are rendered alongside the score under **Reviewer Notes
+(unresolved)** — address them before implementing.
