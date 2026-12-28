@@ -105,17 +105,19 @@ func TestSharedCommitsDocMatchesFoldDiscipline(t *testing.T) {
 		{"a change is recorded as a fixup of its target commit", "git commit --fixup="},
 		{"the fold runs without opening an editor", "GIT_SEQUENCE_EDITOR=true"},
 		{"the rebase is bounded by the merge-base", "git merge-base origin/"},
-		{"the fold is published with a lease", "--force-with-lease"},
+		{"the fold is published with a named lease", "git push --force-with-lease=<head-branch>:<old-head> origin HEAD:<head-branch>"},
+		{"a bare lease is forbidden", "a bare --force-with-lease"},
+		{"a rejected push is not retried", "never fetch and push again"},
 		{"plain --force is forbidden", "plain --force"},
 		{"the target commit is found by blame or pickaxe", "git log -S<symbol>"},
 		{"a published fold repairs the SHA references it invalidated", "gh pr edit"},
 		{"a surviving SHA is told from a replaced one by reachability", "git merge-base --is-ancestor"},
 		{"an unresolvable fold conflict aborts and is reported", "git rebase --abort"},
 	} {
-		if !strings.Contains(prose(doc), prose(tc.marker)) {
+		if !strings.Contains(flow(doc), flow(tc.marker)) {
 			t.Errorf("%s: %s does not mention %q", tc.rule, sharedCommitsFoldDoc, tc.marker)
 		}
-		if !strings.Contains(prose(prompt), prose(tc.marker)) {
+		if !strings.Contains(flow(prompt), flow(tc.marker)) {
 			t.Errorf("%s: BuildBareFixPrompt does not mention %q", tc.rule, tc.marker)
 		}
 	}

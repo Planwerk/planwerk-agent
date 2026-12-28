@@ -148,10 +148,13 @@ func BuildFixPrompt(ctx fix.Context) string {
 	if ctx.Fixup {
 		sb.WriteString(foldSteps(ctx.BaseBranch, 2, "a fix for code", "fixing", "pushing", fixStandaloneCommitTail(ctx.AITrailersForbiddenBy)))
 		fmt.Fprintf(&sb, "3. Publish the rewritten branch:\n\n"+
-			"      git push --force-with-lease origin HEAD:%[2]s\n\n"+
+			"      git push --force-with-lease=%[2]s:%[5]s origin HEAD:%[2]s\n\n"+
 			"   The autosquash rebase rewrote the branch's commit SHAs, so a plain push is\n"+
-			"   rejected. Use --force-with-lease (never plain --force): it publishes the\n"+
-			"   fold while refusing to clobber commits you have not seen.\n\n"+
+			"   rejected. The lease names the head this iteration started from, so the push\n"+
+			"   goes through only while the remote branch still sits there. Never use plain\n"+
+			"   --force or a bare --force-with-lease: the bare one compares against the\n"+
+			"   tracking ref, which a background fetch moves, and then refuses nothing.\n"+
+			"   "+rejectedLeaseLine()+"\n\n"+
 			"4. Repair what the rewritten SHAs left behind. The fold gave every commit it\n"+
 			"   touched a new SHA, so a SHA the PR body cites for one of them now points at\n"+
 			"   nothing.\n\n"+
@@ -174,7 +177,7 @@ func BuildFixPrompt(ctx fix.Context) string {
 			"   When a replaced SHA has no successor (its commit was dropped, or two were\n"+
 			"   squashed into one), do NOT guess a replacement: leave the reference and say\n"+
 			"   so in the report.\n\n",
-			ctx.BaseBranch, ctx.HeadBranch, ctx.PRNumber, ctx.RepoFullName)
+			ctx.BaseBranch, ctx.HeadBranch, ctx.PRNumber, ctx.RepoFullName, ctx.HeadSHA)
 	} else {
 		fmt.Fprintf(&sb, "2. Delete any scratch files you made to reproduce the failure, then stage the\n"+
 			"   files you changed and create ONE follow-up commit (a regression test goes into\n"+
@@ -226,7 +229,7 @@ func BuildFixPrompt(ctx fix.Context) string {
 `)
 
 	if ctx.Fixup {
-		fmt.Fprintf(&sb, "- Force-push ONLY with --force-with-lease, ONLY to the PR's own head branch (%[1]s), and ONLY to publish the autosquash rebase above. NEVER use plain --force. NEVER rebase, reorder, drop, or rewrite commits that already exist on the base branch (origin/%[2]s) — only this branch's own commits (origin/%[2]s..HEAD) may be folded.\n", ctx.HeadBranch, ctx.BaseBranch)
+		fmt.Fprintf(&sb, "- Force-push ONLY with the named lease above, ONLY to the PR's own head branch (%[1]s), and ONLY to publish the autosquash rebase above. NEVER rebase, reorder, drop, or rewrite commits that already exist on the base branch (origin/%[2]s) — only this branch's own commits (origin/%[2]s..HEAD) may be folded.\n", ctx.HeadBranch, ctx.BaseBranch)
 		sb.WriteString("- In the PR body, edit ONLY the SHA tokens the fold invalidated. The description is the author's: never rewrite, summarize, extend, or reformat any other part of it, and never touch a SHA that still reaches HEAD.\n")
 	} else {
 		sb.WriteString("- NEVER force-push.\n")
@@ -316,20 +319,26 @@ gh run view <run-id> --repo %s --log-failed
 `)
 
 	if ctx.Fixup {
-		fmt.Fprintf(&sb, `3. Determine the PR's base branch so you can bound the fold to this branch's
-   own commits, then fetch it so origin/<base> exists:
+		fmt.Fprintf(&sb, `3. Read what bounds the fold and its push: the PR's base and head branch, and,
+   before you commit anything, the commit you start from. Fetch the base so
+   origin/<base> exists:
 
-   gh pr view %d --repo %s --json baseRefName -q .baseRefName
+   gh pr view %d --repo %s --json baseRefName,headRefName
    git fetch origin <base>
+   git rev-parse HEAD
 
-   Use the printed name wherever <base> appears below.
+   Use the printed names wherever <base> and <head-branch> appear below, and the
+   printed commit as <old-head>.
 `+foldSteps("<base>", 4, "a fix for code", "fixing", "pushing", fixStandaloneCommitTail(ctx.AITrailersForbiddenBy))+`5. Publish the rewritten branch:
 
-      git push --force-with-lease origin HEAD
+      git push --force-with-lease=<head-branch>:<old-head> origin HEAD:<head-branch>
 
    The autosquash rebase rewrote the branch's commit SHAs, so a plain push is
-   rejected. Use --force-with-lease (never plain --force): it publishes the fold
-   while refusing to clobber commits you have not seen.
+   rejected. The lease names the commit you started from, so the push goes
+   through only while the remote branch still sits there. Never use plain
+   --force or a bare --force-with-lease: the bare one compares against the
+   tracking ref, which a background fetch moves, and then refuses nothing.
+   `+rejectedLeaseLine()+`
 
 6. Repair what the rewritten SHAs left behind. The fold gave every commit it
    touched a new SHA, so a SHA the PR body cites for one of them now points at nothing.
@@ -406,7 +415,7 @@ gh run view <run-id> --repo %s --log-failed
 `)
 
 	if ctx.Fixup {
-		sb.WriteString("- Force-push ONLY with --force-with-lease, ONLY to the PR's own head branch, and ONLY to publish the autosquash rebase above. NEVER use plain --force. NEVER rebase, reorder, drop, or rewrite commits that already exist on the base branch — only this branch's own commits (origin/<base>..HEAD) may be folded.\n")
+		sb.WriteString("- Force-push ONLY with the named lease above, ONLY to the PR's own head branch, and ONLY to publish the autosquash rebase above. NEVER rebase, reorder, drop, or rewrite commits that already exist on the base branch — only this branch's own commits (origin/<base>..HEAD) may be folded.\n")
 		sb.WriteString("- In the PR body, edit ONLY the SHA tokens the fold invalidated. The description is the author's: never rewrite, summarize, extend, or reformat any other part of it, and never touch a SHA that still reaches HEAD.\n")
 	} else {
 		sb.WriteString("- NEVER force-push.\n")
@@ -424,6 +433,15 @@ gh run view <run-id> --repo %s --log-failed
 ` + escalationOKLine(" when none of the failing checks can be fixed — never for one of several, which you leave alone and report", " Emit the matching STATUS and do not push a placebo fix.") + ``)
 
 	return sb.String()
+}
+
+// rejectedLeaseLine says what the fix prompts do when origin refuses the fold's
+// push. The natural reaction, fetch and push again, overwrites exactly the
+// commits the lease guarded (decision 168). The run ends at BLOCKED because it
+// published nothing, and the PR body still cites commits that exist.
+func rejectedLeaseLine() string {
+	return "A rejected push means someone else pushed. Push nothing more and never fetch\n" +
+		"   and push again: leave the PR body as it is and report BLOCKED with the error."
 }
 
 // tailLines returns the last n lines of s. CI logs are often huge — keeping

@@ -210,11 +210,15 @@ When the fix is in production code and the existing suite did not catch the bug,
 
 3. Publish the rewritten branch:
 
-      git push --force-with-lease origin HEAD:feat/snapshot-tests
+      git push --force-with-lease=feat/snapshot-tests:abc1234def5678 origin HEAD:feat/snapshot-tests
 
    The autosquash rebase rewrote the branch's commit SHAs, so a plain push is
-   rejected. Use --force-with-lease (never plain --force): it publishes the
-   fold while refusing to clobber commits you have not seen.
+   rejected. The lease names the head this iteration started from, so the push
+   goes through only while the remote branch still sits there. Never use plain
+   --force or a bare --force-with-lease: the bare one compares against the
+   tracking ref, which a background fetch moves, and then refuses nothing.
+   A rejected push means someone else pushed. Push nothing more and never fetch
+   and push again: leave the PR body as it is and report BLOCKED with the error.
 
 4. Repair what the rewritten SHAs left behind. The fold gave every commit it
    touched a new SHA, so a SHA the PR body cites for one of them now points at
@@ -292,7 +296,7 @@ EVERY commit you create MUST end with exactly these two trailers, in this order 
 
 ## Hard rules
 
-- Force-push ONLY with --force-with-lease, ONLY to the PR's own head branch (feat/snapshot-tests), and ONLY to publish the autosquash rebase above. NEVER use plain --force. NEVER rebase, reorder, drop, or rewrite commits that already exist on the base branch (origin/main) — only this branch's own commits (origin/main..HEAD) may be folded.
+- Force-push ONLY with the named lease above, ONLY to the PR's own head branch (feat/snapshot-tests), and ONLY to publish the autosquash rebase above. NEVER rebase, reorder, drop, or rewrite commits that already exist on the base branch (origin/main) — only this branch's own commits (origin/main..HEAD) may be folded.
 - In the PR body, edit ONLY the SHA tokens the fold invalidated. The description is the author's: never rewrite, summarize, extend, or reformat any other part of it, and never touch a SHA that still reaches HEAD.
 - Touch only the failure surface: the files the failing check exercises and the files this PR changed. Reaching beyond it is a last resort for a check that cannot be fixed any other way: make the smallest change that works and call it out in the report. NEVER reach outside for convenience, drive-by cleanups, or unrelated improvements, and never revert the PR's intended behavior to satisfy an old test.
 - NEVER skip, weaken, or suppress the failing check (see the "Do not cheat the check." pattern above for the explicit forbidden list).
