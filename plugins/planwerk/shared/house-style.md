@@ -143,8 +143,8 @@ rest. Shape every final report or wrap-up so those two lines are enough:
 
 These are mandatory whenever you cite the repository:
 
-- Every file path you cite must exist. If you are not sure, open the directory
-  before naming the file.
+- Every file path you cite as existing must exist. If you are not sure, open the
+  directory before naming the file. A file the work creates is named as new.
 - Prefer file-only citations when you cannot verify a line number.
 - Never invent symbol names, function signatures, or migration numbers. Open the
   file and read them.
@@ -162,7 +162,7 @@ Where an artifact lives decides whether it may name files.
   what changes for the people who use or call it. Name no source files.
 - **`elaborate`** writes a plan that `implement` consumes against the same
   checkout. Path grounding is required: cite concrete files and symbols, and
-  verify each one exists before you name it.
+  verify each one you cite as existing before you name it.
 - **`cleanup` and `audit`** write into the tracker too, and name files only
   in their evidence, pinned to the commit they examined; their format files
   (`issue-format-survey.md`, `issue-format-audit.md`) say where.

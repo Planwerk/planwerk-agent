@@ -243,7 +243,8 @@ close issues.
 
 - The depth is unchanged. No section was added that its depth forbids, and none
   was removed except a criterion or boundary a named check retired.
-- Every file path in the new body exists in the checkout.
+- Every file path cited as existing exists in the checkout; a file the issue
+  creates is named as new.
 - Every `#<number>` cross-reference points at an issue you actually read, and
   every one outside this repository is written `owner/repo#<number>`.
 - Every changed line traces to a named failing check.

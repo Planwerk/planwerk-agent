@@ -173,9 +173,10 @@ Check, in order:
 1. **Spec coverage** — every Acceptance Criterion maps to a concrete, named
    change in Description or Affected Areas.
 2. **Placeholders** — no "TBD", "add error handling", "see Task N".
-3. **Ground truth** — every cited path, symbol, and migration exists. Verify
-   against the checkout; a citation that does not exist is a gap unless it is
-   explicitly marked as an assumption.
+3. **Ground truth** — every path, symbol, and migration cited as existing
+   exists; one the issue creates is named as new. Verify against the checkout:
+   any other citation that does not exist is a gap unless it is explicitly
+   marked as an assumption.
 4. **Name consistency** — one symbol, one name, everywhere. `clearLayers()` in
    one section and `clearFullLayers()` in another is a bug.
 5. **Edge-case coverage** — every data-flow criterion carries its empty, nil, and
@@ -255,7 +256,8 @@ than it catches. That skill writes its own plan and reuses none.
   format calls for it, under the preserved `Category` / `Scope` header line.
 - Every acceptance criterion is a `- [ ]` checkbox starting with a verb, and
   describes an observable check.
-- Every file path in the body exists in the checkout.
+- Every file path cited as existing exists in the checkout; a file the issue
+  creates is named as new.
 - The body is English, whatever language the conversation used.
 - Unresolved decisions are recorded in the body, not only in the chat.
 - The body is within its 40,000-character limit, or split per

@@ -340,7 +340,8 @@ End with the handoff as the last line: the command Phase 5 settled on.
 - The plan comment is untouched, and no `STATUS:` line anywhere was edited.
 - The depth is unchanged. No section was added that its depth forbids, and a
   draft-depth body still names no source file and no symbol.
-- Every file path in the new body exists in the checkout.
+- Every file path cited as existing exists in the checkout; a file the issue
+  creates is named as new.
 - Every changed line traces to a named answered question.
 - The body is English, whatever language the conversation used.
 - The footer is a single `Clarified by` line, last in the body.
