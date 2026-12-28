@@ -257,8 +257,9 @@ For each new commit, the plan records:
   hunks of the net diff this one takes;
 - its source commits: every source commit whose change it carries, wholly or
   in part. Every source commit is a source of at least one new commit, except
-  one whose change the branch undid completely, which the plan names as
-  undone, together with the commit that undid it;
+  a merge commit Phase 3 dissolved, and one whose change the branch undid
+  completely, which the plan names as undone, together with the commit that
+  undid it;
 - its author, and its author date: the earliest author date among its
   sources, the date git keeps when it squashes;
 - its trailers, built as Trailers below says.
@@ -582,6 +583,7 @@ lines carry what did and did not land.
   - From: <each source commit: short sha and subject>
   - Trailers: <N> line(s) carried, OR "none"
 - Undone: <each source commit named undone, with the commit that undid it and the trailer lines that went with it>, OR "none"
+- Dissolved merges: <each merge commit Phase 3 dissolved: short sha, and the trailer lines that went with it>, OR "none"
 ### Verification
 - Gate: <exact command; per commit, pass or fail against the baseline at <before>>, OR "<what ran instead>: <reason>"
 - Hooks: <each trailer line a hook added, by commit>, OR "none"
@@ -629,9 +631,10 @@ behind its base for `/planwerk:rebase`.
   commit mixes two authors' work without the author's yes.
 - Every commit's trailers are its planned block, built from its sources'
   blocks only. No `Assisted-by`, `Signed-off-by`, or `Co-authored-by` line was
-  added for this run, and none was dropped except with an undone commit.
-- Every source commit is a source of a new commit, or is named undone with the
-  commit that undid it.
+  added for this run, and none was dropped except with an undone commit or a
+  dissolved merge.
+- Every source commit is a source of a new commit, is a dissolved merge, or is
+  named undone with the commit that undid it.
 - Every message follows `commits.md`, The message, says nothing about the
   history it replaced, and makes no claim its diff and its sources do not
   back.
