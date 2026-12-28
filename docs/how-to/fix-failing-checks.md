@@ -133,7 +133,8 @@ STATUS: <DONE | DONE_WITH_CONCERNS | BLOCKED | NEEDS_CONTEXT>
 ```
 
 `DONE_WITH_CONCERNS` means it pushed with a reservation you must see: an
-out-of-scope reach, or a fix it could not exercise locally. `BLOCKED` is a
+out-of-scope reach, a fix it could not exercise locally, or a check it left
+unfixed because it was a flake or needs your decision. `BLOCKED` is a
 successful run — a placebo commit costs the next person a bisect.
 
 It then offers to post the report as a PR comment, exactly as the command does,
