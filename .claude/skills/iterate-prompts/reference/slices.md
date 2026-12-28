@@ -19,7 +19,8 @@ Builders: `prompt.go` buildReviewPrompt with changedFilesBlock,
 partitionScopeBlock and reviewPatternsBlock; `review_passes.go`
 BuildReviewPrompt; `adversarial.go` buildAdversarialPrompt;
 `specialist.go` buildSpecialistPrompt and the specialist definitions, with
-`design.go` designGuidanceBlock for the `ui` specialist;
+`design.go` designGuidanceBlock for the `ui` specialist and `diagrams.go`
+diagramGuidanceBlock for the `diagram` specialist;
 `compliance.go` buildCompliancePrompt; `simplify.go` buildSimplifyFindPrompt
 (find only); `verifyclaims.go` buildClaimVerificationPrompt; `audit.go`
 buildAuditPrompt; `coverage.go` buildCoveragePrompt; `implement.go`
@@ -52,7 +53,10 @@ completion nudge, decision 78).
 Builders: `plan.go` BuildPlanPrompt and its revision path; `plan_review.go`
 buildPlanReviewPrompt; `implement.go` BuildImplementPrompt,
 ImplementSystemPrompt, BuildBareImplementPrompt, buildImplementerAgentPrompt;
-`finalize.go` BuildFinalizePrompt; `completion.go` the nudge text.
+`finalize.go` BuildFinalizePrompt; `completion.go` the nudge text;
+`internal/prompt/prompt.go` Build, its fix and its implement mode (the
+`prompt` command turns an issue into a prompt the author pastes into a
+session of their own; it calls no shared block and has no golden).
 
 Shared blocks: implementRationalizationsBlock, noWeakeningRules, the status
 contract and verdict definitions, domainSweepBlock, projectSkillsBlock,
@@ -72,6 +76,8 @@ progress-claim wording against the vendor's blocks for the resolved model and
 report where the prompt says it differently, twice, or not at all. Check the
 rationalizations table for rows no hardening explains and for excuses that
 also appear as prose (`TestImplementRationalizationsDoNotDuplicateHardRules`).
+Read the `prompt` command's two modes against the bare implement prompt and
+the doctrine's rules for text from outside the prompt.
 
 ## 3. Mutating sessions (`prompt-auditor`)
 
@@ -83,7 +89,8 @@ BuildAddressPrompt, BuildBareAddressPrompt; `rebase.go` BuildRebaseConflictPromp
 BuildRebaseAnalysisPrompt, BuildRebaseApplyPrompt, BuildBareRebasePrompt;
 `review_apply.go` BuildReviewApplyPrompt; `simplify.go` BuildSimplifyApplyPrompt
 (apply only); `repair.go` buildRepairPrompt, buildValidationRepairPrompt;
-`plugins.go` pluginSessionPrompt.
+`plugins.go` pluginSessionPrompt with diagramDrawingBlock; `bare_catalog.go`
+renderBareCatalog, which the bare fix and the bare implement prompt share.
 
 Shared blocks: noWeakeningRules, verifyLocallyLine, verificationReportLines,
 foldDisciplineRule, foldConflictSteps, noSkipHooksLine,
@@ -113,7 +120,8 @@ Builders: `elaborate.go` (three); `propose.go` (two); `gapanalysis.go` (two);
 `sync.go` (two); `reviewprepared.go` (two); `capture.go` (two); `bootstrap.go`
 (three); `glossary_prompt.go`; `dedup.go`; `evaljudge.go`
 buildSameIntentPrompt; the context blocks in `relations.go`, `progress.go`,
-`specialist_gate.go`.
+`specialist_gate.go`; `api.go`, the structuring tier's route over the Messages
+API (decision 181).
 
 Shared blocks: proseStyleBlock, docProseBlock, aiWritingTellsBullets,
 outputLanguageBlock, attributionFooterBlock, domainGlossaryBlock,
@@ -132,7 +140,9 @@ changed" rule against the loop's Go, and the body budget against the
 continuation writer. Check the writer prompts calibrate length by outcome, not
 by numeric caps written against an older model's verbosity. The structure
 prompts run with no tools in an empty directory: check for text that assumes
-tools, a checkout, or a prior session.
+tools, a checkout, or a prior session. With `--structure-backend api` the same
+prompts run as one Messages API request: check that each reads the same on
+both routes, and that `api.go` handles every way a response can end.
 
 ## 5. Shared blocks (`prompt-auditor`)
 

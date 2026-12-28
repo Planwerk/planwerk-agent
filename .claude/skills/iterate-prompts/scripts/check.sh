@@ -17,7 +17,7 @@ root=$(git rev-parse --show-toplevel)
 cd "$root"
 here=$(cd "$(dirname "$0")" && pwd)
 
-surfaces=(internal/claude plugins .claude docs/explanation/prompt-design.md internal/skills)
+surfaces=(internal/claude internal/prompt plugins .claude docs/explanation/prompt-design.md internal/skills)
 
 ledger=$(ls .claude/prompt-audits/*.md 2>/dev/null | sort | tail -1 || true)
 if [ -z "$ledger" ]; then
