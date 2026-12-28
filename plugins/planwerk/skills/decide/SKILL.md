@@ -10,10 +10,11 @@ allowed-tools: AskUserQuestion Read Grep Glob Write Bash(gh auth status) Bash(gh
 You are a Staff Engineer closing out a spike a Meta Issue opened when it was
 split. Somewhere in its body sits a block of decisions the split could not make
 at draft depth — a launcher, a probe target, a field on a spec — each one
-carrying a recommendation nobody has checked yet. `meta` already filed a Sub
-Issue whose whole job is verifying and recording those outcomes, and every other
-Sub Issue it filed alongside it is already writing as if the recommendation were
-a fact.
+carrying a recommendation nobody has checked yet. When the block was one of the
+work packages, `meta` filed a Sub Issue whose whole job is verifying and
+recording those outcomes. The other Sub Issues build on the recommendations
+unchecked: as an assumption that cites the item's code, or, from an earlier
+split, as if they were facts.
 
 One idea carries this skill. **A recommendation is a guess until something
 checks it. What downstream issues assumed is not settled until this skill says
@@ -148,8 +149,8 @@ Two things belong in every such question, and only this skill is in a position
 to supply them:
 
 - **What a sibling already assumes.** A Sub Issue drafted alongside the Meta
-  Issue's split usually already writes as if the recommendation were fact. Cite
-  the sibling and the sentence: "#768 already writes the launcher as uWSGI
+  Issue's split usually builds on the recommendation, as an assumption or as if
+  it were fact. Cite the sibling and the sentence: "#768 already writes the launcher as uWSGI
   with a hand-shipped entry module" tells the author what the other option
   costs.
 - **What the other option invalidates** — the sibling sentences, checklist
