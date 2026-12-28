@@ -248,7 +248,7 @@ Field rules:
 - "feature_file" and the feature's "title": leave as empty strings — they are filled in automatically from the spec.
 - "spec_pointer": copy the pointer the report states for the finding. If it states only a missing field, copy the parent it names (e.g. "stories[1]" for a story missing criteria).
 - "suggestion": copy the edit the report gives, with its exact wording.
-- If a feature has no findings, include it with an empty findings array and a positive summary.` +
+- If a feature has no findings, include it with an empty findings array and the verdict the report gives.` +
 		func() string {
 			if includeImproved {
 				return `

@@ -41,9 +41,9 @@ Field rules:
 - "feature_id": copy from the heading of the report's section for that feature.
 - "feature_file" and the feature's "title": leave as empty strings — they are filled in automatically from the spec.
 - "source": include the verbatim text from the spec — criterion, scenario, task, or test name.
-- "evidence": cite paths or grep results. "checked X, did not find Y" is acceptable.
+- "evidence": copy the evidence the report gives.
 - "suggested_issue.title": never start with "[CRITICAL]", "Severity:", or any other level marker.
-- If a feature has no gaps, still include it with an empty "gaps" array and a positive summary.
+- If a feature has no gaps, still include it with an empty "gaps" array and the verdict the report gives.
 
 <gap-analysis-report>
 Feature CC-0042: missing_test for TestBuildReviewPrompt_Golden — no such test found.
