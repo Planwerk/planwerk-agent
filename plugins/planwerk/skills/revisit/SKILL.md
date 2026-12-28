@@ -39,8 +39,9 @@ itself stale.
 - It never changes an issue's **depth**. A draft-depth issue is re-checked as a
   draft and stays one. An elaborated issue is re-checked as a plan and stays one.
   Deepening a draft into a plan is `/planwerk:elaborate`.
-- It never grows scope. It corrects, shrinks, and cross-references. "While I was
-  in here I noticed…" is a new issue, not an edit to this one.
+- It never grows scope, with the one exception Phase 5 names. It corrects,
+  shrinks, and cross-references. "While I was in here I noticed…" is a new
+  issue, not an edit to this one.
 - It never rewrites prose it did not have to change.
 - It never closes, reopens, relabels, or re-links an issue, and it never
   implements one. When the work has already landed, it says so with the evidence
@@ -216,8 +217,8 @@ Then ask, with `AskUserQuestion`, where the correction lands, and recommend one:
   read.
 - **Neither** — print it and stop.
 
-Write only on an explicit yes. On a **Current** verdict, do not ask at all: there
-is nothing to write.
+Write only on an explicit yes. On a **Current** or an **Obsolete** verdict, do
+not ask at all: there is nothing to write.
 
 ## Phase 7 — Report
 
