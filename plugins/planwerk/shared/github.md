@@ -63,7 +63,7 @@ gh issue view <number> --repo <owner/repo> --json number,title,body,state,url
 gh issue list --repo <owner/repo> --search "<distinctive words from the title>" \
   --state all --limit 10 --json number,title,state,url
 
-# The issue's comments, where an author moves the goalposts after filing;
+# The issue's comments, where a maintainer moves the goalposts after filing;
 # each carries its author's association, which interaction.md reads
 gh issue view <number> --repo <owner/repo> --json comments \
   --jq '.comments[] | "\(.author.login) (\(.authorAssociation))\n\(.body)\n---"'
