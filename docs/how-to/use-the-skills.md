@@ -416,7 +416,8 @@ issues:
 
 There are exactly these two depths. `elaborate` promotes a draft to a plan;
 `revisit` and `clarify` work on an issue at the depth it already has and leave it
-there.
+there. To them an issue is elaborated when it carries `## Affected Areas` and
+`## Acceptance Criteria`, and a draft otherwise, one written by hand included.
 
 The specification lives in `plugins/planwerk/shared/issue-format.md`, with the
 elaborated depth in `issue-format-plan.md`, the survey Meta Issue in

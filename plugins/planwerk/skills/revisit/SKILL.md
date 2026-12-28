@@ -61,10 +61,9 @@ The implementation plan comment); the handoff in Phase 7 depends on it.
 
 Decide the depth from the **body**, never from the title:
 
-- **Draft depth** — a `Category` / `Scope` header, `## Description`,
-  `## Motivation`, and nothing else.
-- **Elaborated** — it also carries `## Affected Areas` and
-  `## Acceptance Criteria`.
+- **Elaborated** — it carries `## Affected Areas` and `## Acceptance Criteria`.
+- **Draft depth** — every other body, an audit issue and one written by hand
+  included. Keep the headings it has.
 
 Say which depth you found. Everything downstream branches on it, so a wrong
 answer here re-checks the wrong things.
