@@ -158,8 +158,8 @@ func (c *Client) structureReviewPreparedResult(rawAnalysis string, ctx reviewpre
 }
 
 // reconcileReviewFeatures fills in feature_file/title on every finding and
-// ensures the result contains an entry for every input feature even when the
-// model dropped a clean one. Mirrors gapanalysis.reconcileFeatures.
+// ensures the result contains an entry for every input feature, so the report
+// shows what was reviewed and what was not. Mirrors reconcileFeatures.
 func reconcileReviewFeatures(result *reviewprepared.Result, features []reviewprepared.PreparedFeature) {
 	byID := make(map[string]reviewprepared.PreparedFeature, len(features))
 	for _, pf := range features {
@@ -197,7 +197,8 @@ func reconcileReviewFeatures(result *reviewprepared.Result, features []reviewpre
 			FeatureID:   pf.Feature.FeatureID,
 			FeatureFile: filepath.Base(pf.Feature.FilePath),
 			Title:       pf.Feature.Title,
-			Summary:     "No findings reported by the model. Spec appears ready for implementation.",
+			Summary:     "The review returned no section for this feature, so it was not reviewed. Run it again for this feature alone.",
+			NotReviewed: true,
 		})
 	}
 }

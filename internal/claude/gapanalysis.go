@@ -133,8 +133,8 @@ func (c *Client) structureGapResult(rawAnalysis string, ctx gapanalysis.Analysis
 
 // reconcileFeatures fills in the file basename and feature title on every
 // gap so renderers and dedupe always have a stable handle, and ensures the
-// result contains an entry for every input feature (even fully-implemented
-// ones, so the report shows what was checked).
+// result contains an entry for every input feature, so the report shows what
+// was checked and what was not.
 func reconcileFeatures(result *gapanalysis.Result, features []*planwerk.Feature) {
 	byID := make(map[string]*planwerk.Feature, len(features))
 	for _, f := range features {
@@ -163,9 +163,9 @@ func reconcileFeatures(result *gapanalysis.Result, features []*planwerk.Feature)
 		}
 	}
 
-	// Append a "no gaps" entry for any feature the model omitted entirely —
-	// silence is not the same as completeness, so we surface what was
-	// checked even when the verdict is positive.
+	// The prompt asks for a section per feature, a fully implemented one too,
+	// so a feature without one was not checked. Say so rather than let its
+	// empty gap list read as a clean verdict.
 	for _, f := range features {
 		if seen[strings.ToUpper(f.FeatureID)] {
 			continue
@@ -174,7 +174,8 @@ func reconcileFeatures(result *gapanalysis.Result, features []*planwerk.Feature)
 			FeatureID:   f.FeatureID,
 			FeatureFile: filepath.Base(f.FilePath),
 			Title:       f.Title,
-			Summary:     "No gaps reported by the model. Feature appears fully implemented.",
+			Summary:     "The analysis returned no section for this feature, so it was not checked. Run it again for this feature alone.",
+			NotChecked:  true,
 		})
 	}
 }

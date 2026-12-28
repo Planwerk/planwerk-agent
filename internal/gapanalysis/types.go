@@ -63,6 +63,9 @@ type FeatureGaps struct {
 	Title       string `json:"title"` // feature title, copied from the spec for context
 	Gaps        []Gap  `json:"gaps"`
 	Summary     string `json:"summary"` // 1-3 sentence overall verdict for this feature
+	// NotChecked marks a feature the analysis returned no section for. A
+	// checked feature always has one, so its empty Gaps says nothing here.
+	NotChecked bool `json:"not_checked,omitempty"`
 }
 
 // Result is the full gap-analysis output across one or more features.
