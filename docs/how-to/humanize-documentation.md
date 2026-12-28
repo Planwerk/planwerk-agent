@@ -16,11 +16,10 @@ edits files in your working tree, and you review the result with `git diff`.
 ## What it removes
 
 The skill edits against a curated catalog of the patterns that mark text as
-AI-generated: inflated significance ("marks a pivotal moment"), the AI
-vocabulary ("delve", "tapestry", "pivotal"), copula avoidance ("serves as"
-where "is" is meant), forced groups of three, negative parallelisms, em
-dashes, filler, hedging stacks, and generic upbeat conclusions — some thirty
-patterns in all.
+AI-generated. Among them are inflated significance ("marks a pivotal moment"),
+the AI vocabulary ("delve", "tapestry", "pivotal"), copula avoidance ("serves
+as" where "is" is meant), forced groups of three, negative parallelisms, em
+dashes, filler, hedging stacks, and generic upbeat conclusions.
 
 The catalog lives at `plugins/planwerk/shared/humanizer.md`, adapted from
 [blader/humanizer](https://github.com/blader/humanizer) (MIT), itself based on

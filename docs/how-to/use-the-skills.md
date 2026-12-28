@@ -375,7 +375,7 @@ GitHub; you review the result with `git diff`. See
 
 ## Nothing reaches GitHub without a yes
 
-Every skill reads GitHub freely and writes only once, behind an explicit
+Every skill reads GitHub freely and writes only behind an explicit
 confirmation. If you decline, nothing is created, `/planwerk:fix` and
 `/planwerk:rebase` push nothing, `/planwerk:restructure` leaves your branch
 where it was, and `/planwerk:implement` and
