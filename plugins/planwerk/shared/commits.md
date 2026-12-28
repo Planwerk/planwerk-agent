@@ -79,7 +79,9 @@ test; `//nolint`, `# noqa`, `# type: ignore`, `@ts-ignore`, or
 `@SuppressWarnings` added to silence a finding, unless the same suppression is
 already idiomatic in that file; widening a type to `any`,
 `interface{}`, `unknown`, or `Any` to silence a type-checker; deleting a test
-case or relaxing an assertion; pinning a dependency backwards to dodge a
+case or relaxing an assertion, except for a test of behavior the change
+deliberately changed or removed, with the line of the issue, the pull request,
+or the author's answer that says so; pinning a dependency backwards to dodge a
 security finding; adding a retry, a sleep, or a longer timeout to a test, or
 re-running the job, to turn a result green; `--no-verify` on a commit.
 

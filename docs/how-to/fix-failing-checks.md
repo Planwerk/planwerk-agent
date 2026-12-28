@@ -34,7 +34,9 @@ skill treats an entire class of edits as forbidden rather than as a last resort 
 `t.Skip`, `pytest.skip`, `xit`, `//nolint`, `# noqa`, `# type: ignore`,
 `@ts-ignore`, widening a type to `any` or `interface{}`, deleting a test case,
 relaxing an assertion, pinning a dependency backwards to dodge a security
-finding, `--no-verify`. None of these is ever offered to you as an option.
+finding, `--no-verify`. None of these is ever offered to you as an option. A
+test of behavior the change deliberately changed or removed is not one of them:
+once you say that the test is outdated, the skill updates it.
 
 The same reasoning rules out the placebo commit. A flake, an expired secret, a
 runner that ran out of memory: no commit repairs any of them, and pushing one

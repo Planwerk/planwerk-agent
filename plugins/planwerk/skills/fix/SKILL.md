@@ -307,8 +307,9 @@ wrong and repeating it will not help. Hand that back to the author, or to
   one you inferred from a check's name.
 - Every file you changed was named by a failing check, or is an out-of-scope
   reach the author approved by name.
-- Nothing was skipped, suppressed, silenced, or deleted to make a check pass.
-  Re-read the diff against the list in `commits.md`, hunk by hunk.
+- Nothing was skipped, suppressed, silenced, or deleted to make a check pass,
+  except a test the author ruled outdated in Phase 4. Re-read the diff against
+  the list in `commits.md`, hunk by hunk.
 - The command from Phase 3 was re-run and passes, or the report says in words
   why it could not run here.
 - The fold is bounded by `git merge-base`, and no commit that already exists on
