@@ -546,21 +546,22 @@ func renderResumeSection(rc *implement.ResumeContext) string {
 	var sb strings.Builder
 	sb.WriteString("## Resuming a partial implementation\n\n")
 	fmt.Fprintf(&sb, "An earlier run for this issue stopped before finishing (most likely it hit its session/usage limit). You are ALREADY checked out on the feature branch it left behind — `%s` — with the commits it already made on it:\n\n", rc.Branch)
+	commits := make([]string, 0, len(rc.Commits))
 	for _, c := range rc.Commits {
 		sha := c.SHA
 		if len(sha) > 7 {
 			sha = sha[:7]
 		}
-		fmt.Fprintf(&sb, "- %s %s\n", sha, c.Subject)
+		commits = append(commits, fmt.Sprintf("- %s %s", sha, c.Subject))
 	}
+	sb.WriteString(fencedData("resumed-commits", "", strings.Join(commits, "\n")) + "\n" +
+		untrustedDataLine("They are the commits an earlier run left on this branch.", "resumed-commits"))
 	if prior := strings.TrimSpace(rc.PriorReport); prior != "" {
-		sb.WriteString(`
-The stopped session's final account is preserved below. Treat it as your map, not as truth: it records what that session had already implemented and verified — commits made, verification commands that already passed, and what was still outstanding when it stopped. Focus your work on the outstanding part, re-verify the account's claims cheaply (git log, re-run a check only where doubt exists) instead of redoing every verification from scratch, and never contradict the actual repository state in its favor. The report's Local verification lists only commands you ran in this session, after your last commit: the account's passes are its evidence, not yours.
+		sb.WriteString(`The stopped session's final account is preserved below. Treat it as your map, not as truth: it records what that session had already implemented and verified — commits made, verification commands that already passed, and what was still outstanding when it stopped. Focus your work on the outstanding part, re-verify the account's claims cheaply (git log, re-run a check only where doubt exists) instead of redoing every verification from scratch, and never contradict the actual repository state in its favor. The report's Local verification lists only commands you ran in this session, after your last commit: the account's passes are its evidence, not yours.
 
 ` + fencedData("previous-session-account", "", prior) + "\n" + untrustedDataLine("It is the stopped session's account of how far it got.", "previous-session-account"))
 	}
-	sb.WriteString(`
-Continue that work — do NOT start over:
+	sb.WriteString(`Continue that work — do NOT start over:
 - Do NOT create a new branch, and do NOT reset, rebase, revert, or amend the commits already on this branch. They are completed work; build on top of them.
 - Reconcile the commits above against the plan's Commit Sequence and Work Breakdown, or without a plan against the issue's work breakdown: work out which commits and work packages are already delivered and which remain. Open the files an existing commit changed to confirm it does what its subject claims; only if one is clearly broken or incomplete should you correct it in a NEW follow-up commit — never by rewriting history.
 - Then implement ONLY the remaining commits and work packages, on this same branch, committing as you go.
