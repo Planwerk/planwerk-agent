@@ -117,6 +117,21 @@ is a defect of the contract, not of wording. The finalize pass that accepted a
 report without a `STATUS` and the rebase apply that had no verdict at all were
 both found by that check in the October 2026 iteration.
 
+The report shape is part of the criterion. Where a prompt fixes the shape, every
+outcome it tells the session to report needs a place in it, and every field a
+value for the case where it has nothing to say. An outcome without a place is
+dropped, or the session breaks a shape that a parser reads. The December 2026
+iteration found this across the builders and the skills: a pull request URL with
+no value for a run that opens none, a `STATUS` asked for in a report without a
+status section, merges a rewrite dissolved that its report could not name.
+
+A stop says what it ends. A session that handles several failing checks,
+findings, or threads has to know whether "STOP and report" ends the item or the
+session. Worded for the session, one flake beside a fixable check leaves that
+check unrepaired, and a run that repaired one and left one has no verdict to
+give. So the stop names its item, the others go on, and the verdicts cover the
+mixed result.
+
 ## Single source of truth
 
 An instruction that more than one builder needs is written once and shared, not
