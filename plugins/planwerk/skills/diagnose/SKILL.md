@@ -250,19 +250,11 @@ re-running the loop after each cut. You are done when removing any remaining
 element turns the loop green. Keep the original, unminimized loop too: Phase 6
 re-runs it.
 
-When the report names a last-good state (a version, a commit), bisect it:
-
-```bash
-git bisect start <bad> <good>
-git bisect run <loop>
-git bisect reset
-```
-
-The first bad commit goes into the report. Bisect checks out other commits, so
-the uncommitted repro, in a changed test file or a new one, would block those
-checkouts or travel with them. Move it out of the tree and save it as a patch
-first. A loop that lives entirely in `<run-dir>` has nothing in the tree to
-move, and needs neither the stash nor the pop.
+When the report names a last-good state (a version, a commit), bisect it. Bisect
+checks out other commits, so the uncommitted repro, in a changed test file or a
+new one, would block those checkouts or travel with them. Move it out of the
+tree and save it as a patch first. A loop that lives entirely in `<run-dir>` has
+nothing in the tree to move, and needs neither the stash nor the pop.
 
 ```bash
 git stash push --include-untracked -m "diagnose repro <run-dir basename>" -- <repro paths>
@@ -283,6 +275,14 @@ recorded symptom, 0 when the test passes, and 125 on anything else: the commit
 does not build, the patch does not apply, the test does not compile, or it fails
 some other way. A test that cannot compile at an old commit says nothing about
 the bug.
+
+Then bisect. The first bad commit goes into the report:
+
+```bash
+git bisect start <bad> <good>
+git bisect run <loop>
+```
+
 Before Phase 4, run `git bisect reset`, then `git stash pop` only when
 `stash@{0}` is still `diagnose repro <run-dir basename>`.
 
