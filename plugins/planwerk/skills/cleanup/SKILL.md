@@ -179,10 +179,10 @@ request — size every phase so a single session can land it. Then:
 - **Real dependencies only.** A `blocked by` edge exists when a phase touches
   code an earlier phase deletes or moves — otherwise phases stay parallel.
 
-For each phase, decide a short stable key encoding the order, an imperative
-title, one paragraph describing the package by what it removes or consolidates
-(this paragraph is what its Sub Issue will say), a Scope (Small, Medium,
-Large), and the findings it carries.
+For each phase, decide its number in the order the phases land, which is its key
+(`issue-format-survey.md`), an imperative title, one paragraph describing the
+package by what it removes or consolidates (this paragraph is what its Sub Issue
+will say), a Scope (Small, Medium, Large), and the findings it carries.
 
 Then run these checks — each a pass/fail you can state:
 
