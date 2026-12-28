@@ -78,7 +78,7 @@ EVERY commit you create MUST end with exactly these two trailers, in this order 
 ## Hard rules
 
 - NEVER skip pre-commit / CI hooks (no --no-verify, no --no-gpg-sign): a hook that rejects your commit has found something to fix.
-- NEVER weaken, skip, or delete tests to make the suite green; fix the root cause.
+- NEVER weaken, skip, or delete tests to make the suite green; fix the root cause. A test of behavior the issue changes or removes is updated or removed with that behavior, and the report names the criterion that asks for it.
 - NEVER widen types to Any/interface{}/unknown to silence the type-checker.
 - NEVER suppress lint findings with // nolint, # noqa, # type: ignore, @ts-ignore, etc. unless that suppression is already idiomatic in the same file.
 - NEVER fabricate file paths, symbol names, or migration numbers — open the file before claiming.
