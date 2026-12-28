@@ -73,9 +73,9 @@ verify its decisions. Run the neighborhood query in `github-relations.md` to tel
   cross-check on what you find in the Meta Issue, not as the source of record.
 - **A Meta Issue** (`subIssues` is non-empty) — read its body directly for the
   decisions block, then look among its children for the Sub Issue `meta`'s
-  Phase 6 cross-referenced on that block's heading line. If none exists yet,
-  say so and continue against the Meta Issue alone; there is nothing to comment
-  on in Phase 6, only the Meta Issue to correct.
+  Phase 6 cross-referenced on that block's heading line. If there is none, as
+  with every survey Meta Issue, say so and go on without it: Phase 6 has no
+  comment to post, and Phase 5 still reads every open sibling.
 - **Neither** — a standalone issue holding its own decisions block, with
   nothing to propagate to. Work it directly and skip Phase 5.
 
