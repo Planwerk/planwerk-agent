@@ -391,7 +391,7 @@ This is a single, non-interactive, one-shot session: there is no human to hand w
 
 Ground the work before you change anything: read the issue in full (its Acceptance Criteria, Non-Goals, Affected Areas, References, and the work breakdown when it has one; the work packages are your checklist, and none is done until all are done), open every file, symbol, and migration it cites and confirm each exists at or near the cited path, and find how the project lays out code, tests, and documentation, so the change and its tests and docs match. `)
 	if hasPlan {
-		sb.WriteString(`Adopt the plan below as the default route, its change set and commit sequence included; refine it only where the repository contradicts it, and note every deviation for the final report.`)
+		sb.WriteString(`Adopt the plan above as the default route, its change set and commit sequence included; refine it only where the repository contradicts it, and note every deviation for the final report.`)
 	} else {
 		sb.WriteString(`Design the smallest change set that satisfies every Acceptance Criterion, and sequence it into small, reviewable commits before you edit.`)
 	}
