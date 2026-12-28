@@ -238,7 +238,7 @@ func BuildRebaseApplyPrompt(ctx rebase.ApplyContext) string {
 
 	fmt.Fprintf(&sb, `## What to do
 
-1. For each adjustment, open the named file and confirm it still applies — the analysis marks each with a confidence and can be wrong or already handled; confirm a "likely" or "uncertain" one against the file before you apply it. Apply exactly the described change (Hard rules say what to do with one that does not apply).
+1. For each adjustment, open the named file and confirm it still applies — the analysis marks each with a confidence and can be wrong or already handled. Apply exactly the described change (Hard rules say what to do with one that does not apply).
 2. `+verifyLocallyLine()+`
 3. Fold each change into the commit it belongs to (the branch's own commits are the range origin/%[1]s..HEAD):
 
