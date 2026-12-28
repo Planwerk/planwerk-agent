@@ -129,6 +129,20 @@ func TestBuild_FencesTheIssueAsData(t *testing.T) {
 	}
 }
 
+// An older issue's paths are routinely stale, so a file that moved must not
+// stop the run; only one that is gone without a replacement does.
+func TestBuild_ImplementFollowsAMovedFile(t *testing.T) {
+	got := Build(&github.Issue{Owner: "acme", Name: "widgets", Number: 7, Title: "T", Body: "B"}, ModeImplement, "")
+	for _, want := range []string{
+		"If it moved or was renamed, follow it and say so in the pull request.",
+		"a cited file is gone and nothing replaces it",
+	} {
+		if !strings.Contains(got, want) {
+			t.Errorf("the implement prompt must carry %q", want)
+		}
+	}
+}
+
 func TestRun_GetIssueErrorPropagates(t *testing.T) {
 	gh := &githubtest.Fake{GetIssueFn: func(owner, name string, number int) (*github.Issue, error) { return nil, errors.New("nope") }}
 	r := &Runner{GitHub: gh}
