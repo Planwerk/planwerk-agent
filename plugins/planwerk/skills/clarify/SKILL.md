@@ -117,10 +117,9 @@ A plan routes like this:
 
 Then read the depth off the **body**, never the title:
 
-- **Draft depth** — a `Category` / `Scope` header, `## Description`,
-  `## Motivation`, and nothing else.
-- **Elaborated** — it also carries `## Affected Areas` and
-  `## Acceptance Criteria`.
+- **Elaborated** — it carries `## Affected Areas` and `## Acceptance Criteria`.
+- **Draft depth** — every other body, an audit issue and one written by hand
+  included. Keep the headings it has.
 
 Both depths reach a planner, and both stall one. Every Sub Issue `meta` files is
 draft depth by design, and `ship` plans it exactly as it stands, so a draft-depth
@@ -338,8 +337,8 @@ End with the handoff as the last line: the command Phase 5 settled on.
 - Every question you found sits in exactly one bucket. None dropped, none
   invented.
 - The plan comment is untouched, and no `STATUS:` line anywhere was edited.
-- The depth is unchanged. No section was added that its depth forbids, and a
-  draft-depth body still names no source file and no symbol.
+- The depth is unchanged. No section was added that its depth forbids, and no
+  answer put a source file or a symbol into a draft-depth body.
 - Every file path cited as existing exists in the checkout; a file the issue
   creates is named as new.
 - Every changed line traces to a named answered question.
