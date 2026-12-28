@@ -748,6 +748,15 @@ func escalationOKLine(qualifier, tail string) string {
 // finding is never a reason to stop.
 const applyStopQualifier = " for the conditions the Status section names — never for a single finding, which you skip with its reason"
 
+// applyStatusDefinitions defines the STATUS values under the simplify-apply and
+// review-apply reports. handled is what the pass does with a finding it does
+// not skip ("resolved", "applied"). A run may skip every finding and still be
+// DONE; fixups left unfolded are DONE_WITH_CONCERNS, as foldConflictSteps has
+// it. The indentation and trailing newline are the report template's.
+func applyStatusDefinitions(handled string) string {
+	return "   (DONE = every finding " + handled + " or skipped with its reason, the fold complete, each Verification entry PASS or not run with its reason; DONE_WITH_CONCERNS = the same, but with fixups left unfolded, a Verification entry that reads FAIL, or another reservation a human should see; BLOCKED = no finding could be worked on, for example because the build is broken before your first edit; NEEDS_CONTEXT = a missing fact stops the whole pass. planwerk-agent reads this line and stops the pass on BLOCKED or NEEDS_CONTEXT.)\n"
+}
+
 // noSkipHooksLine returns the single "## Hard rules" bullet that forbids
 // bypassing pre-commit / CI hooks, shared by every builder whose session
 // commits (implement, fix, address, finalize, simplify, review_apply, rebase

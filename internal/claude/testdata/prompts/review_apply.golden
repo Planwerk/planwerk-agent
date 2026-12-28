@@ -151,7 +151,7 @@ Apply these rules to every piece of documentation you write or edit (README and 
    - Approx lines added/removed: <+N/-M>
    ### Status
    STATUS: <DONE | DONE_WITH_CONCERNS | BLOCKED | NEEDS_CONTEXT>
-   (DONE = findings resolved and verified; DONE_WITH_CONCERNS = folded but with reservations a human should see; BLOCKED = could not make progress; NEEDS_CONTEXT = missing information only a human can supply. planwerk-agent reads this line and stops the pass on BLOCKED or NEEDS_CONTEXT.)
+   (DONE = every finding resolved or skipped with its reason, the fold complete, each Verification entry PASS or not run with its reason; DONE_WITH_CONCERNS = the same, but with fixups left unfolded, a Verification entry that reads FAIL, or another reservation a human should see; BLOCKED = no finding could be worked on, for example because the build is broken before your first edit; NEEDS_CONTEXT = a missing fact stops the whole pass. planwerk-agent reads this line and stops the pass on BLOCKED or NEEDS_CONTEXT.)
 
 ## Commit trailers
 
