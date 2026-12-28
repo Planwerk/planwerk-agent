@@ -141,10 +141,11 @@ against (`<!-- planwerk-agent:planned-for sha256:… -->`). The run finds the bo
 changed, passes the posted plan over, and plans afresh.
 
 A plan comment posted before that line existed carries no fingerprint, and
-`implement` reuses it whatever the body says: it re-checks the old status and
-aborts exactly as before. The skill reads the plan comment and names
-`planwerk-agent implement owner/repo#42 --no-plan-reuse` as the handoff in that
-case.
+`implement` reuses it whatever the body says. A `NEEDS_CONTEXT` plan aborts
+exactly as before; a `PLAN_READY` one, when it was the implement session that
+stopped, is implemented against the old body. The skill reads the plan comment
+and names `planwerk-agent implement owner/repo#42 --no-plan-reuse` as the
+handoff in that case.
 
 ## What it will not do
 

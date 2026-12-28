@@ -273,8 +273,7 @@ body is not folded in.
 
 ## Phase 5 — Leave the stale plan alone, and say so
 
-The plan comment still reports `NEEDS_CONTEXT`, and it still will after you
-write.
+Whatever the plan comment reports, it still will after you write.
 
 **Never edit that `STATUS:` line, and never edit the plan.** A decision that
 changed the change set makes the plan *wrong*, not ready. Flipping the verdict by
@@ -286,12 +285,11 @@ Whether the next `implement` run plans afresh by itself depends on the plan
 comment: `github.md`, The implementation plan comment, says how to tell, and
 gives the command for each case. That command is the handoff. Say it out loud
 in Phase 7: against a plan comment without the `planned-for` line, a bare
-`implement` reuses the plan, re-checks its `STATUS:`, aborts as it did before,
-and the author concludes the skill did nothing.
+`implement` reuses the plan as it stands. A `NEEDS_CONTEXT` plan aborts as it
+did before, and a `PLAN_READY` one is implemented against the old body.
 
-When the answers landed as a comment, or nowhere, the body is as it was and so
-is the plan's verdict: say that no run gets past it until the body carries the
-answers.
+When the answers landed as a comment, or nowhere, the body is as it was: say
+that no run sees them until the body carries them.
 
 ## Phase 6 — Show it, then write back
 
