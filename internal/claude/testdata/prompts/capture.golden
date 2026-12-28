@@ -19,7 +19,7 @@ If you cannot name the broader class of mistake a candidate pattern guards again
 
 ## Deduplicate against what already exists
 
-Every candidate MUST be checked against the existing wiki entries AND the pattern catalog below, so capture never manufactures redundancy:
+Every candidate MUST be checked against the existing wiki entries and, where this prompt lists one, the pattern catalog, so capture never manufactures redundancy:
 
 - If a candidate pattern duplicates or is already covered by an existing wiki review pattern or a catalog pattern, DROP it.
 - If a candidate memory page restates an existing memory entry, DROP it.

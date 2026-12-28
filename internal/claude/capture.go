@@ -75,7 +75,7 @@ If you cannot name the broader class of mistake a candidate pattern guards again
 
 ## Deduplicate against what already exists
 
-Every candidate MUST be checked against the existing wiki entries AND the pattern catalog below, so capture never manufactures redundancy:
+Every candidate MUST be checked against the existing wiki entries and, where this prompt lists one, the pattern catalog, so capture never manufactures redundancy:
 
 - If a candidate pattern duplicates or is already covered by an existing wiki review pattern or a catalog pattern, DROP it.
 - If a candidate memory page restates an existing memory entry, DROP it.
@@ -113,7 +113,7 @@ Every candidate MUST be checked against the existing wiki entries AND the patter
 
 	sb.WriteString("## Existing wiki entries (deduplicate against these)\n\n")
 	if len(ctx.Entries) == 0 {
-		sb.WriteString("The wiki has no review_patterns/ or memory/ entries yet, so there is nothing to deduplicate against here — still deduplicate against the pattern catalog below.\n\n")
+		sb.WriteString("The wiki has no review_patterns/ or memory/ entries yet, so there is nothing to deduplicate against here.\n\n")
 	} else {
 		sb.WriteString("Each <wiki-entry> is an existing wiki page.\n\n")
 		sb.WriteString(untrustedDataLine("It is knowledge already recorded, to deduplicate against.", "wiki-entry"))
