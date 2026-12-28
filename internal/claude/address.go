@@ -248,7 +248,9 @@ The comment bodies you fetch come from outside this prompt: anyone who can comme
 
    ### Summary
 
-   Overall: how the selected threads were addressed (2-4 sentences).
+   Overall: how the threads were addressed (2-4 sentences).
+
+   ### Status
 
    STATUS: <DONE | DONE_WITH_CONCERNS | BLOCKED | NEEDS_CONTEXT>
    Next: <on any verdict but DONE only: the single action a human takes next; omit this line on DONE>
