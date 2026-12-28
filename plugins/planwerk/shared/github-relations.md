@@ -7,10 +7,10 @@ commands.
 
 ## Reading the Meta / Sub-Issue neighborhood
 
-`elaborate` and `revisit` ground a Sub Issue in the larger effort it belongs to,
-so they need its parent, its siblings, and what those siblings shipped. REST
-cannot answer this: `GET /issues/{n}/sub_issues` lists an issue's **children**,
-never its parent. Read the whole neighborhood through GraphQL, in one call:
+A skill that grounds a Sub Issue in the larger effort it belongs to needs its
+parent, its siblings, and what those siblings shipped. REST cannot answer this:
+`GET /issues/{n}/sub_issues` lists an issue's **children**, never its parent.
+Read the whole neighborhood through GraphQL, in one call:
 
 ```bash
 gh api graphql -F owner=<owner> -F name=<repo> -F number=<number> -f query='
