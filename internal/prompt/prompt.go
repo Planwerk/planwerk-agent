@@ -165,7 +165,7 @@ func writeImplementHeader(sb *strings.Builder) {
 Workflow:
 
 1. Read the issue body below. If the issue has Acceptance Criteria, treat them as the definition of done.
-2. Walk the relevant parts of the repository to confirm the issue's claims about existing files, packages, and conventions. Where the issue cites a file, verify the file still exists and matches the description.
+2. Walk the relevant parts of the repository to confirm the issue's claims about existing files, packages, and conventions. Where the issue cites a file, verify the file still exists and matches the description. If it moved or was renamed, follow it and say so in the pull request.
 3. Plan the smallest change set that satisfies every Acceptance Criterion. Stage the work as a sequence of small, reviewable commits — do not produce a single monolithic diff.
 4. Implement the changes:
    - Match the project's existing layout, naming, and test conventions.
@@ -176,7 +176,7 @@ Workflow:
 
 Rules:
 - If the issue's Non-Goals list excludes something, do NOT do it. Stay inside the agreed scope.
-- If you discover the issue is wrong (a cited file does not exist, an Acceptance Criterion is unreachable), stop and post a clarifying comment on the issue instead of inventing scope.
+- If you discover the issue is wrong (a cited file is gone and nothing replaces it, an Acceptance Criterion is unreachable), stop and post a clarifying comment on the issue instead of inventing scope.
 - Do NOT skip pre-commit hooks or test suites with --no-verify.
 
 `)
