@@ -102,7 +102,7 @@ For each finding, include:
 
 ## Verification rules (mandatory)
 - Every finding cites the exact spec_pointer and carries a short description of what is wrong and why it matters; the structuring step copies both.
-- If a feature is in great shape, emit it with an empty findings array and a positive 1-sentence summary.
+- If a feature is in great shape, write its section with the one-sentence verdict that says so and no findings.
 
 ## Improved JSON (for every feature with a finding)
 
@@ -115,7 +115,7 @@ Rules for the rewrite:
 - When you add a new acceptance criterion, scenario, task, or TestSpecification, give it the same shape as the existing entries.
 - Do not introduce a file path, function name, or feature ID unless the spec already contains it or you confirmed it exists in this checkout.
 - Do not add new tasks or TestSpecifications that imply implementation work outside what the spec already declares — your job is to clarify and complete the spec, not to expand its scope.
-- The rewritten JSON must round-trip through json.Unmarshal into the project's planwerk.Feature struct without errors.
+- Every field keeps the JSON type it has in the raw JSON.
 
 ## Prose Style
 

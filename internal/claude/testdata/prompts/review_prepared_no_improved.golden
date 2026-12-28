@@ -102,7 +102,7 @@ For each finding, include:
 
 ## Verification rules (mandatory)
 - Every finding cites the exact spec_pointer and carries a short description of what is wrong and why it matters; the structuring step copies both.
-- If a feature is in great shape, emit it with an empty findings array and a positive 1-sentence summary.
+- If a feature is in great shape, write its section with the one-sentence verdict that says so and no findings.
 
 ## Prose Style
 
