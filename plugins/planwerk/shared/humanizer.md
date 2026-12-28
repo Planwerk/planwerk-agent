@@ -20,8 +20,8 @@ technical reference prose, where neutral and plain is the correct human voice.
 - A target repository's committed `STYLE_GUIDE.md` outranks every rule here.
   If the repo's guide mandates em dashes, emojis, or title-cased headings, the
   repo wins. Check for the guide before rewriting anything.
-- A report format that mandates an em dash in its lead line stands; the em dash
-  rule below governs prose, not format contracts.
+- A report format that mandates an em dash, in its lead line or as a field
+  separator, stands; the em dash rule below governs prose, not format contracts.
 - Rewrite form only, never meaning. Every fact, name, number, date, and
   citation of the original survives the rewrite, and the rewrite contains no
   fact that is not in the source. Swapping a vague claim for a specific one is
@@ -108,8 +108,9 @@ preference, with a period, a comma, a colon, or parentheses, or restructure the
 sentence. Also catch spaced hyphens and double hyphens used the same way.
 Before finishing a rewrite, scan the sentences you rewrote for `—` and `–`; a
 hit there means the draft is not done. A sentence you left alone keeps its
-dash (see "What not to flag"). Exceptions: a report format's mandated lead-line
-em dash, and a target repo style guide that endorses them.
+dash (see "What not to flag"). Exceptions: a report format that mandates an em
+dash, in its lead line or as a field separator, and a target repo style guide
+that endorses them.
 
 **Boldface and decoration.** No mechanical bolding of key phrases, no emoji on
 headings or bullets, no bold-fronted bullet lists ("**Performance:** improved
