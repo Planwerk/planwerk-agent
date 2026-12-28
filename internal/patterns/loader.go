@@ -436,8 +436,9 @@ func truncatedIndices(pats []Pattern, maxPatterns int) []int {
 // CatalogReference is a single entry in a bare-prompt pattern catalog. It
 // pairs the pattern's identity (name, severity, area, technology hints)
 // with a way for a remote Claude session to acquire its body — either a
-// public URL (for patterns shipped in this repo) or a path inside the
-// session's own checkout (for project-specific patterns).
+// public URL (for patterns shipped in this repo) or a path in the target
+// repository (for project-specific patterns). The prompt says whether to read
+// that path from the checkout or from the base branch.
 type CatalogReference struct {
 	Name          string
 	Severity      string
@@ -445,13 +446,13 @@ type CatalogReference struct {
 	ReviewArea    string
 	AppliesWhen   []string
 	URL           string // public URL (raw markdown); empty when LocalPath is set
-	LocalPath     string // path within the session's checkout; empty when URL is set
+	LocalPath     string // path within the target repository; empty when URL is set
 	OriginNote    string // free-form note shown next to the entry (e.g. "user-supplied via --patterns")
 }
 
 // CatalogRefOptions configures BuildCatalogReferences. The orchestrator
 // passes in the target-repo override root it knows about so the helper can
-// map each pattern's FilePath back to either a remote URL or an in-checkout
+// map each pattern's FilePath back to either a remote URL or a repository
 // path. The root path should be absolute (BuildCatalogReferences will Abs it
 // defensively).
 type CatalogRefOptions struct {
@@ -461,8 +462,8 @@ type CatalogRefOptions struct {
 	// (no trailing slash). Empty marks them as bundled in the binary instead.
 	BundledURLBase string
 	// RepoRoot is the target repository's .planwerk/review_patterns/
-	// directory. Patterns under this dir are emitted as relative paths the
-	// pasted-into Claude session can read directly from its own checkout.
+	// directory. Patterns under this dir are emitted as repository paths the
+	// pasted-into Claude session can read itself.
 	RepoRoot string
 	// RepoRelBase is the path prefix to print for RepoRoot patterns
 	// (typically ".planwerk/review_patterns"). Required iff RepoRoot is
@@ -547,9 +548,9 @@ func FormatCatalogReferences(refs []CatalogReference) string {
 			sb.WriteString(" — fetch ")
 			sb.WriteString(r.URL)
 		case r.LocalPath != "":
-			sb.WriteString(" — read `")
+			sb.WriteString(" — repository path `")
 			sb.WriteString(r.LocalPath)
-			sb.WriteString("` from your checkout")
+			sb.WriteString("`")
 		case r.OriginNote != "":
 			sb.WriteString(" — ")
 			sb.WriteString(r.OriginNote)

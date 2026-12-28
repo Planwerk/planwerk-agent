@@ -607,7 +607,7 @@ func BuildBareImplementPrompt(ctx implement.BareContext) string {
 
 	sb.WriteString("You are already running inside a checkout of this repository's default branch. Do NOT re-clone. Operate on the working tree you have. You run as a one-shot session: fetch the issue yourself, implement it, push a fresh feature branch, open a draft PR once the whole issue is implemented, and report.\n\n")
 
-	sb.WriteString(renderBareCatalog(ctx.PatternCatalog, ctx.HasRepoLocalRefs))
+	sb.WriteString(renderBareCatalog(ctx.PatternCatalog, ctx.HasRepoLocalRefs, ""))
 
 	sb.WriteString(projectSkillsBlock(ctx.Skills, nil))
 	sb.WriteString(docProseBlock())

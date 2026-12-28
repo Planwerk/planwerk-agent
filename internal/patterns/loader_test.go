@@ -495,7 +495,7 @@ func TestFormatCatalogReferences_RendersBullets(t *testing.T) {
 		"Bundled rule",
 		"fetch https://raw.example/p/r.md",
 		"Repo override",
-		"read `.planwerk/review_patterns/extra.md`",
+		"repository path `.planwerk/review_patterns/extra.md`",
 		"applies-when=go",
 		"user-supplied via --patterns",
 	} {

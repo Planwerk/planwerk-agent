@@ -261,9 +261,11 @@ writes one per iteration and removes it with that iteration's checkout.
 (see [Prompt Budget](#prompt-budget)). A prompt printed with `--print-prompt` or
 `--print-plan-prompt` carries the bodies, because the directory it would name
 is gone by the time the prompt is read; `--print-bare-prompt` keeps its own
-catalog of pattern URLs and checkout paths. The capture pass carries the index
-alone, with no directory. If writing the directory fails, the tool logs a
-warning and the sessions carry the bodies.
+catalog of pattern URLs and repository paths. For a pull request (`fix`,
+`address`, and `rebase`), the catalog lists the repository's patterns as the
+base branch holds them, and the prompt has the session read them there. The
+capture pass carries the index alone, with no directory. If writing the
+directory fails, the tool logs a warning and the sessions carry the bodies.
 
 ## Pattern Format
 

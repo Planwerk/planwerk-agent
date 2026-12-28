@@ -51,6 +51,7 @@ func (r *Runner) PrintBarePrompt(w io.Writer, opts Options, build BarePromptBuil
 	}
 	pats := patterns.LoadForRepoOrWarn(patterns.RepoLoadOptions{
 		RepoDir:    pr.Dir,
+		RepoRef:    "origin/" + pr.BaseBranch,
 		Extra:      opts.PatternDirs,
 		Tags:       tags,
 		NoEmbedded: opts.NoLocalPatterns,
@@ -66,6 +67,7 @@ func (r *Runner) PrintBarePrompt(w io.Writer, opts Options, build BarePromptBuil
 	prompt := build(BareContext{
 		RepoFullName:          fmt.Sprintf("%s/%s", owner, repo),
 		PRNumber:              number,
+		BaseBranch:            pr.BaseBranch,
 		TechTags:              tags,
 		PatternCatalog:        catalog,
 		BundledURLBase:        patterns.BundledURLBase,

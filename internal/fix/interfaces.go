@@ -115,14 +115,18 @@ type PromptBuildFn func(ctx Context) string
 // operates on its own checkout, with no further coordination required.
 //
 // The pattern catalog is shipped as a list of remote URLs (for patterns
-// from the bundled planwerk-agent catalog) plus relative checkout paths
-// (for project-specific patterns under .planwerk/review_patterns/). The
+// from the bundled planwerk-agent catalog) plus repository paths (for
+// project-specific patterns under .planwerk/review_patterns/). The
 // pasted-into Claude session fetches each URL itself, so the prompt stays
 // short and the patterns Claude sees are always the same as those
 // displayed on github.com/planwerk/planwerk-agent.
 type BareContext struct {
-	RepoFullName     string
-	PRNumber         int
+	RepoFullName string
+	PRNumber     int
+	// BaseBranch is the pull request's base branch. The repo tier of
+	// PatternCatalog is read from it, and the prompt sends the session there
+	// for the bodies (decision 97).
+	BaseBranch       string
 	TechTags         []string
 	PatternCatalog   []patterns.CatalogReference
 	BundledURLBase   string // for the prompt to mention canonical source
