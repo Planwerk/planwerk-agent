@@ -132,6 +132,21 @@ carry the reasoning):
   to write is one the copier will invent; a sentence count in the schema makes
   it rewrite prose written to its own rules. Both are findings.
 
+And the two lenses the December 2026 iteration added, each for a defect that
+came up in several slices under a different name every time (the doctrine's
+"Completion criteria" section carries the reasoning):
+
+- **Report slots** — list every outcome the prompt tells the session to report
+  (a skipped item, a concern, an assumption, nothing to do, each verdict) and
+  find its place in the report shape the prompt fixes, with the value each field
+  takes when it has nothing to say. An outcome with no place is dropped, or the
+  session breaks the shape.
+- **Stop scope** — where the session handles several items (checks, findings,
+  threads, files), read every STOP and every escalation and ask what it ends:
+  the item or the session. One worded for the session while a single item is
+  blocked leaves the others undone, and the verdicts must cover the mixed
+  result.
+
 And the doctrine's "The evidence before the verdict" section:
 
 - **Field order** — in a JSON shape a session fills while it judges (not a
@@ -154,7 +169,7 @@ each finding:
   `single-source-of-truth` / `leading-word` / `prohibition` / `field-order`,
   or the lens that found it: `contradiction` / `prompt↔parser drift` /
   `untrusted-input` / `target-model fit` / `verdict table` /
-  `structure↔analysis`.
+  `structure↔analysis` / `report slot` / `stop scope`.
 - **Location** — `file:line` and the **exact** offending sentence quoted
   verbatim.
 - **Why** — the operational test it fails, in one sentence.

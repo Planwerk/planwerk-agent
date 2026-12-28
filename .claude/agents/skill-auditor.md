@@ -116,6 +116,13 @@ builders:
     the condition beside it. A rule the skill needs on every run behind a
     vaguely worded or conditional pointer is a finding, and so is another
     skill named in prose where its document should be read.
+13. **Report slots.** Every outcome the body tells the session to report (a
+    declined question, a dropped commit, a check that could not run, nothing to
+    do) has a line in its report template, and every field a value for the case
+    where there is nothing to say.
+14. **Stop scope.** Where a run handles several items (checks, issues, links,
+    commits), each stop says whether it ends the item or the run. A stop worded
+    for the run when one item failed leaves the rest undone.
 
 ## Output format
 
