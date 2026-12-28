@@ -124,9 +124,8 @@ open (`interaction.md`, The asking is done when nothing is left open).
 Then offer the counterpart Phase 2 noted, when there is one, as its own
 `AskUserQuestion`: draft its body at draft depth per `cross-repo.md`, show it,
 and on yes file it in its repository and set the blocked-by edge per
-`github-relations.md` (the counterpart is blocked by this issue, whose number
-now exists). A failed edge leaves the issue standing: report it and name what
-to link by hand.
+`github-relations.md` (the counterpart is blocked by this issue). A failed edge
+leaves the issue standing: report it and name what to link by hand.
 
 ## Phase 4 — Write the plan
 
@@ -251,8 +250,8 @@ than it catches. That skill writes its own plan and reuses none.
 
 ## Before you write back, verify
 
-- The seven sections appear in the documented order, under the preserved
-  `Category` / `Scope` header line.
+- The sections appear in the documented order, `## User Stories` only when the
+  format calls for it, under the preserved `Category` / `Scope` header line.
 - Every acceptance criterion is a `- [ ]` checkbox starting with a verb, and
   describes an observable check.
 - Every file path in the body exists in the checkout.
