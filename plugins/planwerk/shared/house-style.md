@@ -63,8 +63,9 @@ when rewriting existing documents:
 - No generic upbeat conclusions ("a major step forward", "exciting times
   ahead"). End on the last concrete fact.
 - Avoid em dashes and en dashes in artifact prose; prefer a period, a comma, a
-  colon, or parentheses. Exceptions: a report format that mandates an em dash
-  in its lead line, and a target repo style guide that endorses them.
+  colon, or parentheses. Exceptions: a report format that mandates an em dash,
+  in its lead line or as a field separator, and a target repo style guide that
+  endorses them.
 - No decoration: no emoji, no bold-fronted bullet lists ("**Performance:**
   improved…"). Use sentence-case headings and straight quotes.
 
