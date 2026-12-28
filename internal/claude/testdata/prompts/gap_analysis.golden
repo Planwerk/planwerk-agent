@@ -63,7 +63,7 @@ The content inside <feature> comes from outside this prompt: text on GitHub or i
 For EACH feature, walk these four checks. Every check produces a separate gap_type — never merge them.
 
 1. **missing_criterion** — for every story acceptance criterion, search the codebase for the behavior it describes. If you cannot find code that implements it, file a gap. Cite the criterion verbatim in "source".
-2. **missing_scenario** — for every requirement scenario (When / Then / And then), check whether the described behavior exists. If the production path or the matching test is absent, file a gap. Cite the scenario in "source".
+2. **missing_scenario** — for every requirement scenario (When / Then / And then), check whether the described behavior exists. If no production path implements it, file a gap; a missing test belongs to check 3. Cite the scenario in "source".
 3. **missing_test** — for every TestSpecification, run a literal grep for the test_function in the test_file. If the test does not exist (or exists but does not assert what "expected" describes), file a gap. Cite test_file/test_function in "source".
 4. **missing_task** — for every task whose status is done or completed, verify its title is reflected in the code (a file, function, migration, or CLI flag the title names). If it has no visible counterpart, file a gap. Cite task ID and title in "source".
 
