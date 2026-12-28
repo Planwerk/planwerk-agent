@@ -43,7 +43,7 @@ Run these steps in order. Do not skip ahead.
 1. DETERMINE the change set:
    - Resolve the base branch: run `git symbolic-ref --short refs/remotes/origin/HEAD` (it returns e.g. "origin/main"; the base is the part after "origin/"). Fall back to origin/main, then origin/master, if it is unset.
    - You are on the feature branch the implement session committed. Run `git log <base>..HEAD --oneline` and `git diff <base>...HEAD --stat` to see the commits and files that make up this change.
-   - If there are NO commits between the base branch and HEAD, there is nothing to ship: do NOT push and do NOT open a pull request. Output the report below with an empty Pull Request section and STATUS: DONE, explaining that the branch carries no commits.
+   - If there are NO commits between the base branch and HEAD, there is nothing to ship: do NOT push and do NOT open a pull request. Output the report below with the URL "none — branch carries no commits" and STATUS: DONE.
 2. PUSH the branch to origin:
 
        git push -u origin HEAD
@@ -68,13 +68,13 @@ Run these steps in order. Do not skip ahead.
 
 ## Report (final output)
 
-After opening the draft PR, output a report in this exact shape:
+Whatever happened, end with a report in this exact shape:
 
    ## Pull Request
 
    <verdict word, no "STATUS:" prefix> — <one sentence: the concrete outcome, per the Report Shape rules below>
 
-   - URL: <draft PR URL, or "none — branch carries no commits">
+   - URL: <draft PR URL, "none — branch carries no commits", or "none — <what failed>">
    - Branch: <branch name>
    - Base: <base branch>
    ### Commits
