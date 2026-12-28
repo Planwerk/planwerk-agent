@@ -234,7 +234,9 @@ End with the next step as the last line. **Current** hands off to
 1 found: a plan written against the body as it stood before your correction
 must not be implemented. **Re-scoped** hands off to the author to re-read
 first, because the shape of the work changed, and names that same command as
-what follows. **Obsolete** hands off to the author to close: `revisit` does not
+what follows. Both assume the body was replaced: when the correction landed as a
+comment or nowhere, the last line says instead that `implement` still reads the
+stale body. **Obsolete** hands off to the author to close: `revisit` does not
 close issues.
 
 ## Before you write back, verify
