@@ -332,7 +332,7 @@ func BuildImplementPrompt(ctx implement.Context) string {
 	// delegates every work package to the implementer subagent (defined on
 	// ctx.WorkerModel via --agents, see implementAgentsJSON) instead of writing
 	// the code itself. The flag shapes the prompt in three coupled places — the
-	// orchestration section, workflow step 5, and one hard rule — all gated on
+	// orchestration section, workflow step 2, and one hard rule — all gated on
 	// this one condition.
 	orchestrated := ctx.WorkerModel != ""
 
@@ -716,7 +716,7 @@ When you hit a circuit breaker, halt immediately and emit STATUS: PARTIAL when a
 // carried "Skipping a listed work package is not smaller; it is unfinished",
 // the other a claim that no later session exists, which the resume design in
 // the same prompt contradicts. The self-review of the diff lives in the
-// workflow's step 7 alone, bound to the Acceptance Criteria and Non-Goals: a
+// workflow's step 4 alone, bound to the Acceptance Criteria and Non-Goals: a
 // second copy here was over-verification scaffolding on the Opus line.
 //
 // "Verify the ground truth" separates a cited file that moved (follow it and
