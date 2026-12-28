@@ -246,6 +246,8 @@ gate on an `AskUserQuestion` instead.
 
 ## Phase 3 — Implement the approved plan
 
+### Write the change
+
 Create a fresh feature branch off the up-to-date default branch, named
 `implement/issue-<N>-<slug>` — the same shape the command uses, so the branch
 is unambiguously this issue's implementation and an unattended run can later
@@ -289,6 +291,8 @@ run the skill's `scripts/self_check.py` and `scripts/verify_geometry.py` on it
 from the skill's directory, and fix what they report or carry it into the
 report with its reason. The render-and-look preview stays outside the
 checkout.
+
+### Simplify the diff
 
 Then simplify the diff you committed, before any criterion is exercised. The
 command runs this pass in a fresh session after its implement session; here it
@@ -344,6 +348,8 @@ Folding a change into the commit that caused it, with the default branch as
 `<base>`. Nothing is pushed yet, so the rest of that document does not apply.
 An empty list is a valid result: change nothing, and the report says
 `nothing to simplify`.
+
+### Run the program
 
 A criterion the plan marked observable in the locally running program is
 exercised by running that program the way its user does, usually in one of
@@ -451,28 +457,36 @@ address already in use is the port case above.
   failure you suspect the default branch shares: only the author can settle
   that one.
 
+### Walk the criteria
+
 Then walk the Acceptance Criteria one by one against the actual diff, each with
 the command that exercises it and what it printed; for a check in Claude in
-Chrome, the page's address, the tool calls, and what they returned. A criterion
-observable in the locally running program counts as met only once its local
-command ran and its output showed the criterion. One instance at a time serves
-the walk, and every check runs against the code in the diff: after an edit,
-rebuild a command-line program before you re-run it, and stop a long-running
-program's group as below and start it again in the same `<run-dir>` (rebuilding
-first when its start command does not build), since a rebuild does not change a
-process already running. An edit made during the walk sends you back over every
-criterion already marked met, local or tested, and over the plan's verification
-commands, since the edit may have changed what they showed. A criterion that
-names its own start configuration gets the same stop and start with that
-configuration, and the next criterion gets the plan's own start again. Quote
-the command and only the lines that show the result, never the whole server
-log, with each secret value replaced by `<REDACTED>`. Never write "met" for a
-criterion you did not exercise. One you could not exercise is reported in one
-of two wordings: `only a live system can verify: <host or credential>` when it
-needs a host beyond the local machine or a credential, or
-`not exercised here: <why>` when the environment could not provide its local
-run. Leave the issue's checkboxes alone — the report carries the verification,
-and the pull request carries the closure.
+Chrome, the page's address, the tool calls, and what they returned. Two rules
+decide what a criterion is called:
+
+- One observable in the locally running program counts as met only once its
+  local command ran and its output showed the criterion.
+- Never write "met" for a criterion you did not exercise. One you could not
+  exercise is reported in one of two wordings:
+  `only a live system can verify: <host or credential>` when it needs a host
+  beyond the local machine or a credential, or `not exercised here: <why>` when
+  the environment could not provide its local run.
+
+One instance at a time serves the walk, and every check runs against the code in
+the diff: after an edit, rebuild a command-line program before you re-run it,
+and stop a long-running program's group as below and start it again in the same
+`<run-dir>` (rebuilding first when its start command does not build), since a
+rebuild does not change a process already running. An edit made during the walk
+sends you back over every criterion already marked met, local or tested, and
+over the plan's verification commands, since the edit may have changed what they
+showed. A criterion that names its own start configuration gets the same stop
+and start with that configuration, and the next criterion gets the plan's own
+start again. Quote the command and only the lines that show the result, never
+the whole server log, with each secret value replaced by `<REDACTED>`. Leave the
+issue's checkboxes alone — the report carries the verification, and the pull
+request carries the closure.
+
+### Stop what you started
 
 Once the walk is done, and on every exit path before the report (`BLOCKED` and
 `NEEDS_CONTEXT` included), stop what you started before Phase 4 shows the
