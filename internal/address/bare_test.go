@@ -2,8 +2,10 @@ package address
 
 import (
 	"bytes"
+	"fmt"
 	"github.com/planwerk/planwerk-agent/internal/github"
 	"github.com/planwerk/planwerk-agent/internal/github/githubtest"
+	"github.com/planwerk/planwerk-agent/internal/gitref/gitreftest"
 	"io"
 	"strings"
 	"testing"
@@ -68,5 +70,35 @@ func TestPrintBarePrompt_ReadsTheTrailerBan(t *testing.T) {
 	}
 	if got.AITrailersForbiddenBy != trailerBanFile {
 		t.Errorf("BareContext.AITrailersForbiddenBy = %q, want AGENTS.md", got.AITrailersForbiddenBy)
+	}
+}
+
+// TestPrintBarePrompt_ReadsRepoPatternsFromTheBase: the pasted session treats
+// the catalog as binding, so it lists the pattern the base branch holds and not
+// the one the pull request's head adds (decision 97).
+func TestPrintBarePrompt_ReadsRepoPatternsFromTheBase(t *testing.T) {
+	const pattern = "# Review Pattern: %s\n\n**Review-Area**: security\n**Detection-Hint**: x\n**Severity**: WARNING\n**Category**: review\n\n## Rule\nx\n"
+	dir := gitreftest.Repo(t, map[string]string{
+		".planwerk/review_patterns/auth.md": fmt.Sprintf(pattern, "Base Pattern"),
+	})
+	gitreftest.Remote(t, dir)
+	gitreftest.Write(t, dir, ".planwerk/review_patterns/head.md", fmt.Sprintf(pattern, "Head Pattern"))
+	gh := &githubtest.Fake{PR: github.PR{HeadBranch: "feat/x", HeadSHA: "h", BaseBranch: "main"}, Dir: dir}
+
+	var got BareContext
+	build := func(ctx BareContext) string {
+		got = ctx
+		return "ok"
+	}
+	opts := Options{PRRef: "o/r#1", NoLocalPatterns: true}
+	if err := newRunner(gh, &fakeClaude{}).PrintBarePrompt(io.Discard, opts, build); err != nil {
+		t.Fatalf("PrintBarePrompt returned %v, want nil", err)
+	}
+	if len(got.PatternCatalog) != 1 || got.PatternCatalog[0].Name != "Base Pattern" ||
+		got.PatternCatalog[0].LocalPath != ".planwerk/review_patterns/auth.md" || !got.HasRepoLocalRefs {
+		t.Errorf("catalog = %+v (repo-local %t), want only the base's pattern by its repository path", got.PatternCatalog, got.HasRepoLocalRefs)
+	}
+	if got.BaseBranch != "main" {
+		t.Errorf("BareContext.BaseBranch = %q, want main", got.BaseBranch)
 	}
 }

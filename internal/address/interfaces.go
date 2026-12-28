@@ -74,8 +74,12 @@ type resolveWikiFn func(owner, name string, wopts patterns.WikiOptions, ropts pa
 // pattern catalog — the resulting prompt is portable and pasted into a manual
 // Claude session that operates on its own checkout. Mirrors fix.BareContext.
 type BareContext struct {
-	RepoFullName     string
-	PRNumber         int
+	RepoFullName string
+	PRNumber     int
+	// BaseBranch is the pull request's base branch. The repo tier of
+	// PatternCatalog is read from it, and the prompt sends the session there
+	// for the bodies (decision 97).
+	BaseBranch       string
 	TechTags         []string
 	PatternCatalog   []patterns.CatalogReference
 	BundledURLBase   string // for the prompt to mention the canonical source

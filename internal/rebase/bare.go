@@ -56,6 +56,7 @@ func (r *Runner) PrintBarePrompt(w io.Writer, opts Options, build BarePromptFn) 
 	}
 	pats := patterns.LoadForRepoOrWarn(patterns.RepoLoadOptions{
 		RepoDir:    pr.Dir,
+		RepoRef:    "origin/" + opts.Onto,
 		Extra:      opts.PatternDirs,
 		Tags:       tags,
 		NoEmbedded: opts.NoLocalPatterns,

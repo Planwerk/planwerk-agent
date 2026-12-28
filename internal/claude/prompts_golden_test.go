@@ -1443,6 +1443,7 @@ func goldenBareFixContext() fix.BareContext {
 	return fix.BareContext{
 		RepoFullName: "planwerk/planwerk-agent",
 		PRNumber:     42,
+		BaseBranch:   "main",
 		TechTags:     []string{"go"},
 		PatternCatalog: []patterns.CatalogReference{
 			{
@@ -1504,6 +1505,7 @@ func goldenBareAddressContext() address.BareContext {
 	return address.BareContext{
 		RepoFullName: "planwerk/planwerk-agent",
 		PRNumber:     42,
+		BaseBranch:   "main",
 		TechTags:     []string{"go"},
 		PatternCatalog: []patterns.CatalogReference{
 			{
@@ -1513,8 +1515,16 @@ func goldenBareAddressContext() address.BareContext {
 				ReviewArea: "security",
 				URL:        "https://raw.githubusercontent.com/planwerk/planwerk-agent/main/internal/patterns/patterns/hardcoded-secrets.md",
 			},
+			{
+				Name:       "Wrap errors",
+				Severity:   "WARNING",
+				Category:   "technology",
+				ReviewArea: "error-handling",
+				LocalPath:  ".planwerk/review_patterns/wrap-errors.md",
+			},
 		},
-		BundledURLBase: "https://raw.githubusercontent.com/planwerk/planwerk-agent/main/internal/patterns/patterns",
+		HasRepoLocalRefs: true,
+		BundledURLBase:   "https://raw.githubusercontent.com/planwerk/planwerk-agent/main/internal/patterns/patterns",
 	}
 }
 
@@ -1886,9 +1896,17 @@ func goldenBareImplementContext() implement.BareContext {
 				ReviewArea: "security",
 				URL:        "https://raw.githubusercontent.com/planwerk/planwerk-agent/main/internal/patterns/patterns/hardcoded-secrets.md",
 			},
+			{
+				Name:       "Wrap errors",
+				Severity:   "WARNING",
+				Category:   "technology",
+				ReviewArea: "error-handling",
+				LocalPath:  ".planwerk/review_patterns/wrap-errors.md",
+			},
 		},
-		BundledURLBase: "https://raw.githubusercontent.com/planwerk/planwerk-agent/main/internal/patterns/patterns",
-		Skills:         goldenSkills(),
+		HasRepoLocalRefs: true,
+		BundledURLBase:   "https://raw.githubusercontent.com/planwerk/planwerk-agent/main/internal/patterns/patterns",
+		Skills:           goldenSkills(),
 	}
 }
 

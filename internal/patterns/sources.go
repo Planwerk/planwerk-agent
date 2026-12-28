@@ -117,6 +117,16 @@ func LoadForRepo(opts RepoLoadOptions) ([]Pattern, error) {
 	if err != nil {
 		return nil, fmt.Errorf("loading patterns: %w", err)
 	}
+	if repoDir != opts.RepoDir {
+		// The copy read at RepoRef is gone once this returns. Name each of its
+		// files where the checkout has it, which is what BareCatalog tells a
+		// repository's own pattern by.
+		for i := range pats {
+			if rel, err := filepath.Rel(repoDir, pats[i].FilePath); err == nil && filepath.IsLocal(rel) {
+				pats[i].FilePath = filepath.Join(opts.RepoDir, rel)
+			}
+		}
+	}
 	return pats, nil
 }
 
@@ -135,15 +145,18 @@ func LoadForRepoOrWarn(opts RepoLoadOptions) []Pattern {
 
 // BareCatalog builds the catalog a bare prompt embeds from a loaded pattern
 // set: each entry carries either the public URL of an embedded pattern or the
-// in-checkout path of a repo-specific one under .planwerk/review_patterns.
+// repository path of a repo-specific one under .planwerk/review_patterns.
 // hasRepoLocal reports whether any entry is the latter, so the prompt can tell
-// the pasted-into session to read those from its own checkout.
+// the pasted-into session where to read those. The directory need not exist
+// under repoDir: a pull request may have removed it from its head while pats
+// holds the base branch's patterns (RepoLoadOptions.RepoRef).
 func BareCatalog(pats []Pattern, repoDir string, noRepo bool) (refs []CatalogReference, hasRepoLocal bool) {
-	refs = BuildCatalogReferences(pats, CatalogRefOptions{
-		BundledURLBase: BundledURLBase,
-		RepoRoot:       RepoPatternDir(noRepo, repoDir),
-		RepoRelBase:    ".planwerk/review_patterns",
-	})
+	opts := CatalogRefOptions{BundledURLBase: BundledURLBase}
+	if !noRepo {
+		opts.RepoRoot = filepath.Join(repoDir, ".planwerk", "review_patterns")
+		opts.RepoRelBase = ".planwerk/review_patterns"
+	}
+	refs = BuildCatalogReferences(pats, opts)
 	for _, c := range refs {
 		if c.LocalPath != "" {
 			return refs, true
@@ -153,9 +166,7 @@ func BareCatalog(pats []Pattern, repoDir string, noRepo bool) (refs []CatalogRef
 }
 
 // RepoPatternDir returns the target repo's .planwerk/review_patterns
-// directory, or "" when noRepo is set or the directory does not exist. The
-// bare-prompt catalog builder uses this root to emit "read this from your
-// checkout" entries instead of remote URLs.
+// directory, or "" when noRepo is set or the directory does not exist.
 func RepoPatternDir(noRepo bool, repoDir string) string {
 	if noRepo {
 		return ""

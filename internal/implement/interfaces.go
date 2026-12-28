@@ -152,7 +152,7 @@ type PromptBuildFn func(ctx Context) string
 // required.
 //
 // The pattern catalog is shipped as a list of remote URLs (for patterns
-// from the bundled planwerk-agent catalog) plus relative checkout paths
+// from the bundled planwerk-agent catalog) plus repository paths
 // (for project-specific patterns under .planwerk/review_patterns/). The
 // pasted-into Claude session fetches each URL itself, so the prompt stays
 // short and the patterns Claude sees are always the same as those
