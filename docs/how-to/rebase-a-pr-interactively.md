@@ -44,7 +44,10 @@ file and why. The resolved file serves both.
 
 The same reasoning rules out the squash. Each commit is replayed as itself, in
 the same order, so a reviewer who read the branch commit by commit can read it
-the same way after.
+the same way after. A merge commit, such as the one GitHub's **Update branch**
+button writes, is the exception: git drops it and makes the branch linear. The
+skill says so before it starts, because a conflict the merge resolved can come
+back and an edit made only in the merge is lost.
 
 ## What it asks you
 

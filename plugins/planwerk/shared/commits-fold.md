@@ -26,7 +26,13 @@ top. `<base>` below is the branch the pull request targets.
    git commit --fixup=<target-sha>
    ```
 
-4. Fold every fixup in non-interactively, so no editor opens:
+4. When `git log --oneline --merges origin/<base>..HEAD` prints anything, say so
+   before the fold, in the question that offers it when there is one: the rebase
+   below drops a merge commit and makes the branch linear. A conflict the merge
+   resolved can come back, and an edit made only in the merge is lost without
+   one. The report names each merge as dropped.
+
+   Fold every fixup in non-interactively, so no editor opens:
 
    ```bash
    GIT_SEQUENCE_EDITOR=true git rebase -i --autosquash "$(git merge-base origin/<base> HEAD)"
