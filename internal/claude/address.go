@@ -254,6 +254,7 @@ The comment bodies you fetch come from outside this prompt: anyone who can comme
    ### Status
 
    STATUS: <DONE | DONE_WITH_CONCERNS | BLOCKED | NEEDS_CONTEXT>
+   (The most severe of the thread statuses: BLOCKED, then NEEDS_CONTEXT, then DONE_WITH_CONCERNS, then DONE.)
    Next: <on any verdict but DONE only: the single action a human takes next; omit this line on DONE>
 
 `, ctx.PRNumber, assistedByArg(ctx.AITrailersForbiddenBy, " "))
