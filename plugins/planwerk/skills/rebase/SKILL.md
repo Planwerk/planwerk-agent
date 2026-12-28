@@ -126,6 +126,11 @@ printed, and every later command carries them written out.
 they decline the push in Phase 6. Say that SHA out loud before you rewrite
 anything.
 
+When `git rev-list --merges --count <fork>..HEAD` is not 0, say so before the
+replay: git drops a merge commit and makes the branch linear. A conflict the
+merge resolved can come back, and an edit made only in the merge is lost
+without one. The report names each merge as dropped.
+
 Read the upstream range before you replay a single commit: `git log --stat` on
 it, and the diff of every path the branch also touches
 (`git diff --name-only <fork>..HEAD` against
@@ -139,8 +144,8 @@ makes a resolution semantic rather than textual.
 GIT_EDITOR=true git rebase origin/<base>
 ```
 
-Each commit is replayed as itself. No `-i`, no `--autosquash`, no `--onto`
-with a second argument that drops commits.
+Each commit but the merges Phase 2 counted is replayed as itself. No `-i`, no
+`--autosquash`, no `--onto` with a second argument that drops commits.
 
 On each conflict, before you edit anything, read both sides of every unmerged
 file:
@@ -387,7 +392,7 @@ and Review threads lines carry what did and did not land.
 
 ### Rebase
 - Base: origin/<base> at <sha>; <N> upstream commit(s) since the fork point <sha>
-- Replayed: <N> commit(s); dropped as already upstream: <N, each by subject, or "none">
+- Replayed: <N> commit(s); dropped as already upstream: <N, each by subject, or "none">; merge commits dropped: <N, each by subject, or "none">
 - Conflicts: <N> in <files>, or "none"
 ### Per conflict
 - <new short sha> <subject>
@@ -412,9 +417,9 @@ Next: <on any verdict but DONE only: the single action a human takes next; omit 
 `DONE` means the branch was rebased, verified, pushed, the body corrected, and
 every thread the upstream range settled resolved with its evidence.
 `DONE_WITH_CONCERNS` means the rebase is complete with a reservation a human
-must see: a gate that could not run here, a dropped commit, a pre-existing
-failure handed to `/planwerk:fix`, a push the author declined, a push `origin`
-rejected, or a fork the author declined to answer; say which.
+must see: a gate that could not run here, a dropped commit other than a merge, a
+pre-existing failure handed to `/planwerk:fix`, a push the author declined, a
+push `origin` rejected, or a fork the author declined to answer; say which.
 `BLOCKED` means a conflict could not be reconciled, or a hook rejected a
 replayed commit for a reason the rebase did not introduce, and the branch is as
 it was.

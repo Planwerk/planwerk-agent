@@ -274,7 +274,7 @@ command does not have (a follow-up commit, a repair left in the tree):
 ### Diff summary
 - Files: <comma-separated list>
 - Approx lines added/removed: <+N/-M>
-- Commit strategy: <per change: "folded into <sha> <subject>" — the SHA the commit carries after the fold, OR "new commit — <why it belonged to no existing commit>", OR "not committed — left in the working tree">
+- Commit strategy: <per change: "folded into <sha> <subject>" — the SHA the commit carries after the fold, OR "new commit — <why it belonged to no existing commit>", OR "not committed — left in the working tree"; and each merge commit the fold dropped, by subject>
 - PR body: <"rewrote N stale SHA reference(s)", OR "no SHA reference to a rewritten commit", OR "left <sha> — its commit has no successor after the fold", OR "n/a — no SHA was rewritten">
 ### Status
 STATUS: <DONE | DONE_WITH_CONCERNS | BLOCKED | NEEDS_CONTEXT>
